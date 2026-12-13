@@ -1,0 +1,173 @@
+import Statement
+import Solution
+import Minimal.Blocks
+import Minimal.Slots
+import Minimal.Lemma1
+import Minimal.Lemma2
+import Minimal.Lemma2Setup
+import Minimal.Lemma2Reach
+import Minimal.Lemma2Split
+import Minimal.Construction
+import Minimal.Tower
+import Minimal.Limit
+import Minimal.Main
+
+-- ==== axioms of every public theorem of the artefact ====
+
+#print axioms Solution.onL2
+#print axioms Solution.not_ISP
+#print axioms Solution.hilbert_space_form
+#print axioms IspMinimal.mem_I1
+#print axioms IspMinimal.l1_nonneg
+#print axioms IspMinimal.ell_nonneg
+#print axioms IspMinimal.ell_X2_mul_le
+#print axioms IspMinimal.zero_mem_Alg2
+#print axioms IspMinimal.zero_mem_I1
+#print axioms IspMinimal.add_mem_Alg2
+#print axioms IspMinimal.smul_mem_Alg2
+#print axioms IspMinimal.aeval_mul_mem_Alg2
+#print axioms IspMinimal.mul_mem_Alg2
+#print axioms IspMinimal.sum_mem_Alg2
+#print axioms IspMinimal.pow_mem_Alg2
+#print axioms IspMinimal.norm_pow_le_one
+#print axioms IspMinimal.norm_aeval_le
+#print axioms IspMinimal.norm_pow_intertwine
+#print axioms IspMinimal.norm_aeval_intertwine
+#print axioms IspMinimal.norm_aeval_sub_le
+#print axioms IspMinimal.norm_aeval_le_of_coeff
+#print axioms IspMinimal.norm_aeval_sub_le_of_coeff
+#print axioms IspMinimal.norm_aeval_X2_sub_le_of_coeff
+#print axioms IspMinimal.exists_coeffBound
+#print axioms IspMinimal.Lconst_spec
+#print axioms IspMinimal.one_le_Lconst
+#print axioms IspMinimal.IsBlock
+#print axioms IspMinimal.span_pow_of_cyclic
+#print axioms IspMinimal.isBlock_of_cyclic
+#print axioms IspMinimal.sing_apply
+#print axioms IspMinimal.sing_apply_ne
+#print axioms IspMinimal.Vmap_apply
+#print axioms IspMinimal.coord_mul
+#print axioms IspMinimal.coord_add
+#print axioms IspMinimal.coord_sub
+#print axioms IspMinimal.coord_smul
+#print axioms IspMinimal.coord_congr
+#print axioms IspMinimal.lift_mul
+#print axioms IspMinimal.lift_one
+#print axioms IspMinimal.lift_zero
+#print axioms IspMinimal.lift_sub
+#print axioms IspMinimal.lift_pow
+#print axioms IspMinimal.aeval_lift
+#print axioms IspMinimal.zero_ne_last
+#print axioms IspMinimal.norm_sq_Pw
+#print axioms IspMinimal.le_of_sq_le
+#print axioms IspMinimal.norm_isq2_sq
+#print axioms IspMinimal.norm_sq2
+#print axioms IspMinimal.norm_sq2_sq
+#print axioms IspMinimal.sq2_mul_isq2
+#print axioms IspMinimal.finrank_Pw
+#print axioms IspMinimal.norm_apply_le
+#print axioms IspMinimal.norm_coord_le
+#print axioms IspMinimal.norm_lift_le
+#print axioms IspMinimal.norm_shift_le
+#print axioms IspMinimal.norm_prj_le
+#print axioms IspMinimal.inner_sing
+#print axioms IspMinimal.norm_sing
+#print axioms IspMinimal.Vmap_apply_zero
+#print axioms IspMinimal.Vmap_apply_last
+#print axioms IspMinimal.Vmap_apply_ne
+#print axioms IspMinimal.norm_Vmap
+#print axioms IspMinimal.Vminus_Vmap
+#print axioms IspMinimal.Vplus_Vmap
+#print axioms IspMinimal.lift_Vmap
+#print axioms IspMinimal.pyth_last_zero
+#print axioms IspMinimal.pyth_V
+#print axioms IspMinimal.norm_sepOp_le
+#print axioms IspMinimal.inner_sepOp
+#print axioms IspMinimal.inner_sepOp_V
+#print axioms IspMinimal.sepOp_add
+#print axioms IspMinimal.sepOp_sub
+#print axioms IspMinimal.sepOp_smul
+#print axioms IspMinimal.exists_multipliers
+#print axioms IspMinimal.sq2_ne_zero
+#print axioms IspMinimal.lemma2
+#print axioms IspMinimal.yOp_apply
+#print axioms IspMinimal.homogenise
+#print axioms IspMinimal.yOp_commute
+#print axioms IspMinimal.yOp_pow_eq_zero
+#print axioms IspMinimal.yOp_pow_apply_zero
+#print axioms IspMinimal.yOp_pow_sing_last
+#print axioms IspMinimal.span_lift_yOp
+#print axioms IspMinimal.exists_chain
+#print axioms IspMinimal.exists_S
+#print axioms IspMinimal.qual_reach
+#print axioms IspMinimal.reach_of_qual
+#print axioms IspMinimal.norm_mul_le_of_le
+#print axioms IspMinimal.norm_smul_half
+#print axioms IspMinimal.norm_W_sub_aux
+#print axioms IspMinimal.norm_mul_sub_mul_le
+#print axioms IspMinimal.sigma_last
+#print axioms IspMinimal.sigma_zero
+#print axioms IspMinimal.sigma_other
+#print axioms IspMinimal.Zop_eq
+#print axioms IspMinimal.norm_sigma_le_one
+#print axioms IspMinimal.sigma_rel_plus
+#print axioms IspMinimal.sigma_rel_minus
+#print axioms IspMinimal.Z_sq_add_smul_xZ
+#print axioms IspMinimal.norm_Zop_le
+#print axioms IspMinimal.norm_x2E_le
+#print axioms IspMinimal.norm_yDiag_le
+#print axioms IspMinimal.norm_yOp_le_two
+#print axioms IspMinimal.norm_y_sub_Z_le
+#print axioms IspMinimal.Wop_mem
+#print axioms IspMinimal.x2E_eq
+#print axioms IspMinimal.norm_W_sub_le
+#print axioms IspMinimal.split_one_sign
+#print axioms IspMinimal.split
+#print axioms IspMinimal.Level
+#print axioms IspMinimal.exists_tower
+#print axioms IspMinimal.Tower.gam_succ
+#print axioms IspMinimal.Tower.gam_nonneg
+#print axioms IspMinimal.Tower.norm_T_le_one
+#print axioms IspMinimal.Tower.gam_le
+#print axioms IspMinimal.Tower.sum_gam_le
+#print axioms IspMinimal.Tower.up_succ
+#print axioms IspMinimal.Tower.norm_up
+#print axioms IspMinimal.Tower.up_sub
+#print axioms IspMinimal.Tower.W_V
+#print axioms IspMinimal.Tower.Vs_succ_apply
+#print axioms IspMinimal.Tower.Vs_cons_apply
+#print axioms IspMinimal.Tower.Vs_up
+#print axioms IspMinimal.Tower.sum_cons
+#print axioms IspMinimal.Tower.card_signs
+#print axioms IspMinimal.Tower.sum_norm_sq_Vs_le
+#print axioms IspMinimal.Tower.norm_Vm_le
+#print axioms IspMinimal.Tower.norm_Vp_le
+#print axioms IspMinimal.Tower.inner_sep
+#print axioms IspMinimal.Tower.sep_sub
+#print axioms IspMinimal.Tower.opNorm_le_of_inner_le
+#print axioms IspMinimal.Tower.inner_sep_le
+#print axioms IspMinimal.Tower.norm_sep_le
+#print axioms IspMinimal.Tower.split_op
+#print axioms IspMinimal.Tower.inner_Cop
+#print axioms IspMinimal.Tower.rho_zero
+#print axioms IspMinimal.Tower.rho_succ
+#print axioms IspMinimal.Tower.splitting
+#print axioms IspMinimal.Tower.fibers
+#print axioms IspMinimal.exists_embed
+#print axioms IspMinimal.adj_J
+#print axioms IspMinimal.inner_adj
+#print axioms IspMinimal.norm_adj_le
+#print axioms IspMinimal.inner_sub_proj
+#print axioms IspMinimal.norm_sub_proj_le
+#print axioms IspMinimal.norm_proj_eq
+#print axioms IspMinimal.norm_proj_le
+#print axioms IspMinimal.Tower.exists_limit_op
+#print axioms IspMinimal.Tower.isLimit_of_inter
+#print axioms IspMinimal.Tower.exists_limit
+#print axioms IspMinimal.Tower.J_up
+#print axioms IspMinimal.Tower.adj_J_up
+#print axioms IspMinimal.Tower.proj_tendsto
+#print axioms IspMinimal.Tower.limit_step
+#print axioms IspMinimal.Tower.no_invariant_subspace
+#print axioms IspMinimal.exists_no_invariant_subspace
+#print axioms IspMinimal.«theorem»
