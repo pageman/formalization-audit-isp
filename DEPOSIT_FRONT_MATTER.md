@@ -73,7 +73,8 @@ nothing about the truth of either audited theorem.
 
 | field | value |
 |---|---|
-| contributors | one human contributor, ORCID-linked. The venue's rule: *artificial-intelligence systems cannot be contributors* |
+| contributors | **Paul Pajo** — sole author, *Independent Researcher*, ORCID `0000-0002-0044-3114`, `paulamerigo.pajojr@benilde.edu.ph`. One human contributor, ORCID-linked. The venue's rule: *artificial-intelligence systems cannot be contributors* |
+| Hexagon account | `pageman`, signed in with ORCID `0000-0002-0044-3114` — the same iD the paper prints, since the venue reads the ORCID from the sign-in |
 | licence | Apache-2.0 (chosen at deposit; Hexagon keeps copyright, and the deposit is distributed under it) |
 | TeX source | `method_paper.tex` — the seven-section method paper — compiled with pdfLaTeX to `method_paper.pdf` (16 pages, 0 errors, 0 undefined references, 0 overfull boxes). The clean-room check: the uploaded ZIP is extracted to an empty directory and compiled with `pdflatex`; exit status 0, no errors, PDF produced |
 | disclosure labels | "Primarily AI-generated text" + "Human understanding: all parts". Note: the live guidelines page describes the AI-use *supplementary upload* ("such as prompts and transcripts of model responses") rather than a disclosure label; the labels are what the deposit form carries |
@@ -84,7 +85,8 @@ nothing about the truth of either audited theorem.
 ```
 Verification bundle, mirror and citable identifier: <ZENODO-VERSION-DOI>   (https://doi.org/10.5281/zenodo.<VERSION-ID>)
 Public mirror with the pinned commit (the bundle's archive: the checkers, the manifests, the ledgers, the
-  logs, our own Lean, and the ported development the cards import): <GITHUB owner/repository> @ <40-char SHA>
+  logs, our own Lean, and the ported development the cards import):
+  https://github.com/pageman/formalization-audit-isp @ f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439
 Registered formalization record (our own audit propositions, not the audited theorem):
   <PALOMAR-ENTRY-URL>   (https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1)
   verification run: <RUN-URL>
@@ -153,10 +155,11 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
    (2 December 2026, verified live on 2026-12-13); the README's 'link to appear' placeholder was simply never
    updated. The one-deposit-per-UTC-day slot can be spent whenever. What remains open is a *scope* decision, not a
    timing one — see `PRIOR_ART.md`.
-2. **The manuscript body — written.** `method_paper.tex` (16 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) implements §2–§7 of
-   `DEPOSIT_METHODOLOGY_PLAN.md` and carries this front matter unchanged. Only the contributor fields
-   (`[CONTRIBUTOR NAME]`, `[AFFILIATION]`, `[ORCID iD]`, `[EMAIL]`) are still placeholders; they are four macros
-   at the top of the source, so one edit sets them everywhere.
+2. **The manuscript body — written, and the contributor fields are filled.** `method_paper.tex` (16 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) implements §2–§7 of
+   `DEPOSIT_METHODOLOGY_PLAN.md` and carries this front matter unchanged. The four contributor macros were filled
+   on 2026-12-14 (*Paul Pajo*, Independent Researcher, ORCID `0000-0002-0044-3114`,
+   `paulamerigo.pajojr@benilde.edu.ph`) and the PDF was recompiled: the byline on the title page, the address
+   block on the last page and the PDF metadata now all carry the same name.
 3. **The three link slots** — Zenodo DOI, Palomar permalink, prove2.me entry: account-holder steps.
 4. **The uploads are built and checked** — `venue/hexagon_upload_1_source.zip` and
    `venue/hexagon_upload_2_ai_use.zip`, with the gate's report alongside them.

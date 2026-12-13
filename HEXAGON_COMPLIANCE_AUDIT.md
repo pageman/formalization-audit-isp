@@ -82,10 +82,11 @@ cited in the bibliography by commit, which is a citation of prior work, and neit
 
 ## 4. What is still open
 
-1. **R4 — the contributor fields.** `[CONTRIBUTOR NAME]`, `[AFFILIATION]`, `[ORCID iD]`, `[EMAIL]` at the top
-   of `method_paper.tex`. The venue links contributors through ORCID iDs and forbids AI systems as
-   contributors, so this is the one thing only the account holder can close. The gate reports it as
-   ACTION-REQUIRED rather than as a pass.
+1. **R4 — the contributor fields: closed (2026-12-14).** The four macros at the top of `method_paper.tex`
+   were filled — *Paul Pajo*, *Independent Researcher*, ORCID `0000-0002-0044-3114`,
+   `paulamerigo.pajojr@benilde.edu.ph` — and the PDF was recompiled, so the byline, the address block and the
+   PDF metadata agree. The venue links contributors through ORCID iDs and forbids AI systems as contributors;
+   the deposit names one human, and the Hexagon account (`pageman`) is signed in with the same ORCID.
 2. **The three link slots** — Zenodo DOI, Palomar permalink, prove2.me entry (`LINK_CHECKLIST.md`).
 3. **The one-deposit-per-UTC-day slot** is free and unspent; the deposit has been waiting on the account
    holder, not on the slot.

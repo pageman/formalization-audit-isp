@@ -4,23 +4,39 @@
 of it can be done from this environment. Each step names the exact file to edit afterwards, so that the
 manuscript, the front matter and the deposit form never drift apart.
 
-**Order matters:** step 0 first (the venue requires an ORCID-linked human contributor, and the mirror
-must cite the same person), then 1 then 2, then 5, then 6. Steps 3 and 4 are optional slots and can be
-filled later — a missing Palomar or prove2.me entry does not block the deposit.
+**Order matters:** step 0 was first and is now **done** (the venue requires an ORCID-linked human
+contributor, and the mirror must cite the same person); then 1 then 2, then 5, then 6. Steps 3 and 4 are
+optional slots and can be filled later — a missing Palomar or prove2.me entry does not block the deposit.
 
 ---
 
 ## Step 0 — Contributor identity (blocks everything)
 
-1. Register or reuse an ORCID iD for the human contributor.
-2. Edit **one** line of the manuscript, `method_paper.tex`:22:
+**DONE (2026-12-14).** The contributor is **Paul Pajo**, *Independent Researcher*,
+`paulamerigo.pajojr@benilde.edu.ph`, ORCID **`0000-0002-0044-3114`** — the only "Paul Pajo" on the ORCID
+registry ("Paul Amerigo Jr. II", De La Salle University), whose institutional domain matches the address.
+The Hexagon account is **`pageman`** and has to be signed in with that same iD: the venue reads the ORCID
+from the sign-in and prints it beside the name on the record page.
+
+The four macros at the top of `method_paper.tex` were filled with those values and the byline became the
+author's name; the address block and the PDF metadata follow the same macros, so no placeholder survives.
+The venue's rule is explicit: *artificial-intelligence systems cannot be contributors*, so this is one
+human name and one ORCID.
+
+(What was done, for the record:)
+
+1. Register or reuse an ORCID iD for the human contributor. — `0000-0002-0044-3114`
+2. Edit the four macros at the top of the manuscript, `method_paper.tex`:25:
 
    ```
-   \address{\texttt{[CONTRIBUTOR NAME]}, \texttt{[AFFILIATION]}, ORCID \texttt{[ORCID iD]}, \texttt{[EMAIL]}}
+   \newcommand{\contributorname}{Paul Pajo}
+   \newcommand{\contributoraffiliation}{Independent Researcher}
+   \newcommand{\contributororcid}{0000-0002-0044-3114}
+   \newcommand{\contributoremail}{paulamerigo.pajojr@benilde.edu.ph}
    ```
 
-   Replace the four bracketed fields. The venue's rule is explicit: *artificial-intelligence systems
-   cannot be contributors*, so this is one human name and one ORCID.
+   The venue's rule is explicit: *artificial-intelligence systems cannot be contributors*, so this is one
+   human name and one ORCID.
 3. Recompile and copy the PDF back:
 
    ```sh

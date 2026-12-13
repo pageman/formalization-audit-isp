@@ -87,8 +87,10 @@ continuations inside the `verbatim` blocks, whose longest line was 172 pt too wi
 
 ## 7. What is still open
 
-* **Contributor fields.** `\author` and `\address` carry placeholders: `[CONTRIBUTOR NAME]`, `[AFFILIATION]`,
-  `[ORCID iD]`, `[EMAIL]`. The venue requires an ORCID-linked human contributor.
+* **Contributor fields — filled (2026-12-14).** The four macros at the top of `method_paper.tex` were set to
+  *Paul Pajo*, *Independent Researcher*, ORCID `0000-0002-0044-3114`, `paulamerigo.pajojr@benilde.edu.ph`, the
+  byline became the author's name, and the PDF was recompiled (16 pages, 0 errors, 0 undefined references, 0
+  overfull boxes). The venue requires an ORCID-linked human contributor; the deposit has exactly one.
 * **The three link slots** (Zenodo DOI, Palomar permalink, prove2.me entry) remain account-holder steps; the
   Author-comments block in `DEPOSIT_FRONT_MATTER.md` carries them as placeholders.
 * **The timing decision** — nothing has been deposited, and the venue's one-deposit-per-UTC-day allowance is
