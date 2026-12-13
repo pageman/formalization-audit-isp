@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: Auditing AI-generated Lean 4 formalizations — the audit bundle
+message: >-
+  The instrument behind the paper "Auditing AI-generated Lean 4 formalizations: a layered method,
+  applied to two claimed counterexamples to the invariant subspace problem": checkers with negative
+  controls, concordance manifests, falsification-probe ledgers and kernel logs. The Zenodo DOI is
+  minted from a release of this repository and will be added here; the DOI of that record is the
+  citable identifier for this bundle.
+type: dataset
+authors:
+  - family-names: Pajo
+    given-names: Paul
+    orcid: ""
+date-released: "2026-12-13"
+license: Apache-2.0
+repository-code: "https://github.com/pageman/formalization-audit-isp"
+keywords:
+  - formalization audit
+  - Lean 4
+  - AI-generated mathematics
+  - verification methodology
+  - concordance checking
+  - invariant subspace problem
