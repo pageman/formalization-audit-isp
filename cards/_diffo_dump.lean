@@ -1,0 +1,19 @@
+import Minimal.Main
+import Minimal.Tower
+import Minimal.Limit
+import Minimal.Lemma2Split
+import Minimal.Lemma2Reach
+
+#print IspMinimal.exists_no_invariant_subspace
+#print IspMinimal.theorem
+#print IspMinimal.Tower.splitting
+#print IspMinimal.Tower.fibers
+#print IspMinimal.Tower.split_op
+#print IspMinimal.split
+#print IspMinimal.split_one_sign
+#print IspMinimal.reach_of_qual
+#print IspMinimal.qual_reach
+#print IspMinimal.limit_step
+#print IspMinimal.exists_limit_op
+#print IspMinimal.exists_limit
+#print IspMinimal.exists_multipliers

@@ -1,0 +1,998 @@
+{
+ "campaign": "theorem cards for the paper 'The invariant subspace problem on l2' (paper.tex) and its Lean 4 artefact",
+ "generated_utc": "2026-12-10",
+ "artefact": {
+  "repo": "/workspace/isp_lean/isp-hilbert-spaces",
+  "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+  "lean_version": "4.34.1",
+  "mathlib_commit": "d13f23b7"
+ },
+ "labels": {
+  "KERNEL_CHECKED": "the statement was elaborated by Lean's kernel with no errors, in this campaign's own file",
+  "SOURCE_LOCATED": "the cited text exists at the cited line; nothing more is claimed",
+  "NEW_FORMALISATION": "the content is new formalisation, not a transcription of the artefact",
+  "REFUSAL_TO_CERTIFY": "the card records that a correspondence is not established; it is not a refutation"
+ },
+ "cards": [
+  {
+   "id": "C1.1",
+   "paper_section": "1",
+   "title": "fidelity plan for Theorem 1.1",
+   "kind": "fidelity plan (no proof card)",
+   "document": "CARD_C1_1.md",
+   "lean_files": [],
+   "evidence": [
+    "SOURCE_LOCATED",
+    "REFUSAL_TO_CERTIFY"
+   ],
+   "outcome": "the correspondence between the paper's argument and the artefact is not certified; no refutation",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 32,
+     "symbol": "IspMinimal.exists"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 30,
+     "symbol": "exists_no_invariant_subspace"
+    },
+    {
+     "file": "Statement.lean",
+     "line": 17,
+     "symbol": "abbrev L2"
+    },
+    {
+     "file": "Statement.lean",
+     "line": 21,
+     "symbol": "def OnL2"
+    },
+    {
+     "file": "Statement.lean",
+     "line": 27,
+     "symbol": "def ISP"
+    },
+    {
+     "file": "Statement.lean",
+     "line": 32,
+     "symbol": "def HilbertSpaceForm"
+    },
+    {
+     "file": "Solution.lean",
+     "line": 18,
+     "symbol": "theorem onL2"
+    },
+    {
+     "file": "Solution.lean",
+     "line": 22,
+     "symbol": "theorem not_ISP"
+    },
+    {
+     "file": "Solution.lean",
+     "line": 32,
+     "symbol": "theorem hilbert_space_form"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 128,
+     "symbol": "exists_embed"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 270,
+     "symbol": "exists_limit_op"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 451,
+     "symbol": "limit_step"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 568,
+     "symbol": "no_invariant_subspace"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 349,
+     "symbol": "inner_Cop"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 332,
+     "symbol": "split_op"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 412,
+     "symbol": "fibers"
+    },
+    {
+     "file": "Minimal/Construction.lean",
+     "line": 187,
+     "symbol": "def tower"
+    }
+   ]
+  },
+  {
+   "id": "C3.1",
+   "paper_section": "3.2",
+   "title": "the step operators commute",
+   "kind": "theorem card (transcription)",
+   "document": "CARD_C3_1.md",
+   "lean_files": [
+    "Card_C3_1.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED"
+   ],
+   "note": "the paper's slot count D is multiplier-determined (D >= 2d+1); the artefact's Pw d K has d+1 slots",
+   "anchors": [
+    {
+     "file": "Minimal/Slots.lean",
+     "line": 31,
+     "symbol": "abbrev Pw"
+    },
+    {
+     "file": "Minimal/Slots.lean",
+     "line": 55,
+     "symbol": "def lift"
+    },
+    {
+     "file": "Minimal/Lemma2Setup.lean",
+     "line": 61,
+     "symbol": "def yOp"
+    },
+    {
+     "file": "Minimal/Lemma2Setup.lean",
+     "line": 67,
+     "symbol": "yOp_apply"
+    },
+    {
+     "file": "Minimal/Lemma2Setup.lean",
+     "line": 143,
+     "symbol": "yOp_commute"
+    },
+    {
+     "file": "Minimal/Lemma2Setup.lean",
+     "line": 180,
+     "symbol": "yOp_pow_eq_zero"
+    },
+    {
+     "file": "Minimal/Lemma1.lean",
+     "line": 297,
+     "symbol": "exists_multipliers"
+    },
+    {
+     "file": "Minimal/Lemma2.lean",
+     "line": 45,
+     "symbol": "theorem lemma2"
+    }
+   ]
+  },
+  {
+   "id": "C4.1",
+   "paper_section": "4.1",
+   "title": "the tail-sum bound, equation (2)",
+   "kind": "theorem card (transcription of the arithmetic, plus a provenance record)",
+   "document": "CARD_C4_1.md",
+   "lean_files": [
+    "Card_C4_1.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "SOURCE_LOCATED"
+   ],
+   "note": "gamma_le is a field of the abstract Tower record; for the actual construction it is discharged by Link.gamma_le -> linkSeq -> tower.gamma_le",
+   "anchors": [
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 60,
+     "symbol": "structure Tower"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 120,
+     "symbol": "def gam"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 124,
+     "symbol": "gam_succ"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 152,
+     "symbol": "sum_gam_le"
+    },
+    {
+     "file": "Minimal/Construction.lean",
+     "line": 82,
+     "symbol": "γ_le"
+    },
+    {
+     "file": "Minimal/Construction.lean",
+     "line": 170,
+     "symbol": "def linkSeq"
+    },
+    {
+     "file": "Minimal/Construction.lean",
+     "line": 200,
+     "symbol": "γ_le :="
+    }
+   ]
+  },
+  {
+   "id": "C5.1",
+   "paper_section": "5.1",
+   "title": "the counting step of Chebyshev",
+   "kind": "theorem card (new formalisation)",
+   "document": "CARD_C5_1.md",
+   "lean_files": [
+    "Card_C5_1.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "NEW_FORMALISATION"
+   ],
+   "note": "the artefact does not count at all (DEVIATIONS.md R5); here the Lean route is shorter than the paper's, the opposite direction from the section 4/5 operator mismatch",
+   "anchors": [
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 221,
+     "symbol": "card_signs"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 349,
+     "symbol": "inner_Cop"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 412,
+     "symbol": "fibers"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 451,
+     "symbol": "limit_step"
+    }
+   ]
+  },
+  {
+   "id": "C6.1",
+   "paper_section": "6",
+   "title": "artefact verification and the printed-code concordance",
+   "kind": "verification card",
+   "document": "CARD_C6_1.md",
+   "lean_files": [],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "SOURCE_LOCATED"
+   ],
+   "artefacts": [
+    "C6.1_transcript.log",
+    "c61_code_compare.py",
+    "run_checks.sh"
+   ],
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 111,
+     "symbol": "Formalization in Lean"
+    },
+    {
+     "file": "paper.tex",
+     "line": 115,
+     "symbol": "4.34.1"
+    },
+    {
+     "file": "paper.tex",
+     "line": 117,
+     "symbol": "begin{flushleft}"
+    },
+    {
+     "file": "paper.tex",
+     "line": 126,
+     "symbol": "end{flushleft}"
+    },
+    {
+     "file": "scripts/PrintAxioms.lean",
+     "line": 8,
+     "symbol": "print axioms Solution.onL2"
+    },
+    {
+     "file": "scripts/PrintAxioms.lean",
+     "line": 9,
+     "symbol": "print axioms Solution.not_ISP"
+    },
+    {
+     "file": "scripts/PrintAxioms.lean",
+     "line": 10,
+     "symbol": "print axioms Solution.hilbert_space_form"
+    }
+   ]
+  },
+  {
+   "id": "C3.2",
+   "paper_section": "3",
+   "title": "the multiplier lemma (paper Lemma 3.1) in the paper's own index convention",
+   "kind": "statement-lift card",
+   "document": "CARD_C3_2.md",
+   "lean_files": [
+    "Card_C3_2.lean"
+   ],
+   "artefacts": [],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the paper's Lemma 3.1 is proved from IspMinimal.exists_multipliers by the index transport D := d0 + 1 (theorem idx_last); a strictly stronger form is also proved (the paper's hypotheses d >= 1 and tau <= 1 are not needed), so DEVIATIONS R1 is a difference of proof route and not of statement",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 52,
+     "symbol": "lem:1"
+    },
+    {
+     "file": "paper.tex",
+     "line": 53,
+     "symbol": "u_{D-1} = 1"
+    },
+    {
+     "file": "Minimal/Lemma1.lean",
+     "line": 297,
+     "symbol": "theorem exists_multipliers"
+    }
+   ]
+  },
+  {
+   "id": "C1.2",
+   "paper_section": "1",
+   "title": "Theorem 1.1 with the norm clause of paper.tex:36",
+   "kind": "statement-lift card",
+   "document": "CARD_C1_2.md",
+   "lean_files": [
+    "Card_C1_2.lean"
+   ],
+   "artefacts": [],
+   "evidence": [
+    "KERNEL_CHECKED"
+   ],
+   "outcome": "the paper's Theorem 1.1 with its clause 'the operator ... has ||T|| <= 1' is proved on l2; the artefact's headline theorem (Minimal/Main.lean:30) states Theorem 1.1 WITHOUT the norm clause, so the clause is recovered from IsLimit.norm_le (Limit.lean:342) via the same limit operator Minimal/Main.lean builds",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 36,
+     "symbol": "has $\\|T\\| \\le 1$"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 30,
+     "symbol": "theorem exists_no_invariant_subspace"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 391,
+     "symbol": "theorem exists_limit"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 342,
+     "symbol": "norm_le : ‖T‖ ≤ 1"
+    }
+   ]
+  },
+  {
+   "id": "C4.2",
+   "paper_section": "4",
+   "title": "the estimate (3) and the embeddings, lifted from the Tower",
+   "kind": "statement-lift card (with one partial row)",
+   "document": "CARD_C4_2.md",
+   "lean_files": [
+    "Card_C4_2.lean"
+   ],
+   "artefacts": [],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the paper's (3) is lifted out of the Tower record: V-_m b = b, V+_m b = b, and 1/2 sum_± ||V±_m v||^2 <= ||v||^2.  The paper's EQUALITY 1/2 sum_± ||V±_m v||^2 = ||v_0||^2 + ||v_{D-1}||^2 has NO Lean counterpart: only the inequality is formalised (Minimal/Tower.lean:97).  That is a partial row of the concordance table.",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 93,
+     "symbol": "\\tag{3}"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 97,
+     "symbol": "pyth : ∀ n (v : K (n + 1))"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 93,
+     "symbol": "Vm_V : ∀ n (b : K n)"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 95,
+     "symbol": "Vp_V : ∀ n (b : K n)"
+    },
+    {
+     "file": "Minimal/Construction.lean",
+     "line": 88,
+     "symbol": "pyth : ∀ v : b.K"
+    }
+   ]
+  },
+  {
+   "id": "C5.3",
+   "paper_section": "5",
+   "title": "the Splitting step and the budget rho_N, lifted from the Tower",
+   "kind": "statement-lift card",
+   "document": "CARD_C5_3.md",
+   "lean_files": [
+    "Card_C5_3.lean"
+   ],
+   "artefacts": [],
+   "evidence": [
+    "KERNEL_CHECKED"
+   ],
+   "outcome": "the paper's Splitting sentence is lifted from IspMinimal.splitting (Minimal/Tower.lean:374), whose docstring is the paper's sentence, and the paper's budget rho_N := sum_{n<m<=N} gamma_m is unfolded from IspMinimal.rho (Minimal/Tower.lean:365) with n = b and N = b + k",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 104,
+     "symbol": "\\emph{Splitting.}"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 374,
+     "symbol": "theorem splitting"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 365,
+     "symbol": "def rho"
+    }
+   ]
+  },
+  {
+   "id": "C6.2",
+   "paper_section": "6",
+   "title": "the no-sorry / no-axiom claim over the whole development",
+   "kind": "static checker with a self-test",
+   "document": "CARD_C6_2.md",
+   "lean_files": [],
+   "artefacts": [
+    "artefact_sorry_axiom_scan.py",
+    "artefact_sorry_axiom_scan.out"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the import closure of Statement.lean + Solution.lean (13 files) carries NO sorry, no admit, no native_decide, no axiom/opaque declaration and no unsafe escape.  The repository as a whole carries three sorries, all in Challenge.lean, which is outside the closure and whose docstring says it exists to give the Comparator a statement-only file.  The paper's sentence 'It contains no sorry' is therefore true of the development and literally false of the repository: it needs the qualifier.",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 115,
+     "symbol": "It contains no \\texttt{sorry}"
+    },
+    {
+     "file": "Challenge.lean",
+     "line": 16,
+     "symbol": "sorry"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 30,
+     "symbol": "theorem exists_no_invariant_subspace"
+    }
+   ]
+  },
+  {
+   "id": "C1.3",
+   "paper_section": "1",
+   "title": "the pairing of the Lean copies of Theorem 1.1, and the paper's theorem with its norm clause",
+   "kind": "pairing card (DIFFO-era)",
+   "document": "CARD_C1_3.md",
+   "lean_files": [
+    "Card_C1_3.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "NEW_FORMALISATION"
+   ],
+   "outcome": "the two Lean copies of Theorem 1.1 (the interface Statement.OnL2 and the route IspMinimal.exists_no_invariant_subspace) are proved EQUAL (copies_eq), which is the equality Diffo's Prop 3.4 ('another copy') asks for; and the paper's Theorem 1.1 with its norm clause is stated in the paper's own interface notation (card_thm11_full). A third copy (IspMinimal.theorem, Main.lean:70) is recorded rather than dropped.",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 33,
+     "symbol": "There is a bounded operator"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 30,
+     "symbol": "theorem exists_no_invariant_subspace"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 70,
+     "symbol": "theorem «theorem»"
+    },
+    {
+     "file": "Statement.lean",
+     "line": 21,
+     "symbol": "def OnL2"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 342,
+     "symbol": "norm_le : ‖T‖ ≤ 1"
+    }
+   ]
+  },
+  {
+   "id": "C3.3",
+   "paper_section": "3",
+   "title": "the paper's Lemma 3.2(b) Reach and (c) Split, with the paper's constants",
+   "kind": "pairing card (DIFFO-era)",
+   "document": "CARD_C3_3.md",
+   "lean_files": [
+    "Card_C3_3.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the paper's Reach, as the tower's field Tower.reach, and the paper's Split with the paper's constant 24 L_n tau_{n+1}, as Tower.split_op. The copy choice is stated: Reach has 5 Lean copies (the paper's (b) has no single copy: it is composed of qual_reach and reach_of_qual) and the Split family has 15, and the verdict depends on which copy is quoted.",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 65,
+     "symbol": "Reach"
+    },
+    {
+     "file": "paper.tex",
+     "line": 66,
+     "symbol": "Split"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 99,
+     "symbol": "reach : ∀ n (v w : K (n + 1))"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 332,
+     "symbol": "theorem split_op"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 104,
+     "symbol": "split : ∀ n (Ap Am"
+    }
+   ]
+  },
+  {
+   "id": "C4.3",
+   "paper_section": "4",
+   "title": "the paper's gamma-inequality in its min form, and the tail bound (2)",
+   "kind": "new formalisation card (DIFFO-era)",
+   "document": "CARD_C4_3.md",
+   "lean_files": [
+    "Card_C4_3.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "NEW_FORMALISATION",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the paper's gamma-inequality is derived in the paper's own min form (card_gam_le_min) from the artefact's per-index field Tower.gamma_le — the hypothesis-set difference between the two copies of the claim is discharged; and the paper's (2), the tail bound with the constant 1/4, is derived (card_sum_gam_le).",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 89,
+     "symbol": "gamma_{n+1}"
+    },
+    {
+     "file": "paper.tex",
+     "line": 91,
+     "symbol": "sum_{m>n}\\gamma_m"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 85,
+     "symbol": "γ_le : ∀ n k"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 144,
+     "symbol": "theorem gam_le"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 152,
+     "symbol": "theorem sum_gam_le"
+    }
+   ]
+  },
+  {
+   "id": "C5.2",
+   "paper_section": "5",
+   "title": "the paper's mean operator is the artefact's Cop",
+   "kind": "new formalisation card (DIFFO-era)",
+   "document": "CARD_C5_2.md",
+   "lean_files": [
+    "Card_C5_2.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "NEW_FORMALISATION",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the paper's C = E_s (V^s)* A_s V^s is defined in the card as an operator (Mean) and proved EQUAL to the artefact's recursion-defined Cop (mean_eq_Cop), by the inner-product identity Tower.inner_Cop and the separation of the inner product. This closes the operator-level gap that the referee report recorded as a layer-(iii) observation and that Diffo's reason 'leaves x out' makes live for the Splitting claim; the paper's Splitting and Fibers conclusions are then stated with the paper's C (card_splitting_mean, card_fibers).",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 102,
+     "symbol": "Then $C = \\mathbb E_s(V^s)^*A_sV^s$"
+    },
+    {
+     "file": "paper.tex",
+     "line": 104,
+     "symbol": "emph{Splitting.}"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 349,
+     "symbol": "theorem inner_Cop"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 374,
+     "symbol": "theorem splitting"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 412,
+     "symbol": "theorem fibers"
+    }
+   ]
+  },
+  {
+   "id": "D1.1",
+   "paper_section": "1",
+   "title": "which operator is the operator of Theorem 1.1? (the paper's exact identity transfers to the artefact's interface)",
+   "kind": "disproof-target card (DIFFO-era)",
+   "document": "CARD_D1_1.md",
+   "lean_files": [
+    "Card_D1_1.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "NEW_FORMALISATION",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the paper's operator (norm limit of the extensions, EXACT identity on the dense union) and the artefact's operator (strong limit of the compressions, APPROXIMATE identity) are different objects; the card proves (i) density determines the operator, (ii) any operator with the paper's exact identity satisfies the artefact's IsLimit interface with zero error, so Tower.no_invariant_subspace applies to the paper's operator, and (iii) a firing negative control showing the approximate identity does not entail the exact one. The paper's extensions are still not built (layer iii).",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 33,
+     "symbol": "There is a bounded operator"
+    },
+    {
+     "file": "paper.tex",
+     "line": 36,
+     "symbol": "has"
+    },
+    {
+     "file": "paper.tex",
+     "line": 94,
+     "symbol": "unitarily equivalent"
+    },
+    {
+     "file": "paper.tex",
+     "line": 94,
+     "symbol": "exists in norm"
+    },
+    {
+     "file": "paper.tex",
+     "line": 113,
+     "symbol": "not built"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 128,
+     "symbol": "exists_embed"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 270,
+     "symbol": "exists_limit_op"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 348,
+     "symbol": "isLimit_of_inter"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 568,
+     "symbol": "no_invariant_subspace"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 30,
+     "symbol": "exists_no_invariant_subspace"
+    },
+    {
+     "file": "Minimal/Construction.lean",
+     "line": 187,
+     "symbol": "def tower"
+    }
+   ]
+  },
+  {
+   "id": "D3.1",
+   "paper_section": "3",
+   "title": "Lemma 3.2's statement versus what the paper's proof of Reach needs",
+   "kind": "disproof-target card (DIFFO-era)",
+   "document": "CARD_D3_1.md",
+   "lean_files": [
+    "Card_D3_1.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "NEW_FORMALISATION",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the paper's proof of Reach needs Q - d^2 >= d^2 + d, i.e. D >= 2d+1; the artefact's lemma2 statement announces only D >= 3 (2 <= d). The card proves the pairing (the paper's Lemma 3.2 with (a),(b),(c) from the artefact's lemma2), proves the proof-critical inequality is EQUIVALENT to 2q <= d, and fires a negative control (q = 3, d = 2) showing the statement alone is insufficient. The bound IS available (exists_multipliers) and IS used (qual_reach takes it as a hypothesis), so the artefact's proof is sound; only its statement is weaker than the paper's proof needs. Fix: expose 2q <= d in lemma2's conclusion.",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 52,
+     "symbol": "begin{lemma}"
+    },
+    {
+     "file": "paper.tex",
+     "line": 61,
+     "symbol": "Let $(K,t)$ be a block"
+    },
+    {
+     "file": "paper.tex",
+     "line": 65,
+     "symbol": "Reach"
+    },
+    {
+     "file": "paper.tex",
+     "line": 66,
+     "symbol": "Split"
+    },
+    {
+     "file": "paper.tex",
+     "line": 79,
+     "symbol": "Q - d^2"
+    },
+    {
+     "file": "Minimal/Lemma2.lean",
+     "line": 45,
+     "symbol": "theorem lemma2"
+    },
+    {
+     "file": "Minimal/Lemma1.lean",
+     "line": 297,
+     "symbol": "exists_multipliers"
+    },
+    {
+     "file": "Minimal/Lemma2Reach.lean",
+     "line": 42,
+     "symbol": "qual_reach"
+    },
+    {
+     "file": "Minimal/Lemma2Reach.lean",
+     "line": 86,
+     "symbol": "reach_of_qual"
+    },
+    {
+     "file": "Minimal/Lemma2Split.lean",
+     "line": 310,
+     "symbol": "theorem split"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 99,
+     "symbol": "reach"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 104,
+     "symbol": "split"
+    }
+   ]
+  },
+  {
+   "id": "D5.1",
+   "paper_section": "5",
+   "title": "the margin of the Fibers step, and the fate of the 2*delta_N deviation",
+   "kind": "disproof-target card (DIFFO-era)",
+   "document": "CARD_D5_1.md",
+   "lean_files": [
+    "Card_D5_1.lean"
+   ],
+   "evidence": [
+    "KERNEL_CHECKED",
+    "NEW_FORMALISATION",
+    "SOURCE_LOCATED"
+   ],
+   "outcome": "the tightest numerical leaf of the paper (7/8 - sqrt2/4 > 1/2, i.e. 2*sqrt2 < 3) is quantified: the Fibers step works IFF eps*(1+2*sqrt2) < 1/2, i.e. eps < 1/(2+4*sqrt2) ~ 0.130612, and the paper's eps = 1/8 leaves a relative slack of ~4.5%. The 2*delta_N deviation does NOT break the Limit step: from mu/4 <= 2*delta_N and mu > 0 one gets delta_N >= mu/8, contradicting delta_N -> 0 (the candidate disproof is killed); a firing negative control shows the factor 2 is a genuine weakening of the statement.",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 102,
+     "symbol": "Fibers"
+    },
+    {
+     "file": "paper.tex",
+     "line": 104,
+     "symbol": "Splitting"
+    },
+    {
+     "file": "paper.tex",
+     "line": 106,
+     "symbol": "Limit"
+    },
+    {
+     "file": "paper.tex",
+     "line": 107,
+     "symbol": "mu/4"
+    },
+    {
+     "file": "paper.tex",
+     "line": 113,
+     "symbol": "2"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 343,
+     "symbol": "aeval_inter"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 411,
+     "symbol": "proj_tendsto"
+    },
+    {
+     "file": "Minimal/Limit.lean",
+     "line": 451,
+     "symbol": "limit_step"
+    },
+    {
+     "file": "Minimal/Tower.lean",
+     "line": 412,
+     "symbol": "fibers"
+    }
+   ]
+  },
+  {
+   "id": "D6.1",
+   "paper_section": "6",
+   "title": "the section 6 claim, clause by clause",
+   "kind": "disproof-target card (scanner, no Lean file)",
+   "document": "CARD_D6_1.md",
+   "lean_files": [],
+   "artefacts": [
+    "disproof_d6_scan.py"
+   ],
+   "evidence": [
+    "SOURCE_LOCATED",
+    "REFUSAL_TO_CERTIFY"
+   ],
+   "outcome": "paper.tex:115 makes five checkable claims. (C1) 'It contains no sorry' is TRUE of the import closure of Statement.lean + Solution.lean + Minimal/Main.lean (13 files, 0 banned tokens) and FALSE of the repository (Challenge.lean carries 3 sorries at lines 16, 19, 22, outside the closure by design): the literal wording is partly refuted, the mathematics is not. (C2) 'declares no axioms': clean. (C3) 'depends on no axioms other than the three': clean over 157 declarations in the kernel transcript. (C4) 'Lean 4.34.1 and Mathlib at commit d13f23b7': matches the checkout (d13f23b723b8a846827a245b89c10fc7d3f11612). (C5) 'two external checkers accepted the export': REFUSAL_TO_CERTIFY (no Rust/Go toolchain; a second Lean toolchain exceeds the 5 GB cgroup). Two controls fire: the closure must follow an import (planted root -> planted child with a sorry), and the axiom check must reject sorryAx.",
+   "anchors": [
+    {
+     "file": "paper.tex",
+     "line": 113,
+     "symbol": "follows this paper item by item"
+    },
+    {
+     "file": "paper.tex",
+     "line": 115,
+     "symbol": "It contains no"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 30,
+     "symbol": "exists_no_invariant_subspace"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 45,
+     "symbol": "ℓ2_separable"
+    },
+    {
+     "file": "Minimal/Main.lean",
+     "line": 59,
+     "symbol": "ℓ2_not_finiteDimensional"
+    },
+    {
+     "file": "Solution.lean",
+     "line": 18,
+     "symbol": "theorem onL2"
+    },
+    {
+     "file": "Solution.lean",
+     "line": 22,
+     "symbol": "theorem not_ISP"
+    },
+    {
+     "file": "Solution.lean",
+     "line": 32,
+     "symbol": "theorem hilbert_space_form"
+    },
+    {
+     "file": "Challenge.lean",
+     "line": 16,
+     "symbol": "sorry"
+    },
+    {
+     "file": "Challenge.lean",
+     "line": 19,
+     "symbol": "sorry"
+    },
+    {
+     "file": "Challenge.lean",
+     "line": 22,
+     "symbol": "sorry"
+    }
+   ]
+  }
+ ],
+ "sections_without_cards": [
+  {
+   "section": "7",
+   "reason": "related work; the section states no theorem of the paper, so there is nothing to card"
+  }
+ ],
+ "uncarded_nodes": [
+  {
+   "paper": "3.1",
+   "artefact": "Minimal/Lemma1.lean:297",
+   "what": "the multiplier lemma"
+  },
+  {
+   "paper": "3.2 (b) (c)",
+   "artefact": "Minimal/Lemma2Reach.lean, Minimal/Lemma2Split.lean",
+   "what": "Reach and Split"
+  },
+  {
+   "paper": "4",
+   "artefact": "Minimal/Construction.lean:187",
+   "what": "the construction of the tower as an abstract record"
+  },
+  {
+   "paper": "5",
+   "artefact": "Minimal/Tower.lean:332, Minimal/Limit.lean:451",
+   "what": "Splitting and Limit"
+  }
+ ],
+ "pair_rows": {
+  "file": "diffo_pair_rows.json",
+  "checker": "diffo_pair_check.py",
+  "rows": [
+   "S1-THM11",
+   "S3-L31",
+   "S3-L32b",
+   "S3-L32c",
+   "S4-EQ3",
+   "S4-EQ4",
+   "S4-GAM",
+   "S5-SPL",
+   "S5-FIB",
+   "S6-LEAN"
+  ],
+  "note": "every pair row is verified mechanically: the paper quote verbatim at the cited line, every copy resolved at the cited file:line, the hypothesis counts and verdicts recomputed from the sources, the closure membership recomputed, the census count recomputed, the lift theorems present in the card files, and the vocabulary of reasons and evidence labels enforced. Seven negative controls must fire."
+ }
+}
