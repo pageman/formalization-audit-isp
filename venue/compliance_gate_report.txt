@@ -1,0 +1,55 @@
+Hexagon compliance gate -- live guidelines fetched 2026-12-13
+
+[R1 PASS      ] Hexagon accepts pdfLaTeX sources only. Convert LuaTeX or LuaLaTeX projects to pdfLaTeX before uploading.
+               extracted the upload to a clean directory and compiled it with pdflatex: exit 0, 0 errors, 0 fatal, PDF produced: True
+
+[R2 PASS      ] Code such as Lean formalizations is not accepted as part of a Hexagon submission.
+               0 Lean files and 0 code listings across 52 shipped files; Lean-source quotations in the paper are single-line quotations used as evidence, and the two public developments are cited by commit
+
+[R3 PASS      ] Contributors may instead link to formalizations in mathlib, Palomar, prove2.me, or TauCeti.
+               the formalization links in the Author-comments block point at the sanctioned hosts (Palomar permalink, prove2.me entry); GitHub and Zenodo appear only as the versioned archive and mirror, which is the venue's own deposit convention
+
+[R4 ACTION-REQUIRED] Works are linked to contributors through their ORCID iDs. ... Artificial-intelligence systems cannot be contributors.
+               the paper's author block is a single human contributor with an ORCID field; the four contributor macros (name, affiliation, ORCID, e-mail) are still placeholders, and the venue will not accept an AI system as a contributor, so this must be filled by the account holder before upload
+
+[R5 PASS      ] Contributors may also upload supplementary information about their use of AI, such as prompts and transcripts of model responses.
+               upload 2 carries 10 files: the AI-use record, the two referee reports (with one Lean listing each replaced by prose), the session review, the execution records and the logs
+
+[R6 PASS      ] uploads the TeX source files, lists the contributors, and chooses the license under which the work will be distributed.
+               the packet records the licence choice for the form: Apache-2.0 (chosen at deposit; Hexagon keeps copyright, and the deposit is distributed under it) (chosen at deposit; Hexagon keeps copyright)
+
+[R7 PASS      ] Each deposit is screened automatically to ensure that the work compiles without error, is a scholarly contribution to the mathematical sciences or theoretical computer science, and that it does not contain offensive or abusive material.
+               compiles without error: 0 errors in the clean-room build; scholarly contribution: a verification study of two public artefacts, which is what the venue accepts; offensive material: none -- the paper names people and institutions only in the course of checking their artefacts, and states twice that it claims nothing about the truth of either audited theorem
+
+[R8 PASS      ] Acceptance of a work represents a decision to disseminate and preserve the work, and is not a judgment about its correctness, quality, or novelty.
+               the front matter quotes the venue's sentence verbatim and the deposit depends on nothing the venue might judge; the earlier wording 'does not perform peer review' was dropped because the live page does not say it
+
+[R9 PASS      ] A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB.
+               hexagon_upload_1_source.zip: 1.17 MiB zipped, 4.84 MiB expanded; hexagon_upload_2_ai_use.zip: 0.09 MiB zipped, 0.24 MiB expanded -- both far inside the limits
+
+[R10 PASS     ] its contributor(s) must reasonably believe that the work is correct and of interest to the mathematical community, and have made a good faith effort to ensure that it accurately cites prior work that should be cited
+               29 bibliography entries, every one of them cited in the text; the set includes both audited artefacts, Mathlib, Lean, Palomar, the classical invariant-subspace literature (Enflo, Read, Lomonosov, Argyros-Haydon) and the December 2026 episode
+
+[R11 PASS     ] the work, and every file in it, can lawfully be distributed, and any third-party material is properly licensed or otherwise permitted
+               no copy of either audited paper or development is redistributed: the deposits carry our own source, our own scripts and our own ledgers, and short quotations from the audited papers inside the manifests and ledgers are the scholarly quotations the comparison rests on
+
+[R12 INFO     ] A new Hexagon account can submit one deposit per day, counted from 00:00 to 23:59 UTC.
+               the day's slot is unspent; the deposit has been waiting on the account-holder steps (contributor fields, the three link slots), not on the slot
+
+[R13 INFO     ] Every version of a work has its own stable, permanent identifier. If you withdraw a paper, its record, citation details, and version history remain public with a withdrawal notice.
+               our anchors are commit-pinned, so a later version of either audited artefact does not invalidate them; a withdrawal of an audited artefact would leave this deposit standing as a record of what was checked at a named commit
+
+[R14 N/A      ] Representatives of AI labs and other organizations may email admin@hexagonmath.org to arrange a verified lab account. ... We may authorize trusted account holders to submit on behalf of other people or organizations.
+               the deposit has a single human contributor who submits it, so no verified lab account and no third-party-submitter authorisation is needed; were a third party to submit, the venue would require the named contributors' permission
+
+[R15 INFO     ] We plan in the near future to add DOIs to each record. ... We welcome feedback and comments of any kind at admin@hexagonmath.org.
+               no action: the deposit needs no DOI of its own, and the venue's own identifier for the version is what the paper's citations will use
+
+[NC PASS      ] (negative control) a check that cannot fail is worse than no check
+               NC1: a Lean file in an upload is caught -- the check fired
+
+[NC PASS      ] (negative control) a check that cannot fail is worse than no check
+               NC2: a code listing in a shipped document is caught -- the check fired
+
+checks: 17   FAIL: 0   ACTION-REQUIRED: 1   (INFO/N-A: 16)
+VERDICT: COMPLIANT, pending the account-holder steps

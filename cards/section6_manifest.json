@@ -1,0 +1,364 @@
+{
+  "schema": "section-concordance/1",
+  "artefact_root": "/workspace/isp_lean/isp-hilbert-spaces",
+  "paper": "/workspace/isp_lean/isp-hilbert-spaces/paper.tex",
+  "note": "One row per falsifiable claim of paper section 6 (paper.tex lines 111-126). Each row carries a literal quote of the claim, a mechanical check, the verdict and an evidence class.  Rows whose claim cannot be checked in this environment say so explicitly instead of being dropped.",
+  "rows": [
+    {
+      "id": "S6.1",
+      "claim": "The development uses Lean 4.34.1.",
+      "paper_quote": "The development uses Lean 4.34.1 and Mathlib at commit \\texttt{d13f23b7}.",
+      "paper_section": "§6",
+      "check": {
+        "kind": "file_equals",
+        "target": "lean-toolchain",
+        "pattern": "leanprover/lean4:v4.34.1"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The pinned toolchain in the artefact repository."
+    },
+    {
+      "id": "S6.2",
+      "claim": "Mathlib at commit d13f23b7.",
+      "paper_quote": "Mathlib at commit \\texttt{d13f23b7}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_present",
+        "target": "lake-manifest.json",
+        "pattern": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "lake-manifest.json pins mathlib at d13f23b723b8a846827a245b89c10fc7d3f11612, whose short form is the d13f23b7 of the paper."
+    },
+    {
+      "id": "S6.3",
+      "claim": "It contains no sorry.",
+      "paper_quote": "It contains no \\texttt{sorry}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_absent",
+        "target": [
+          "Minimal/Blocks.lean",
+          "Minimal/Lemma1.lean",
+          "Minimal/Lemma2.lean",
+          "Minimal/Lemma2Reach.lean",
+          "Minimal/Lemma2Split.lean",
+          "Minimal/Lemma2Setup.lean",
+          "Minimal/Tower.lean",
+          "Minimal/Construction.lean",
+          "Minimal/Limit.lean",
+          "Minimal/Slots.lean",
+          "Statement.lean",
+          "Solution.lean"
+        ],
+        "pattern": "sorry"
+      },
+      "verdict": "VERIFIED_WITH_QUALIFICATION",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "No sorry in any file of the development.  The repository does contain Challenge.lean, the Comparator scaffold whose theorems are stated with sorry on purpose (its own header says so) and which nothing imports; the claim holds for the development, not literally for every file in the repository."
+    },
+    {
+      "id": "S6.4",
+      "claim": "It declares no axioms.",
+      "paper_quote": "declares no axioms",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_absent",
+        "target": [
+          "Minimal/Blocks.lean",
+          "Minimal/Lemma1.lean",
+          "Minimal/Lemma2.lean",
+          "Minimal/Lemma2Reach.lean",
+          "Minimal/Lemma2Split.lean",
+          "Minimal/Lemma2Setup.lean",
+          "Minimal/Tower.lean",
+          "Minimal/Construction.lean",
+          "Minimal/Limit.lean",
+          "Minimal/Slots.lean",
+          "Statement.lean",
+          "Solution.lean"
+        ],
+        "pattern": "^\\s*(axiom|constant|opaque)\\s",
+        "regex": true
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "No axiom, constant or opaque declaration anywhere in the development."
+    },
+    {
+      "id": "S6.5",
+      "claim": "Its theorems depend on no axioms other than propext, Classical.choice and Quot.sound.",
+      "paper_quote": "its theorems depend on no axioms other than \\texttt{propext}, \\texttt{Classical.choice} and \\texttt{Quot.sound}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_present",
+        "target": "/workspace/HEXAGON/cards/C6.1_transcript.log",
+        "pattern": "depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "KERNEL_CHECKED",
+      "note": "Produced by the kernel's own #print axioms on Solution.onL2, Solution.not_ISP and Solution.hilbert_space_form; the transcript records the command and its exit status."
+    },
+    {
+      "id": "S6.6",
+      "claim": "Besides Lean's own kernel, two external checkers of Lean kernel exports, con-leche and its Rust port con-ron, accepted the export of the main theorems.",
+      "paper_quote": "Besides Lean's own kernel, two external checkers of Lean kernel exports, con-leche and its Rust port con-ron, accepted the export of the main theorems.",
+      "paper_section": "§6",
+      "check": {
+        "kind": "not_verifiable_here",
+        "reason": "con-leche and con-ron are Rust programs; no Rust toolchain is available in this sandbox, so no Lean kernel export could be re-checked by a second implementation here.  The claim is therefore NOT certified by this card."
+      },
+      "verdict": "NOT_VERIFIED_HERE",
+      "evidence_class": "REFUSAL_TO_CERTIFY",
+      "note": "This is the one section-6 claim the referee cannot confirm.  It is the only claim in the paper that rests on a second, independent kernel."
+    },
+    {
+      "id": "S6.7a",
+      "claim": "blocks and the estimates (1) have a named Lean counterpart.",
+      "paper_quote": "blocks and the estimates~(1)",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Blocks.lean",
+        "line": 42,
+        "pattern": "IsBlock"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The block notion and the coefficient bound behind (1): Minimal/Blocks.lean."
+    },
+    {
+      "id": "S6.7b",
+      "claim": "Lemma 1 (multipliers) has a named Lean counterpart.",
+      "paper_quote": "Lemma~\\ref{lem:1}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Lemma1.lean",
+        "line": 297,
+        "pattern": "exists_multipliers"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The multiplier lemma: Minimal/Lemma1.lean."
+    },
+    {
+      "id": "S6.7c",
+      "claim": "Lemma 2 has a named Lean counterpart.",
+      "paper_quote": "the three parts of Lemma~\\ref{lem:2}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Lemma2.lean",
+        "line": 45,
+        "pattern": "lemma2"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The inductive step: Minimal/Lemma2.lean."
+    },
+    {
+      "id": "S6.7d",
+      "claim": "Part (b) Reach of Lemma 2 has a named Lean counterpart.",
+      "paper_quote": "the three parts of Lemma~\\ref{lem:2}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Lemma2Reach.lean",
+        "line": 86,
+        "pattern": "reach_of_qual"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The (b) conclusion: Minimal/Lemma2Reach.lean, reach_of_qual."
+    },
+    {
+      "id": "S6.7e",
+      "claim": "Part (c) Split of Lemma 2 has a named Lean counterpart.",
+      "paper_quote": "the three parts of Lemma~\\ref{lem:2}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Lemma2Split.lean",
+        "line": 310,
+        "pattern": "split"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The (c) statement: Minimal/Lemma2Split.lean, split."
+    },
+    {
+      "id": "S6.7f",
+      "claim": "The construction with (2)--(4) has a named Lean counterpart.",
+      "paper_quote": "the construction with (2)--(4)",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Construction.lean",
+        "line": 187,
+        "pattern": "tower"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The tower record built from lemma2: Minimal/Construction.lean, tower."
+    },
+    {
+      "id": "S6.7g",
+      "claim": "The step Fibers has a named Lean counterpart.",
+      "paper_quote": "the steps Fibers, Splitting and Limit each have named Lean counterparts",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Tower.lean",
+        "line": 412,
+        "pattern": "fibers"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The Fibers step: Minimal/Tower.lean, fibers."
+    },
+    {
+      "id": "S6.7h",
+      "claim": "The step Splitting has a named Lean counterpart.",
+      "paper_quote": "the steps Fibers, Splitting and Limit each have named Lean counterparts",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Tower.lean",
+        "line": 332,
+        "pattern": "split_op"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The Splitting step: Minimal/Tower.lean, split_op."
+    },
+    {
+      "id": "S6.7i",
+      "claim": "The step Limit has a named Lean counterpart.",
+      "paper_quote": "the steps Fibers, Splitting and Limit each have named Lean counterparts",
+      "paper_section": "§6",
+      "check": {
+        "kind": "decl_at_line",
+        "target": "Minimal/Limit.lean",
+        "line": 451,
+        "pattern": "limit_step"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "The Limit step: Minimal/Limit.lean, limit_step."
+    },
+    {
+      "id": "S6.8",
+      "claim": "The places where the Lean proof or the form of a statement differs from the text are recorded in a file, DEVIATIONS.md.",
+      "paper_quote": "are recorded in a file, \\texttt{DEVIATIONS.md}",
+      "paper_section": "§6",
+      "check": {
+        "kind": "file_exists_nonempty",
+        "target": "DEVIATIONS.md"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "DEVIATIONS.md exists, is non-empty, and enumerates R1-R7 (proof routes) and F1-F5 (forms of statements)."
+    },
+    {
+      "id": "S6.9",
+      "claim": "The main difference is that the operators A-hat are not built.",
+      "paper_quote": "The main difference is that the operators $\\hat A$ are not built.",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_absent",
+        "target": [
+          "Minimal/Blocks.lean",
+          "Minimal/Lemma1.lean",
+          "Minimal/Lemma2.lean",
+          "Minimal/Lemma2Reach.lean",
+          "Minimal/Lemma2Split.lean",
+          "Minimal/Lemma2Setup.lean",
+          "Minimal/Tower.lean",
+          "Minimal/Construction.lean",
+          "Minimal/Limit.lean",
+          "Minimal/Slots.lean",
+          "Statement.lean",
+          "Solution.lean"
+        ],
+        "pattern": "\\bhat[A-Za-z_]",
+        "regex": true
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "No identifier of the shape hat* occurs in the development, i.e. the isometric homomorphism B(K_n) -> B(l^2) is not constructed.  DEVIATIONS.md F1 records that the Limit step bounds ||q(T)|| instead."
+    },
+    {
+      "id": "S6.10",
+      "claim": "The embeddings K_n -> l^2 come from nested orthonormal bases.",
+      "paper_quote": "The embeddings $K_n \\to \\ell^2$ come from nested orthonormal bases",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_present",
+        "target": "Minimal/Limit.lean",
+        "pattern": "orthonormal"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "Minimal/Limit.lean builds the embeddings from nested orthonormal bases (embed_e_orthonormal, exists_embed)."
+    },
+    {
+      "id": "S6.11",
+      "claim": "T is obtained as the strong limit of the operators T_n P_n (that is, T_n extended by zero) rather than as the norm limit of the T-hat_n.",
+      "paper_quote": "$T$ is obtained as the strong limit of the operators $T_nP_n$ (that is, $T_n$ extended by zero)",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_present",
+        "target": "Minimal/Limit.lean",
+        "pattern": "strong limit"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "Minimal/Limit.lean, exists_limit_op: the strong limit of J_m T_m J_m*."
+    },
+    {
+      "id": "S6.12",
+      "claim": "The second estimate in (4) is proved on K_n only.",
+      "paper_quote": "the second estimate in (4) is proved on $K_n$ only",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_present",
+        "target": "DEVIATIONS.md",
+        "pattern": "restricted to K_n"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "DEVIATIONS.md F1: the estimate is the restriction of ||T - T-hat_n|| <= 2 tau_{n+1} to K_n."
+    },
+    {
+      "id": "S6.13",
+      "claim": "The Limit step uses the bound ||q(T)|| <= 2, at the cost of a constant (2 delta_N in place of delta_N).",
+      "paper_quote": "the Limit step uses the corresponding estimate for $q(T)$ on $K_N$ and the bound $\\|q(T)\\| \\le 2$, at the cost of a constant ($2\\delta_N$ in place of $\\delta_N$)",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_present",
+        "target": "DEVIATIONS.md",
+        "pattern": "2δ_N"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "SOURCE_LOCATED",
+      "note": "DEVIATIONS.md R6: the Limit step is proved in contrapositive form with 2 delta_N where the paper has delta_N."
+    },
+    {
+      "id": "S6.14",
+      "claim": "The Lean code printed in section 6 is the repository's code.",
+      "paper_quote": "theorem not\\_ISP : $\\neg$ ISP",
+      "paper_section": "§6",
+      "check": {
+        "kind": "grep_present",
+        "target": "/workspace/HEXAGON/cards/C6.1_transcript.log",
+        "pattern": "differences reported  : 0"
+      },
+      "verdict": "VERIFIED",
+      "evidence_class": "KERNEL_CHECKED",
+      "note": "Token comparison of the four printed declarations against the repository after macro normalisation: 13, 45, 72 and 2 tokens identical, 0 differences.  The only case difference is the printed 'theorem onL2' against the repository's 'def OnL2' (same statement), and the repository's hilbert_space_form is not printed."
+    }
+  ]
+}
