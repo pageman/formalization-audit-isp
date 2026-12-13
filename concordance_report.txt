@@ -1,0 +1,91 @@
+Lamport-Lean conformance report
+generated 2026-12-05T05:22:42+00:00
+manifest: /run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/HEXAGON/concordance_manifest.json
+index size: 202356 declaration names
+
+--------------------------------------------------------------------------
+LP-2.1.1                       ANCHOR PASS Minimal/Blocks.lean:42 contains IsBlock
+LP-2.1.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.1.2                       ANCHOR PASS Minimal/Blocks.lean:47 contains Alg2
+LP-2.1.2                       PAPER  PASS §2 occurs in paper.tex
+LP-2.1.3                       ANCHOR PASS Minimal/Blocks.lean:51 contains I1
+LP-2.1.3                       PAPER  PASS §2 occurs in paper.tex
+LP-2.1.4                       ANCHOR PASS Minimal/Blocks.lean:54 contains l1
+LP-2.1.4                       PAPER  PASS §2 occurs in paper.tex
+LP-2.1.5                       ANCHOR PASS Minimal/Blocks.lean:57 contains ell
+LP-2.1.5                       PAPER  PASS §2 occurs in paper.tex
+LP-2.1.6                       ANCHOR PASS Minimal/Blocks.lean:61 contains CoeffBound
+LP-2.1.6                       PAPER  PASS §2 occurs in paper.tex
+LP-2.2.1                       ANCHOR PASS Minimal/Blocks.lean:196 contains norm_pow_le_one
+LP-2.2.1                       CITES  PASS mul_le_of_le_one_right
+LP-2.2.1                       CITES  PASS norm_mul_le
+LP-2.2.1                       CITES  PASS ContinuousLinearMap.norm_id_le
+LP-2.2.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.3.1                       ANCHOR PASS Minimal/Blocks.lean:204 contains norm_aeval_le
+LP-2.3.1                       CITES  PASS norm_sum_le
+LP-2.3.1                       CITES  PASS norm_smul
+LP-2.3.1                       CITES  PASS mul_le_of_le_one_right
+LP-2.3.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.4.1                       ANCHOR PASS Minimal/Blocks.lean:212 contains norm_pow_intertwine
+LP-2.4.1                       CITES  PASS norm_add_le
+LP-2.4.1                       CITES  PASS ContinuousLinearMap.opNorm_comp_le
+LP-2.4.1                       CITES  PASS mul_le_of_le_one_left
+LP-2.4.1                       CITES  PASS mul_le_of_le_one_right
+LP-2.4.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.5.1                       ANCHOR PASS Minimal/Blocks.lean:237 contains norm_aeval_intertwine
+LP-2.5.1                       CITES  PASS norm_sum_le
+LP-2.5.1                       CITES  PASS norm_smul
+LP-2.5.1                       CITES  PASS mul_le_mul_of_nonneg_left
+LP-2.5.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.6.1                       ANCHOR PASS Minimal/Blocks.lean:252 contains norm_aeval_sub_le
+LP-2.6.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.7.1                       ANCHOR PASS Minimal/Blocks.lean:129 contains ell_X2_mul_le
+LP-2.7.1                       CITES  PASS Finset.sum_le_sum
+LP-2.7.1                       CITES  PASS Finset.mul_sum
+LP-2.7.1                       CITES  PASS Polynomial.coeff_X_pow_mul'
+LP-2.7.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.7.1                       PAPER  PASS (1) occurs in paper.tex
+LP-2.8.1                       ANCHOR PASS Minimal/Blocks.lean:259 contains norm_aeval_le_of_coeff
+LP-2.8.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.8.1                       PAPER  PASS (1) occurs in paper.tex
+LP-2.9.1                       ANCHOR PASS Minimal/Blocks.lean:264 contains norm_aeval_sub_le_of_coeff
+LP-2.9.1                       CITES  PASS mul_le_mul_of_nonneg_right
+LP-2.9.1                       PAPER  PASS §2 occurs in paper.tex
+LP-2.9.1                       PAPER  PASS (1) occurs in paper.tex
+LP-2.10.1                      ANCHOR PASS Minimal/Blocks.lean:270 contains norm_aeval_X2_sub_le_of_coeff
+LP-2.10.1                      CITES  PASS mul_le_mul_of_nonneg_right
+LP-2.10.1                      PAPER  PASS §2 occurs in paper.tex
+LP-2.10.1                      PAPER  PASS (1) occurs in paper.tex
+LP-2.11.1                      ANCHOR PASS Minimal/Blocks.lean:333 contains exists_coeffBound
+LP-2.11.1                      CITES  PASS Module.finBasis
+LP-2.11.1                      CITES  PASS Classical.choose
+LP-2.11.1                      PAPER  PASS §2 occurs in paper.tex
+LP-2.12.1                      ANCHOR PASS Minimal/Blocks.lean:347 contains one_le_Lconst
+LP-2.12.1                      PAPER  PASS §2 occurs in paper.tex
+LP-2.13.1                      ANCHOR PASS Minimal/Blocks.lean:382 contains IsBlock.pow_eq_zero
+LP-2.13.1                      CITES  PASS X_pow_dvd_iff
+LP-2.13.1                      PAPER  PASS §2 occurs in paper.tex
+LP-2.14.1                      ANCHOR PASS Minimal/Blocks.lean:400 contains IsBlock.finrank_eq
+LP-2.14.1                      CITES  PASS finrank_eq_card_basis
+LP-2.14.1                      CITES  PASS Fintype.linearIndependent_iff
+LP-2.14.1                      PAPER  PASS §2 occurs in paper.tex
+LP-2.15.1                      ANCHOR PASS Minimal/Blocks.lean:445 contains IsBlock.reach
+LP-2.15.1                      CITES  PASS WfDvdMonoid.max_power_factor
+LP-2.15.1                      CITES  PASS irreducible_X
+LP-2.15.1                      CITES  PASS IsCoprime
+LP-2.15.1                      PAPER  PASS §2 occurs in paper.tex
+LP-2.15.1                      PAPER  PASS fact (B) occurs in paper.tex
+l1_nonneg [support]            ANCHOR PASS Minimal/Blocks.lean:66
+ell_nonneg [support]           ANCHOR PASS Minimal/Blocks.lean:69
+aeval_eq_sum_supp [support]    ANCHOR PASS Minimal/Blocks.lean:191
+wt_add_le [support]            ANCHOR PASS Minimal/Blocks.lean:84
+wt_smul [support]              ANCHOR PASS Minimal/Blocks.lean:94
+wt_sum_le [support]            ANCHOR PASS Minimal/Blocks.lean:100
+l1_sum_le [support]            ANCHOR PASS Minimal/Blocks.lean:117
+ell_sum_le [support]           ANCHOR PASS Minimal/Blocks.lean:122
+block_aeval_mul [support]      ANCHOR PASS Minimal/Blocks.lean:357
+block_pow_mul [support]        ANCHOR PASS Minimal/Blocks.lean:361
+block_aeval_eq_sum [support]   ANCHOR PASS Minimal/Blocks.lean:365
+--------------------------------------------------------------------------
+checks: 82   PASS: 82   FAIL: 0
+VERDICT: CONCORDANCE HOLDS

@@ -1,0 +1,115 @@
+# Static scan of Alpöge statements_only archive (https://alpo.ge/statements_only.tar.gz)
+# Retrieved 2026-12-13; measurements below are ours, not quoted.
+
+=== files ===
+41
+=== total lines ===
+7424
+=== sorry tally ===
+41
+--- files with no sorry ---
+
+=== other placeholder / escape forms ===
+admit: 0
+native_decide: 0
+axiom decls: 0
+opaque decls: 0
+=== imports (top 10) ===
+     40 import Mathlib
+=== sample file: AbcInequalityRationals.lean (first 45 lines) ===
+import Mathlib
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbcInequalityRationals
+
+section
+
+namespace AbcStatement
+
+open NumberField Height IsDedekindDomain Real Module
+
+def naturalRadical (m : ℕ) : ℕ := ∏ p ∈ m.primeFactors, p
+
+def NaturalInequalityAt (ε K : ℝ) : Prop :=
+  ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c → (c : ℝ) ≤ K * (naturalRadical (a * b * c) : ℝ) ^ (1 + ε)
+
+end AbcStatement
+
+end
+
+section
+
+namespace AbcStatement
+
+def tower : ℕ → ℕ → ℕ
+  | 0, x => x
+  | h + 1, x => 2 ^ tower h x
+
+end AbcStatement
+
+end
+
+section
+
+namespace AbcStatement
+
+def AbcInequality : Prop := ∀ n : ℕ, NaturalInequalityAt (1 / (n + 1)) (tower 3 (12 * n + 90) : ℕ)
+
+end AbcStatement
+
+end
+
+
+=== per-file: theorem/lemma count vs sorry count ===
+FILE                                       THMS  SORRIES
+AbcInequalityFields.lean                      1        1
+AbcInequalityRationals.lean                   1        1
+AbcInequalityRelative.lean                    1        1
+ArtinHolomorphy.lean                          1        1
+BogomolovMiyaokaYau.lean                      1        1
+BombieriLangConjecture.lean                   1        1
+BombieriLangHeights.lean                      1        1
+BombieriLangHypersurface.lean                 1        1
+ClassGroupsAndFields.lean                     1        1
+DedekindConjecture.lean                       1        1
+EffectiveFaltings.lean                        1        1
+EffectiveFaltingsCosets.lean                  1        1
+EffectiveMordell.lean                         1        1
+EffectiveMordellSharp.lean                    1        1
+EffectiveRidout.lean                          1        1
+EffectiveRoth.lean                            1        1
+EffectiveShafarevich.lean                     1        1
+EffectiveSubspace.lean                        1        1
+ErdosSzemeredi.lean                           1        1
+ExtendedRiemannHypothesis.lean                1        1
+FourTermEquation.lean                         1        1
+FueterPolyaConjecture.lean                    1        1
+FueterPolyaExplicit.lean                      1        1
+HeightConjecture.lean                         1        1
+LangSilvermanConjecture.lean                  1        1
+MordellPlaneCurves.lean                       1        1
+PolynomialValues.lean                         1        1
+SerreUniformityQuestion.lean                  1        1
+ShafarevichVarieties.lean                     1        1
+SharpMordellConjecture.lean                   1        1
+SkolemPositivity.lean                         1        1
+SkolemProblem.lean                            1        1
+SzpiroConjecture.lean                         1        1
+SzpiroConjectureSharp.lean                    1        1
+TorsionConjecture.lean                        1        1
+UniformBombieriLang.lean                      1        1
+UniformMordellCount.lean                      1        1
+UniformMordellCountSharp.lean                 1        1
+VojtaConjecture.lean                          1        1
+ZilberPinkConjecture.lean                     1        1
+ZilberPinkHeights.lean                        1        1
+TOTAL theorems/lemmas: 41   TOTAL sorries: 41
+
+=== the one file that does not import Mathlib ===
+ArtinHolomorphy.lean
+
+=== ExtendedRiemannHypothesis.lean: theorem names and sorry lines ===
+14:theorem statement : Statement := sorry
