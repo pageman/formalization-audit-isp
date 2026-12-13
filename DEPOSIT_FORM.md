@@ -24,7 +24,8 @@ The venue's own deposits put DOIs, repository links and a manuscript-to-proof ma
 ```
 Verification bundle, mirror and citable identifier: <ZENODO-VERSION-DOI>   (https://doi.org/10.5281/zenodo.<VERSION-ID>)
 Public mirror with the pinned commit (the bundle's archive: the checkers, the manifests, the ledgers, the
-  logs, our own Lean, and the ported development the cards import): <GITHUB owner/repository> @ <40-char SHA>
+  logs, our own Lean, and the ported development the cards import):
+  https://github.com/pageman/formalization-audit-isp @ f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439
 Registered formalization record (our own audit propositions, not the audited theorem):
   <PALOMAR-ENTRY-URL>   (https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1)
   verification run: <RUN-URL>
@@ -212,6 +213,12 @@ the manuscript. Our layer-1 result is weaker than that audit's; at layers 2 and 
 line-by-line mathematical audit of §§2–6 and reports the argument *airtight*; our reading of the limit step differs,
 and the difference is the one the artefact's own `DEVIATIONS.md` records.
 
+**Our own statement-level observation is on that tracker too.** On 13 December 2026 we opened
+`anthropics/formal-math` issue #80: that the formalized Step Lemma's conclusion does not expose the bound
+`2 * q ≤ d` that the artefact's own Reach lemma requires as an explicit hypothesis. It is a statement/interface
+observation, not a mathematical one — no claim about the truth of the theorem, and the artefact's priority is
+unaffected. The body cites the checkable record (our mirror at a pinned commit) and the #75 cross-reference.
+
 **A second claimed counterexample now exists**, with a Lean development pinned to our toolchain:
 Mathur–Gupta, arXiv:2612.12033 (7 December 2026), `github.com/DaidipyaMathur/ISP-LP`, all reflexive $L^p$,
 $1<p<\infty$.
@@ -228,6 +235,11 @@ written against: priority attaches to the checkable record.** Full record with p
 **Full evidence, with URLs and dates, in `HEXAGON/PRIOR_ART.md`.** Two scope decisions follow from it: what the
 deposit becomes, and whether the one clearly original finding — that the reach lemma's Lean statement is weaker
 than the paper's proof requires — is reported to the artefact's issue tracker.
+
+**The second decision was taken and executed on 2026-12-13: the finding was reported to the artefact's own
+tracker as [anthropics/formal-math issue #80](https://github.com/anthropics/formal-math/issues/80)** — under our
+names, with no priority claim, with the #75 cross-reference in the text, and with the comparative `ISP-LP` point.
+The posted body is byte-identical to `HEXAGON/ISSUE_D3_1_body_posted.md`.
 
 ---
 
@@ -260,7 +272,7 @@ contributor chose the comparative shape: one instrument, two artefacts. `method_
 | `HEXAGON/concordance_manifest_lp.json` | artefact B's manifest — 13 rows, every quotation extracted mechanically from the paper's LaTeX source by `_build_lp_manifest.py`, every anchor verified against the development |
 | `HEXAGON/_build_lp_manifest.py` | the builder; a marker that is absent or ambiguous aborts the build |
 | `HEXAGON/cards/comparative_claims_scan.py` | the claim scanner, one code path over both roots, ending with a planted-file control that must fire |
-| `HEXAGON/ISSUE_D3_1_draft.md` | the **draft** GitHub issue for artefact A, for the contributor's approval; nothing has been posted |
+| `HEXAGON/ISSUE_D3_1_draft.md` | the GitHub issue for artefact A and its posting record — **posted 13 December 2026 as [anthropics/formal-math#80](https://github.com/anthropics/formal-math/issues/80)**, body byte-identical to `ISSUE_D3_1_body_posted.md` |
 | `HEXAGON/PRIOR_ART.md` | the prior-art and competitive-landscape record with URLs and dates |
 
 **Verified on 2026-12-13.** Concordance checker on artefact B: 13 rows, 13 exact anchors, 13 verified
@@ -317,7 +329,7 @@ references, 0 overfull boxes).
 **New files in the bundle:** `PRIORITY_EPISODE.md` (the 7–12 December priority case, measured) and
 `alpoge_statements_scan.log` (our own scan of the announcement archive), `DISPROOF_TARGETS_B.md` (the second
 ledger), `LINK_CHECKLIST.md` (the
-account-holder steps, step by step), `ISSUE_D3_1_body.md` (the final text of the issue, ready to post),
+account-holder steps, step by step), `ISSUE_D3_1_body.md` (the text of the issue, posted 13 December 2026 as `anthropics/formal-math#80`; the posted text is `ISSUE_D3_1_body_posted.md`),
 `_stage_lp_deps.sh` (reuses the
 first artefact's prebuilt dependency oleans, since both pin the same library revision),
 `_lp_serial_elab.sh` (the serial elaboration and axiom probe for the second artefact),

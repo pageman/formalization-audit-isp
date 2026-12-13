@@ -15,6 +15,13 @@ Everything below was checked against the platforms' own live documents on 2026-1
 field (the venue has no repository field, and no code field either: code cannot be in the submission at all);
 it is a line inside the free-text Author comments, and it is the line everything else hangs from.
 
+**It is live.** `https://github.com/pageman/formalization-audit-isp`, created and filled on 2026-12-13
+through the GitHub connector, publicly readable without authentication. The bundle is pinned at
+`f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`, the posted issue body at `621294dae4168a3c5006b51706eb1db9471d6468`;
+the mirror may grow, those two commits do not move. It holds the bundle and our
+own Lean (27 `.lean` files); the ported copy of artefact A's modules is deliberately not there yet and lands with
+their `LICENSE` and `NOTICE` when the port is finished.
+
 **What is expected to be there.** The mirror is the *mutable home of the files*, and it is what the other three
 slots refer to. Its expected content is the bundle, plus the Lean the venue forbids in the submission:
 
@@ -33,7 +40,7 @@ by commit).
 **The line itself**, and why the SHA is in it:
 
 ```
-Public mirror with the pinned commit: https://github.com/<owner>/<repo> @ <40-char SHA>
+Public mirror with the pinned commit: https://github.com/pageman/formalization-audit-isp @ f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439
 ```
 
 Every anchor in the paper is a `file:line` at a pinned commit, so a moving branch URL would break the
@@ -208,6 +215,8 @@ Proof-checking service entries for the Lamport-style conversion:
   https://prove2.me/missions/ISP_Audit_Section2
 ```
 
-Both the mirror line and the Zenodo line can be filled as soon as step 1 of `LINK_CHECKLIST.md` is done. The
-Palomar and prove2.me lines are optional: the venue says contributors *may* link to formalizations, so a missing
-record does not block the deposit, and a later version of the deposit can carry them.
+The mirror line is now filled. The Zenodo line needs the DOI (and a `v1.0.0` release on the mirror — the
+connector exposes no release or tag creation, so that one click is yours, or Zenodo can take the bundle as a
+manual upload instead). The Palomar and prove2.me lines are optional: the venue says contributors *may* link to
+formalizations, so a missing record does not block the deposit, and a later version of the deposit can carry
+them.

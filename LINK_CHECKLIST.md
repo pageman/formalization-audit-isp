@@ -43,7 +43,17 @@ filled later — a missing Palomar or prove2.me entry does not block the deposit
 The mirror is where the Lean and the audit scripts live; the PDF carries no Lean source, by the venue's
 rule.
 
-1. Create a **public** repository, e.g. `<owner>/formalization-audit-isp`.
+1. **DONE (2026-12-13, through the GitHub connector).** The public repository
+   **`https://github.com/pageman/formalization-audit-isp`** carries the bundle, our own Lean (27 `.lean` files)
+   and the posted issue body, and no credential. Two immutable pins: the **bundle** at
+   **`f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`** — the commit every anchor and every citation names — and the
+   **posted issue body** at **`621294dae4168a3c5006b51706eb1db9471d6468`** (
+   `issue/ISSUE_D3_1_body_posted.md`). The mirror may grow; those two commits do not move. The ported copy
+   of the first artefact's modules is deliberately **not** there yet, and lands with their `LICENSE` and
+   `NOTICE` when the port is finished.
+
+   (Original steps, for reference:)
+   Create a **public** repository, e.g. `<owner>/formalization-audit-isp`.
 2. Copy in the bundle — `/workspace/HEXAGON` — as follows:
 
    | include | why |
@@ -176,13 +186,58 @@ Then paste the Author-comments block (step 5) into the venue's form and submit.
 Approved by you on 2026-12-13 and revised to carry the comparative point. The final text is in
 `/workspace/HEXAGON/ISSUE_D3_1_draft.md`, together with the exact `gh` and `curl` commands.
 
-This environment has **no GitHub credential and no GitHub connector**, so it must be posted from your
-account. Either run the command yourself, or store a token with `public_repo` scope in the secret store
-as `GITHUB_TOKEN` and I will post it and report the URL.
+**DONE (2026-12-13).** Posted as **[anthropics/formal-math issue #80](https://github.com/anthropics/formal-math/issues/80)**
+(author `pageman`, opened 13 December 2026 17:59 UTC). The posted body is byte-identical to
+`ISSUE_D3_1_body_posted.md` — 5728 bytes, sha256 `0a02c48fd22b2cca3ae1b3d3cb34d85a9db2fe9dfad7d01ec57ee319b769cec0` —
+and it was read back anonymously afterwards to confirm what is on the tracker.
 
-**Before you post, one decision remains:** the issue names `ISP-LP` and arXiv:2612.12033 and notes that
-we have not reported the same point to those authors. If you want the issue to stay strictly about the
-Anthropic artifact, say so and I will cut that section first.
+**How.** The connector's App cannot write to the repository: its installation is scoped to repositories where the
+account holder has admin rights, and `anthropics/formal-math` is Anthropic's, so the attempt returned
+`403 Resource not accessible by integration`. The post was therefore made through the REST API with a classic
+personal access token held in the secret store as `GITHUB_TOKEN` and referenced only as `${GITHUB_TOKEN}` inside a
+single call: never printed, never written to a file, never in the mirror or the bundle.
+
+**Token hygiene — worth acting on.** The token that was supplied carries far more than the `public_repo` scope
+we asked for: the `x-oauth-scopes` header lists `repo`, `delete_repo`, `admin:org`, `admin:enterprise`,
+`workflow` and more. It was also pasted into a chat, so it is now in that transcript. **Revoke it on GitHub
+after the post**, and if the second (`ISP-LP`) issue is wanted, mint a fresh token with `public_repo` only and
+a short expiry.
+
+*Why a classic token and not a fine-grained one* (GitHub's own words, checked 2026-12-14): *"Only personal
+access tokens (classic) have write access for public repositories that are not owned by you or an organization
+that you are not a member of."* `anthropics/formal-math` is exactly such a repository, so a fine-grained token
+cannot file there — it would fail the way the App did. The REST docs note that *"any user with pull access to a
+repository can create an issue"*, so read access plus issue-write is the whole of it.
+
+*Scope, minimally:* `public_repo` **only**. Leave `repo` (which would add every private repository),
+`admin:org`, `write:org`, `delete_repo`, `gist` and `workflow` unchecked; set a short expiry and revoke after
+the post. The token is used once, as `${GITHUB_TOKEN}` in a single REST call; it is never printed, never
+written to a file, and never enters the mirror.
+
+*The same token would cover the second, still-unapproved issue* on `DaidipyaMathur/ISP-LP`, if you decide to
+open it.
+
+*The zero-credential route:* open `https://github.com/anthropics/formal-math/issues/new` and paste
+`ISSUE_D3_1_body_posted.md`. I can read the result back through the connector (reads work) and record the
+issue number and URL in the packet. The final text is already composed and waiting in `ISSUE_D3_1_body_posted.md` — it cites
+issue #75 as prior art, keeps the comparative `ISP-LP` point, and points at the mirror at the pinned commit
+`f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`. Alternatively, paste that file into the issue box yourself; it needs no credential to read.
+
+   **The body is public.** It was published to the mirror on 2026-12-13 (commit `621294dae4168a3c5006b51706eb1db9471d6468`,
+   blob `55be21e75586fd5434e8bdb6d51b8e444aae7e45`), so it can be fetched without any credential:
+
+   ```
+   https://raw.githubusercontent.com/pageman/formalization-audit-isp/621294dae4168a3c5006b51706eb1db9471d6468/issue/ISSUE_D3_1_body_posted.md
+   ```
+
+   (Verified 2026-12-13: HTTP 200 unauthenticated, 5728 bytes, sha256
+   `0a02c48fd22b2cca3ae1b3d3cb34d85a9db2fe9dfad7d01ec57ee319b769cec0`, byte-identical to the local file. The same
+   path on `main` resolves to the same bytes.) The body is *not* part of the venue deposit, because it contains
+   Lean quotations and the deposit carries no code listings.
+
+**The last decision, resolved (2026-12-13):** the issue names `ISP-LP` and arXiv:2612.12033 and notes that
+we have not reported the same point to those authors. The contributor approved the comparative point, so that
+section is in the posted text of issue #80. The `ISP-LP` issue itself is still unapproved and unposted.
 
 There is also a follow-up you may or may not want: the identical observation applies to
 `DaidipyaMathur/ISP-LP` itself (`Minimal/Lemma2.lean`:42, `Minimal/Lemma2Reach.lean`:22,

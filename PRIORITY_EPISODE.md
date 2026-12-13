@@ -125,7 +125,8 @@ deference in the README is a commitment the community may hold the release to.
    argument.
 4. **Timing.** The episode argues for shipping our own checkable record promptly rather than late, and for
    posting the specific, checkable finding on the first artefact (the reach lemma's statement) to the
-   artefact's own issue tracker, where it is checkable rather than merely assertable.
+   artefact's own issue tracker, where it is checkable rather than merely assertable. **Done on 2026-12-13:**
+   [anthropics/formal-math issue #80](https://github.com/anthropics/formal-math/issues/80).
 
 ---
 

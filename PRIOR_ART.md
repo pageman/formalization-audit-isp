@@ -132,7 +132,11 @@ counterexamples — is not derivative of anything that exists; it is the natural
    `ISP-LP`, which is the same toolchain. This is new work, not a re-shaping.
 4. Independently of the venue: the `D3.1` finding (the reach lemma's statement is weaker than the paper's proof)
    is worth reporting to the artefact's own issue tracker, where an issue claiming airtightness is already open.
-   Posting under our names is a decision for the contributor, not for the method.
+   Posting under our names is a decision for the contributor, not for the method. **Taken and executed on
+   2026-12-13: the contributor approved it, and the finding was posted as
+   [anthropics/formal-math issue #80](https://github.com/anthropics/formal-math/issues/80)** — statement/interface
+   scope only, with the #75 cross-reference and the comparative `ISP-LP` point, and with no claim on the truth
+   of the theorem or on its priority.
 
 ---
 
