@@ -44,11 +44,11 @@ nowhere in it), and its three claims resolve as follows.
 | what | where | state |
 |---|---|---|
 | the audit bundle | https://github.com/pageman/formalization-audit-isp | public; the mirror grows, the audited artefacts' commits do not move |
-| the citable archive | Zenodo [10.5281/zenodo.25208043](https://doi.org/10.5281/zenodo.25208043) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684` and `10.5281/zenodo.25198446`) | public, v1.0.3 |
+| the citable archive | Zenodo [10.5281/zenodo.25210364](https://doi.org/10.5281/zenodo.25210364) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684`, `10.5281/zenodo.25198446` and `10.5281/zenodo.25208043`) | public, v1.0.4 |
 | the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
 | the Palomar package | https://github.com/pageman/isp-audit-palomar, submitted commit `96aacc76a6d683534762c29065c3b1885152d540` | public; **verified, reviewed, not registered** |
 | the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | public; conclusion `success`, no error, no warning |
-| the prove2.me cards | https://prove2.me/theorems/IspAudit.Section2.l1_nonneg, and ten sibling pages | public; all eleven carry the status `Proved` |
+| the prove2.me cards | https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b, and ten sibling pages | public; all eleven carry the status `Proved`; a page is addressed by the card's identifier, not by the name of the declaration |
 | the hexagonmath.org deposit | — | **not submitted** — needs the ORCID sign-in and the author's upload |
 
 ## 4. The Palomar package — SUBMITTED, VERIFIED, REVIEWED, NOT REGISTERED
@@ -158,7 +158,7 @@ and what the paper reports is the review's substance, including the comment that
 | Palomar: strengthen and resubmit | author | a decision rather than a blocker. The registry's review found blocking problems and refuses to register this one, so no permalink exists. A strengthened package and a fresh submission would carry a permalink this deposit does not have |
 | the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags; a classic PAT can |
 | the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | unapproved; same token need |
-| rotate the pasted GitHub and Zenodo tokens | author | the Zenodo token is live and was used for `v1.0.3`; the GitHub PAT should be revoked once the pushes are done |
+| rotate the pasted GitHub and Zenodo tokens | author | the Zenodo token is live and was used for `v1.0.4`; the GitHub PAT should be revoked once the pushes are done |
 
 ## 7. The local Lean environments, and the prove2.me payload (2026-12-14, second pass)
 

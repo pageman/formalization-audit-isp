@@ -82,14 +82,16 @@ mirror's release tag, and the two audited commits recorded as related identifier
 the **version DOI**; the concept DOI is the pointer for a later version and belongs in the paper's availability
 line.
 
-**Live as of 2026-12-14, 19:20 UTC.** **Version DOI `10.5281/zenodo.25208043`** (https://doi.org/10.5281/zenodo.25208043),
-concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25208043. Three earlier versions of the
+**Live as of 2026-12-15, 04:2x UTC.** **Version DOI `10.5281/zenodo.25210364`** (https://doi.org/10.5281/zenodo.25210364),
+concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25210364. Four earlier versions of the
 same work stay public with their own DOIs: `10.5281/zenodo.25176953` (`v1.0.0`), which holds the manuscript before the
 public-record layer was added; `10.5281/zenodo.25197684` (`v1.0.1`), which carries the link layer but whose bundled
-integrity baseline was one edit behind two of its own files; and `10.5281/zenodo.25198446` (`v1.0.2`), whose manuscript
-PDF is byte-identical to the one in `v1.0.3`. Version `v1.0.3` is the one deposited: the same manuscript, with a bundle
-archive whose own baseline verifies against every file it carries, and with the compliance report's two explanatory
-sentences corrected. All were uploaded through the REST API rather than the GitHub-integration
+integrity baseline was one edit behind two of its own files; `10.5281/zenodo.25198446` (`v1.0.2`) and
+`10.5281/zenodo.25208043` (`v1.0.3`), both of which carry a manuscript PDF byte-identical to the one in `v1.0.4`.
+Version `v1.0.4` is the one deposited: the same manuscript with the proof-checking service's card addresses
+corrected to the identifiers the platform actually serves, with a bundle archive whose own baseline verifies
+against every file it carries, and with the compliance report's two explanatory sentences corrected. All were
+uploaded through the REST API rather than the GitHub-integration
 route, so each record carries the five files listed above directly.
 
 ## Slot 2 — Palomar: a registry record for a machine-checked formalization
@@ -183,21 +185,25 @@ returns HTTP 200 like every other URL on the site — names a mission that does 
 the slot points at instead, is the eleven published cards themselves.
 
 **What the slot carries.** One theorem page per published card, in the platform's own URL shape
-`https://prove2.me/theorems/<Theorem_Name>`:
+`https://prove2.me/theorems/<card identifier>`:
 
 | link | what it holds |
 |---|---|
-| `https://prove2.me/theorems/IspAudit.Section2.l1_nonneg` | the coefficient-sum norm is nonnegative |
-| `https://prove2.me/theorems/IspAudit.Section2.ell_nonneg` | the degree-weighted coefficient sum is nonnegative |
-| `https://prove2.me/theorems/IspAudit.Section2.ell_X2_mul_le` | the shift `p ↦ X²p` costs a factor of two in the weighted sum |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_pow_le_one` | a contraction has powers of norm at most one |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_le` | the norm of a polynomial in a contraction is at most its ℓ¹-weight |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_pow_intertwine` | the telescoping inequality for a power |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_intertwine` | the telescoping inequality for polynomial evaluation |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_sub_le` | the Lipschitz bound for polynomial evaluation |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_le_of_coeff` | the norm bound, packaged against one constant |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_sub_le_of_coeff` | the Lipschitz bound, packaged against one constant |
-| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_X2_sub_le_of_coeff` | the `X²` step, packaged against one constant |
+| `https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b` | the coefficient-sum norm is nonnegative |
+| `https://prove2.me/theorems/cf400d81-0d77-5cc4-91eb-21b62a89325e` | the degree-weighted coefficient sum is nonnegative |
+| `https://prove2.me/theorems/50335080-2d73-510e-90b4-8705d4519093` | the shift `p ↦ X²p` costs a factor of two in the weighted sum |
+| `https://prove2.me/theorems/f67c436b-456f-51cb-bf8f-abe721f34a53` | a contraction has powers of norm at most one |
+| `https://prove2.me/theorems/f5c222f3-53eb-5af4-ac69-7ea3320d7056` | the norm of a polynomial in a contraction is at most its ℓ¹-weight |
+| `https://prove2.me/theorems/2133597b-a9f0-5471-ac83-83af73f7e506` | the telescoping inequality for a power |
+| `https://prove2.me/theorems/ff69cf6a-a5b2-5010-b4bc-877e79eae8f3` | the telescoping inequality for polynomial evaluation |
+| `https://prove2.me/theorems/cf4f6329-6f78-570d-a2c3-29cf46f9b227` | the Lipschitz bound for polynomial evaluation |
+| `https://prove2.me/theorems/5da67e85-e694-5736-a16b-e6b3572c126c` | the norm bound, packaged against one constant |
+| `https://prove2.me/theorems/8a22535d-50e6-5927-8558-5d213c31eb19` | the Lipschitz bound, packaged against one constant |
+| `https://prove2.me/theorems/fcb81c27-f292-5933-91c2-e6fbf401b0aa` | the `X²` step, packaged against one constant |
+
+The two definitions the cards import are published under the same shape:
+`https://prove2.me/theorems/0e9cbd17-5a02-59a5-b0e2-eb83188f58a9` (`IspAudit_Section2_l1`) and
+`https://prove2.me/theorems/c515749f-6460-567c-a290-b0c025f16584` (`IspAudit_Section2_ell`).
 
 All eleven carry the platform's status `Proved`. The §3 slice is not among them and never will be in this
 form: it exists today only as a document anchored into artefact A's modules and has no self-contained
@@ -211,14 +217,20 @@ record's subject instead (Slot 2). A fourth mission (`ISP_Audit_Section4`, the s
 added if that conversion is done; it is not converted yet, and the paper says so.
 
 **Per-card links, and a trap worth recording.** The per-card URL template is
-`https://prove2.me/theorems/<Theorem_Name>`, and the name is the Lean declaration name with its dots kept.
-**HTTP status proves nothing here.** The site is a client-rendered single-page application: every URL returns
-HTTP 200 with the same boilerplate, including slugs that cannot exist — `https://prove2.me/theorems/IspAudit.Section2.bogus_name_zzz`
-also returns 200, and so does a bogus mission slug. The check that discriminates is the API:
-`GET /api/v1/theorems/<uuid>` returns the theorem and its status for our eleven and 404 for an unknown uuid, and
-`GET /api/v1/missions` lists the public missions (100 at the time of writing, none of them ours). The eleven
-cards were therefore verified at the API level and not by their page status, and the mirror's
-`prove2me/p2m_platform_record.json` holds the ids and statuses that verification produced.
+`https://prove2.me/theorems/<card identifier>`, where the identifier is the platform's own uuid for the card —
+**not** the Lean declaration name. A URL assembled from the declaration's name,
+`https://prove2.me/theorems/IspAudit.Section2.l1_nonneg`, does not resolve: the rendered page says *This theorem
+doesn't exist*, exactly as a slug that was never registered would.
+**HTTP status proves nothing here.** The site is a client-rendered single-page application: every URL under
+`/theorems/` returns HTTP 200 with the same shell, including slugs that cannot exist —
+`https://prove2.me/theorems/IspAudit.Section2.bogus_name_zzz` also returns 200, and so does a bogus mission
+slug. The check that discriminates is the API: `GET /api/v1/theorems?q=IspAudit.Section2` returns exactly our
+eleven cards, with their identifiers and their status `Proved`, and `GET /api/v1/theorems/<uuid>` returns the card
+itself, while `GET /api/v1/missions` lists the public missions (100 at the time of writing, none of them ours).
+Because a URL can be both *wrong* and *200*, the pages were finally checked by **rendering** them in a headless
+browser: all thirteen render — eleven as `PROVED`, two as `DEFINITION` — while the by-name form and a bogus slug
+both render the not-found state. The eleven cards were therefore verified at the API level *and* in the rendered
+page, and the mirror's `prove2me/p2m_platform_record.json` holds the ids and statuses that verification produced.
 
 **The mechanism, and the names.** Card names are a global key, so they must be namespaced: `ISP_Audit_Section2.L2_4`,
 and the import slug follows the platform's rule — the full dotted name with every dot replaced by an underscore,
@@ -277,13 +289,14 @@ Registry verification run (Comparator, Lean's kernel, a second independent check
   https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554
   No registry entry exists: the registry's editorial review identified blocking problems, the registry does not
   register such a review, and we did not register it. We cite the run, not a permalink.
-Proof-checking service entries (eleven block estimates, each Proved by the service in its own environment):
-  https://prove2.me/theorems/IspAudit.Section2.l1_nonneg
+Proof-checking service entries (eleven block estimates, each Proved by the service in its own environment;
+  a card page is addressed by the platform's identifier for it, not by the name of the declaration):
+  https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
   and ten sibling pages, listed in this file and in the paper's Table 5.
 ```
 
 Every line is now filled with something that exists. The Zenodo version DOI is
-`10.5281/zenodo.25208043`; the mirror is live; the Palomar package and the registry's own verification run are
+`10.5281/zenodo.25210364`; the mirror is live; the Palomar package and the registry's own verification run are
 public; and the prove2.me slot points at eleven theorem pages that the platform reports as `Proved`. **What is
 missing is the registry permalink, and it is missing because the registry refused to register the review**, not
 because nobody filled in a placeholder. The venue says contributors *may* link to formalizations, so nothing here

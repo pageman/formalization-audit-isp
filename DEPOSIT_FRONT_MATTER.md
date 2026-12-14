@@ -83,10 +83,11 @@ nothing about the truth of either audited theorem.
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25208043
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25210364
   (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
   10.5281/zenodo.25176953). The manuscript PDF deposited with this work is byte-identical to the one in
-  version 10.5281/zenodo.25198446, which is the version DOI the manuscript itself prints.
+  version 10.5281/zenodo.25208043, and the version DOI the manuscript itself prints is the one of the
+  record that carries that PDF.
 Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
   Lean, and the paper's source):
   https://github.com/pageman/formalization-audit-isp
@@ -100,8 +101,9 @@ Registry verification run -- the registry's own public run over that package (Co
   problems, the registry does not register such a review, and we did not register it. We cite the run,
   not a permalink.
 Proof-checking service entries (eleven block estimates, each proved by the service in its own
-  environment; all eleven are listed in the paper's Table 5):
-  https://prove2.me/theorems/IspAudit.Section2.l1_nonneg
+  environment; all eleven are listed in the paper's Table 5. A card page is addressed by the
+  platform's identifier for it, not by the name of the declaration):
+  https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
 
 Manuscript-to-proof map: every converted step is anchored to a declaration name and a file:line in the
 audited artefact at commit <40-char SHA>; the anchors are verified by the accompanying checker, which needs

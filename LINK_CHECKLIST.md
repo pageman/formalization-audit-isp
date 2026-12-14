@@ -88,15 +88,16 @@ rule.
 
 ## Step 2 — The Zenodo DOI
 
-**DONE (2026-12-14).** The bundle is published. Version DOI **`10.5281/zenodo.25208043`**
-(https://doi.org/10.5281/zenodo.25208043), concept DOI `10.5281/zenodo.25176952`, record at
-https://zenodo.org/records/25208043, version `v1.0.3`, licence CC BY-SA 4.0, creator the ORCID-linked human.
+**DONE (2026-12-15).** The bundle is published. Version DOI **`10.5281/zenodo.25210364`**
+(https://doi.org/10.5281/zenodo.25210364), concept DOI `10.5281/zenodo.25176952`, record at
+https://zenodo.org/records/25210364, version `v1.0.4`, licence CC BY-SA 4.0, creator the ORCID-linked human.
 
-Three earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953`
+Four earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953`
 (`v1.0.0`), published before the public-record layer was added; `10.5281/zenodo.25197684` (`v1.0.1`), which carries
-the link layer but whose bundled integrity baseline was one edit behind two of its own files; and
-`10.5281/zenodo.25198446` (`v1.0.2`), whose manuscript PDF is byte-identical to the one in `v1.0.3`. `v1.0.3` is the
-version deposited: the same manuscript as deposited, and a bundle archive whose own integrity baseline
+the link layer but whose bundled integrity baseline was one edit behind two of its own files;
+`10.5281/zenodo.25198446` (`v1.0.2`); and `10.5281/zenodo.25208043` (`v1.0.3`). `v1.0.4` is the
+version deposited: the same manuscript, with the proof-checking service's card addresses corrected to the
+identifiers the platform actually serves, and a bundle archive whose own integrity baseline
 verifies against every file it carries.
 
 *How it was uploaded.* Through Zenodo's REST API rather than the GitHub-integration route, so the record carries
@@ -149,8 +150,9 @@ status **`Proved`**, verified against the platform's own environment (Lean 4.33.
 all eleven were checked against our local files — statements, preambles and proofs identical.
 
 The public links are the theorem pages, one per card, e.g.
-`https://prove2.me/theorems/IspAudit.Section2.l1_nonneg`; the full list of eleven is in `LINK_SLOTS_SPEC.md`
-§"Slot 3" and in the paper's Table 5.
+`https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b` — the platform addresses a card by its own
+identifier, and a URL built from the declaration's name does not resolve; the full list of eleven is in
+`LINK_SLOTS_SPEC.md` §"Slot 3" and in the paper's Table 5.
 
 **One click remains, and it is yours.** The mission that will group the cards is a proposal,
 `56edf2ef-aeaf-4b73-b0fb-d36c300d9285` ("ISP_Audit_Section2", type `ResearchPaper`), and it is still a **Draft**
@@ -170,10 +172,10 @@ Two files carry them, and they must agree:
 
 | slot | value | where it was checked |
 |---|---|---|
-| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25208043` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
+| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25210364` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
 | `<GITHUB owner/repository>` | `https://github.com/pageman/formalization-audit-isp` | the repository is public |
 | `<PALOMAR-PERMALINK>` | **none exists.** The slot carries the package at the submitted commit `96aacc76…` and the registry's own verification run `49241657554`, and one line saying that no entry was registered | the run's API reports `conclusion: success`; the registry refused the registration |
-| `<PROVE2ME-URL>` | the eleven theorem pages, e.g. `https://prove2.me/theorems/IspAudit.Section2.l1_nonneg` | the platform's API reports each as `Proved`; page status is worthless there |
+| `<PROVE2ME-URL>` | the eleven theorem pages, e.g. `https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b` | the platform's API reports each as `Proved`, and each page renders `PROVED` in a headless browser; page status is worthless there, and so is a URL built from the declaration's name |
 
 ## Step 6 — The venue submission itself
 

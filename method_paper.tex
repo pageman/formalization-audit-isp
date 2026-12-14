@@ -5,6 +5,8 @@
 \usepackage{array}
 \usepackage[htt]{hyphenat}
 \usepackage{booktabs}
+% a platform identifier inside a URL is a UUID: let the URL break after its hyphens
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{tt}
 \setlength{\emergencystretch}{2em}
@@ -798,7 +800,10 @@ us.
 uses --- the nonnegativity of the two coefficient sums, the norm bound for a power of a contraction, the
 Lipschitz bound for polynomial evaluation, the intertwining inequality, and the three packaged forms of it ---
 were also published on an independent proof-checking service, which re-checked them in its own environment
-against its own revision of the library, each carrying the status \emph{Proved} \cite{Prove2Me}. The statements
+against its own revision of the library, each carrying the status \emph{Proved} \cite{Prove2Me}. A card page
+there is addressed by the platform's identifier for the card, not by the name of the declaration: the
+identifier is what the citation gives, and a URL assembled from the declaration's name returns the same
+shell as any other address. The statements
 are the same ones, transcribed without a change of hypotheses; the transcription is not a formality, so we
 checked it in both directions: all eleven statements, their preambles and their proofs are identical to the
 ones in the bundle. The card propositions that name the audited artefact's own definitions could not go there,
@@ -821,7 +826,7 @@ Bundle mirror \cite{AuditMirror} &
   ledgers, the logs, our own Lean, and the source of this paper. It is the mutable home of the files; the
   anchors in this paper are \texttt{file:line} pairs in the audited artefacts, not in the mirror. \\
 Citable archive \cite{ZenodoBundle} &
-  \url{https://doi.org/10.5281/zenodo.25198446}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
+  \url{https://doi.org/10.5281/zenodo.25210364}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
   the frozen copy of the bundle, with this paper's source and its compiled form, and the two deposit archives
   as deposited. Preservation rather than verification: the archive is ours, and its contents we checked
   ourselves. \\
@@ -835,7 +840,7 @@ Verification run \cite{PalomarRun} &
   advisory kernel --- which completed with the conclusion \emph{success}. It certifies the proofs; it does not
   certify the editorial judgement, which was not registered. \\
 Platform copies \cite{Prove2Me} &
-  \url{https://prove2.me/theorems/IspAudit.Section2.l1_nonneg} and ten sibling pages: the eleven block
+  \url{https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b} and ten sibling pages: the eleven block
   estimates of the paragraph above, each \emph{Proved} in the service's own environment. They are the
   statements, re-checked elsewhere; the artefact-dependent half is not among them, and is in the bundle. \\
 \end{tabular}
@@ -1075,7 +1080,7 @@ repository \url{https://github.com/pageman/formalization-audit-isp}, public, 202
 concordance manifests, the ledgers, the logs, our own Lean, and the source of this paper.
 
 \bibitem{ZenodoBundle} Pajo, P., \emph{Auditing AI-generated Lean 4 formalizations: the audit bundle}, Zenodo
-record \url{https://doi.org/10.5281/zenodo.25198446} (version DOI), concept DOI
+record \url{https://doi.org/10.5281/zenodo.25210364} (version DOI), concept DOI
 \url{https://doi.org/10.5281/zenodo.25176952}, 2026. The frozen copy of the bundle, of this paper's source, and
 of its compiled form.
 
@@ -1091,8 +1096,16 @@ Actions run \url{https://github.com/PalomarRegistry/PalomarSubmission/actions/ru
 2026. Conclusion: success; no error and no warning reported.
 
 \bibitem{Prove2Me} The eleven block-estimate propositions of this paper as published and proved on the
-proof-checking service prove2.me, at \url{https://prove2.me/theorems/IspAudit.Section2.l1_nonneg} and ten
-sibling pages, each carrying the status \emph{Proved}, 2026.
+proof-checking service prove2.me, at \url{https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b} and ten
+sibling pages, each carrying the status \emph{Proved}, 2026. The eleven page identifiers are
+\texttt{7a694edc-3d02-5b46-9a84-721f774d250b}, \texttt{f67c436b-456f-51cb-bf8f-abe721f34a53},
+\texttt{cf400d81-0d77-5cc4-91eb-21b62a89325e}, \texttt{50335080-2d73-510e-90b4-8705d4519093},
+\texttt{f5c222f3-53eb-5af4-ac69-7ea3320d7056}, \texttt{2133597b-a9f0-5471-ac83-83af73f7e506},
+\texttt{ff69cf6a-a5b2-5010-b4bc-877e79eae8f3}, \texttt{cf4f6329-6f78-570d-a2c3-29cf46f9b227},
+\texttt{5da67e85-e694-5736-a16b-e6b3572c126c}, \texttt{8a22535d-50e6-5927-8558-5d213c31eb19} and
+\texttt{fcb81c27-f292-5933-91c2-e6fbf401b0aa}; the two published definitions they use are
+\texttt{0e9cbd17-5a02-59a5-b0e2-eb83188f58a9} and \texttt{c515749f-6460-567c-a290-b0c025f16584}.
+A page is addressed by that identifier; a URL assembled from the declaration's name does not resolve.
 
 \bibitem[Issue80]{Issue80} Pajo, P., \emph{A formalized Step Lemma whose conclusion does not expose the bound
 its proof uses}, \url{https://github.com/anthropics/formal-math/issues/80}, 13 December 2026.

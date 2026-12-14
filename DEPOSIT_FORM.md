@@ -42,8 +42,9 @@ Registry verification run -- the registry's own public run over that package (Co
   problems, the registry does not register such a review, and we did not register it. We cite the run,
   not a permalink.
 Proof-checking service entries (eleven block estimates, each proved by the service in its own
-  environment; all eleven are listed in the paper's Table 5):
-  https://prove2.me/theorems/IspAudit.Section2.l1_nonneg
+  environment; all eleven are listed in the paper's Table 5. A card page is addressed by the
+  platform's identifier for it, not by the name of the declaration):
+  https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
 
 Manuscript-to-proof map (Table 1 of the PDF): every converted step is anchored to a declaration
 name and a file:line in the audited artefact at commit <40-char SHA>; the anchors are verified by
@@ -117,14 +118,16 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25208043`
-   (https://doi.org/10.5281/zenodo.25208043), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
+1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25210364`
+   (https://doi.org/10.5281/zenodo.25210364), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
    Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
    preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
-   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.3`, and the mirror and the two
-   audited commits recorded as related identifiers. The manuscript PDF in `v1.0.3` is byte-identical to the one in
-   `10.5281/zenodo.25198446`, which is the version DOI the manuscript itself prints; the earlier versions
-   `10.5281/zenodo.25176953` (`v1.0.0`) and `10.5281/zenodo.25197684` (`v1.0.1`) stay public with their own DOIs.
+   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.4`, and the mirror and the two
+   audited commits recorded as related identifiers. The manuscript PDF in `v1.0.4` is byte-identical to the one in
+   `10.5281/zenodo.25208043` (`v1.0.3`) except for two corrected links: the proof-checking service's card
+   addresses, which the platform serves by identifier rather than by the name of the declaration. The earlier
+   versions `10.5281/zenodo.25176953` (`v1.0.0`), `10.5281/zenodo.25197684` (`v1.0.1`) and
+   `10.5281/zenodo.25198446` (`v1.0.2`) stay public with their own DOIs.
 2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the
    bundle, our own Lean, the prove2.me payload and the platform record.
 3. **The Palomar slot — filled with what exists, and there is no permalink.** The registry's own verification run
