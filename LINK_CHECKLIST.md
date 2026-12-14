@@ -88,18 +88,20 @@ rule.
 
 ## Step 2 — The Zenodo DOI
 
-**DONE (2026-12-15).** The bundle is published. Version DOI **`10.5281/zenodo.25211435`**
-(https://doi.org/10.5281/zenodo.25211435), concept DOI `10.5281/zenodo.25176952`, record at
-https://zenodo.org/records/25211435, version `v1.0.5`, licence CC BY-SA 4.0, creator the ORCID-linked human.
+**DONE (2026-12-15).** The bundle is published. Version DOI **`10.5281/zenodo.25213525`**
+(https://doi.org/10.5281/zenodo.25213525), concept DOI `10.5281/zenodo.25176952`, record at
+https://zenodo.org/records/25213525, version `v1.0.6`, licence CC BY-SA 4.0, creator the ORCID-linked human.
 
-Five earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953`
+Six earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953`
 (`v1.0.0`), published before the public-record layer was added; `10.5281/zenodo.25197684` (`v1.0.1`), which carries
 the link layer but whose bundled integrity baseline was one edit behind two of its own files;
 `10.5281/zenodo.25198446` (`v1.0.2`); `10.5281/zenodo.25208043` (`v1.0.3`), whose manuscript carried the by-name
-card addresses; and `10.5281/zenodo.25210364` (`v1.0.4`), which corrected them to the identifiers the platform
-actually serves. `v1.0.5` is the version deposited: the same manuscript with one section added --- the eleven
-block estimates, stated as propositions and lemmas with Lamport-style proofs, each linked to its card --- and a
-bundle archive whose own integrity baseline verifies against every file it carries.
+card addresses; `10.5281/zenodo.25210364` (`v1.0.4`), which corrected them to the identifiers the platform
+actually serves; and `10.5281/zenodo.25211435` (`v1.0.5`), which added the eleven block estimates as propositions
+and lemmas. `v1.0.6` is the version deposited: that manuscript with a second section added --- the ten audit
+propositions, stated as propositions and lemmas with Lamport-style proofs, each linked to its formal proof in the
+bundle and in the registry package --- and a bundle archive whose own integrity baseline verifies against every
+file it carries.
 
 *How it was uploaded.* Through Zenodo's REST API rather than the GitHub-integration route, so the record carries
 the files directly: the paper's PDF as the preview, `method_paper.tex`, `hexagon_upload_1_source.zip`,
@@ -173,7 +175,7 @@ Two files carry them, and they must agree:
 
 | slot | value | where it was checked |
 |---|---|---|
-| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25211435` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
+| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25213525` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
 | `<GITHUB owner/repository>` | `https://github.com/pageman/formalization-audit-isp` | the repository is public |
 | `<PALOMAR-PERMALINK>` | **none exists.** The slot carries the package at the submitted commit `96aacc76…` and the registry's own verification run `49241657554`, and one line saying that no entry was registered | the run's API reports `conclusion: success`; the registry refused the registration |
 | `<PROVE2ME-URL>` | the eleven theorem pages, e.g. `https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b` | the platform's API reports each as `Proved`, and each page renders `PROVED` in a headless browser; page status is worthless there, and so is a URL built from the declaration's name |

@@ -32,7 +32,7 @@ Status key: **PASS** — satisfied and mechanically checked. **ACTION** — only
 
 | # | live rule (quoted) | status | what we checked | what we changed |
 |---|---|---|---|---|
-| R1 | "Hexagon accepts pdfLaTeX sources only." | PASS | the upload is extracted to an empty directory and compiled with `pdflatex`: exit 0, no errors, 24-page PDF | nothing; the source was already pdfLaTeX-only, with no `\input`, no `\include`, no external figures and no shell-escape packages |
+| R1 | "Hexagon accepts pdfLaTeX sources only." | PASS | the upload is extracted to an empty directory and compiled with `pdflatex`: exit 0, no errors, 27-page PDF | nothing; the source was already pdfLaTeX-only, with no `\input`, no `\include`, no external figures and no shell-escape packages |
 | R2 | "Code such as Lean formalizations is not accepted as part of a Hexagon submission." | PASS | 0 `.lean` files and 0 code listings across the 13 shipped files | **changed**: the source upload was reduced to the manuscript's source, its readme and its licence notice, so that no code at all is uploaded; three verbatim shell listings left the paper; one Lean listing left each referee report; the τ′ definition left the second artefact's ledger; three Lean snippets left the priority record; two shell listings left the execution record |
 | R3 | "Contributors may instead link to formalizations in mathlib, Palomar, prove2.me, or Tau Ceti." | PASS | the Author-comments block's links and the paper's own Table 5 were read against the list | **changed**: the *formalization* links are now the Palomar package with the registry's own verification run, and the prove2.me theorem pages; GitHub/Zenodo appear only as the versioned archive and mirror. The registry permalink is gone: the registry's editorial review identified blocking problems and was not registered, so no permalink exists and none is cited |
 | R4 | "Works are linked to contributors through their ORCID iDs." | **ACTION** | the paper's author block | the four contributor fields are now four macros at the top of the source, so one edit sets the name, affiliation, ORCID and e-mail everywhere, including the PDF metadata |
@@ -95,9 +95,9 @@ cited in the bibliography by commit, which is a citation of prior work, and neit
 
 | artefact | size | sha256 |
 |---|---|---|
-| `venue/hexagon_upload_1_source.zip` (3 entries: the paper's source, the deposit readme, the licence and attribution notice) | 0.03 MiB zipped / 0.10 MiB expanded | `6d1743530a88d25dbb7274e721798c27d0f0a702d3fe4561815af38083fb086c` |
-| `venue/hexagon_upload_2_ai_use.zip` (10 entries: the AI-use record, the two referee reports, the session review, the execution records, the logs) | 0.09 MiB zipped / 0.24 MiB expanded | `347c230134a5c0219a2ec37e3d063ad789ea3b21d909b92f068c263b5fe99cf0` |
-| `method_paper.pdf` | 24 pages, 457789 bytes | rebuilt after every change above |
+| `venue/hexagon_upload_1_source.zip` (3 entries: the paper's source, the deposit readme, the licence and attribution notice) | 0.03 MiB zipped / 0.10 MiB expanded | `583f3aa6dfd4355ff3787e9968a5738ee902ad48184deffd98b0c5ae6b0e6c51` |
+| `venue/hexagon_upload_2_ai_use.zip` (10 entries: the AI-use record, the two referee reports, the session review, the execution records, the logs) | 0.09 MiB zipped / 0.24 MiB expanded | `7ba32849c486aa7d0b294a56869f2c3de76f89dabf6ae6983736f9da498a612b` |
+| `method_paper.pdf` | 27 pages, 475740 bytes | rebuilt after every change above |
 
 The uploads are derived artefacts: their hashes change whenever the manuscript changes, so they are not
 carried in the SHA-256 integrity baseline; the baseline covers the sources they are built from, and the

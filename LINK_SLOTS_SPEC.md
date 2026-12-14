@@ -82,17 +82,17 @@ mirror's release tag, and the two audited commits recorded as related identifier
 the **version DOI**; the concept DOI is the pointer for a later version and belongs in the paper's availability
 line.
 
-**Live as of 2026-12-15, 04:2x UTC.** **Version DOI `10.5281/zenodo.25211435`** (https://doi.org/10.5281/zenodo.25211435),
-concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25211435. Five earlier versions of the
+**Live as of 2026-12-15, 04:2x UTC.** **Version DOI `10.5281/zenodo.25213525`** (https://doi.org/10.5281/zenodo.25213525),
+concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25213525. Six earlier versions of the
 same work stay public with their own DOIs: `10.5281/zenodo.25176953` (`v1.0.0`), which holds the manuscript before the
 public-record layer was added; `10.5281/zenodo.25197684` (`v1.0.1`), which carries the link layer but whose bundled
 integrity baseline was one edit behind two of its own files; `10.5281/zenodo.25198446` (`v1.0.2`); `10.5281/zenodo.25208043` (`v1.0.3`), whose manuscript carried the by-name
 card addresses; and `10.5281/zenodo.25210364` (`v1.0.4`), which corrected them to the identifiers the platform
-actually serves. Version `v1.0.5` is the one deposited: the manuscript of `v1.0.4` with one section added --- the
-eleven block estimates of the audited artefact's second section, stated as propositions and lemmas with
-Lamport-style proofs, each linked to the machine-checked card that carries it --- with a bundle archive whose own
-baseline verifies against every file it carries, and with the source upload reduced to the manuscript's source, its
-readme and its licence notice. All were
+actually serves. Version `v1.0.6` is the one deposited: the manuscript of `v1.0.5` with a second section added --- the ten audit
+propositions of the audit's own cards, stated as propositions and lemmas with Lamport-style proofs, each linked
+to its formal proof in the bundle and in the registry package --- with a bundle archive whose own baseline verifies
+against every file it carries, and with the source upload reduced to the manuscript's source, its readme and its
+licence notice. All were
 uploaded through the REST API rather than the GitHub-integration
 route, so each record carries the five files listed above directly.
 
@@ -298,7 +298,7 @@ Proof-checking service entries (eleven block estimates, each Proved by the servi
 ```
 
 Every line is now filled with something that exists. The Zenodo version DOI is
-`10.5281/zenodo.25211435`; the mirror is live; the Palomar package and the registry's own verification run are
+`10.5281/zenodo.25213525`; the mirror is live; the Palomar package and the registry's own verification run are
 public; and the prove2.me slot points at eleven theorem pages that the platform reports as `Proved`. **What is
 missing is the registry permalink, and it is missing because the registry refused to register the review**, not
 because nobody filled in a placeholder. The venue says contributors *may* link to formalizations, so nothing here

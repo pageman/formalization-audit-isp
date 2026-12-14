@@ -118,16 +118,17 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25211435`
-   (https://doi.org/10.5281/zenodo.25211435), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
+1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25213525`
+   (https://doi.org/10.5281/zenodo.25213525), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
    Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
    preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
-   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.5`, and the mirror and the two
-   audited commits recorded as related identifiers. The manuscript in `v1.0.5` is the manuscript of `v1.0.4` with one section added: the eleven block estimates of
-   the audited artefact's second section, stated as propositions and lemmas with Lamport-style proofs, each linked
-   to the machine-checked card that carries it. The earlier versions `10.5281/zenodo.25176953` (`v1.0.0`),
-   `10.5281/zenodo.25197684` (`v1.0.1`), `10.5281/zenodo.25198446` (`v1.0.2`),
-   `10.5281/zenodo.25208043` (`v1.0.3`) and `10.5281/zenodo.25210364` (`v1.0.4`) stay public with their own DOIs.
+   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.6`, and the mirror and the two
+   audited commits recorded as related identifiers. The manuscript in `v1.0.6` is the manuscript of `v1.0.5` with a second section added: the ten audit
+   propositions --- the audit's own certificates --- stated as propositions and lemmas with Lamport-style proofs,
+   each linked to its formal proof in the bundle and in the registry package. The earlier versions
+   `10.5281/zenodo.25176953` (`v1.0.0`), `10.5281/zenodo.25197684` (`v1.0.1`),
+   `10.5281/zenodo.25198446` (`v1.0.2`), `10.5281/zenodo.25208043` (`v1.0.3`),
+   `10.5281/zenodo.25210364` (`v1.0.4`) and `10.5281/zenodo.25211435` (`v1.0.5`) stay public with their own DOIs.
 2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the
    bundle, our own Lean, the prove2.me payload and the platform record.
 3. **The Palomar slot — filled with what exists, and there is no permalink.** The registry's own verification run
@@ -187,7 +188,7 @@ own pending Hexagon announcement.
 ## 7. The manuscript body (2026-12-12)
 
 **The deposit now has a body.** `HEXAGON/method_paper.tex` is the seven-section method paper described in
-`DEPOSIT_METHODOLOGY_PLAN.md` §3, and `HEXAGON/method_paper.pdf` is its compiled form: 24 pages, pdfLaTeX,
+`DEPOSIT_METHODOLOGY_PLAN.md` §3, and `HEXAGON/method_paper.pdf` is its compiled form: 27 pages, pdfLaTeX,
 0 errors, 0 warnings, 0 overfull boxes. It carries the front matter of `DEPOSIT_FRONT_MATTER.md` (the same
 244-word abstract, the same title), four tables, and a 13-entry bibliography.
 
@@ -263,7 +264,7 @@ The posted body is byte-identical to `HEXAGON/ISSUE_D3_1_body_posted.md`.
 ## 9. The comparative rewrite (2026-12-13)
 
 **The deposit's scope changed again, and the manuscript with it.** Following the literature check (§8), the
-contributor chose the comparative shape: one instrument, two artefacts. `method_paper.tex` is now **24 pages**
+contributor chose the comparative shape: one instrument, two artefacts. `method_paper.tex` is now **27 pages**
 (pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) and carries:
 
 * a new title and a new abstract (295 words in the front matter, 197-word fallback), both naming the two
@@ -340,7 +341,7 @@ outcomes. No probe produced a DISPROVED. The outcomes:
 
 **The manuscript was updated accordingly**: a new **§4.10** ("What the census adds"), a new **C4**
 paragraph in §4.9, a rewritten **§5.8**, two rewritten coverage bullets in §7, and the second artefact's
-kernel-audit procedure in §6. `method_paper.tex` is now **24 pages** (pdfLaTeX, 0 errors, 0 undefined
+kernel-audit procedure in §6. `method_paper.tex` is now **27 pages** (pdfLaTeX, 0 errors, 0 undefined
 references, 0 overfull boxes).
 
 **New files in the bundle:** `PRIORITY_EPISODE.md` (the 7–12 December priority case, measured) and

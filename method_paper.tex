@@ -20,6 +20,7 @@
 \newcommand{\justcls}[1]{\textsc{#1}}
 \newcommand{\fpcard}[2]{\par\noindent{\small\emph{Formal proof (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
 \newcommand{\deffcard}[2]{\par\noindent{\small\emph{Published definition (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
+\newcommand{\acard}[2]{\par\noindent{\small\emph{Formal proof:} \texttt{#1}\par\noindent{\small audit bundle: \url{https://doi.org/10.5281/zenodo.25213525}, file \texttt{#2}; registry package: \url{https://github.com/pageman/isp-audit-palomar}\par}}}
 
 \title[Auditing two AI-generated Lean~4 artefacts]{Auditing AI-generated Lean~4 formalizations: a layered method,
 applied to two claimed counterexamples to the invariant subspace problem}
@@ -760,6 +761,230 @@ vocabulary and verified by the registry's public run --- are at the registry pac
 package, because none was registered; Section~\ref{sec:repro} says why, and says what the run does and
 does not certify.
 
+
+\section{The ten audit propositions}
+\label{sec:auditprops}
+
+The eleven propositions of the previous section are the audited artefact's own. The ten propositions of
+this section are ours: they are the audit's own certificates, stated in the library's own vocabulary so
+that a reader can check them without taking the artefact on trust. We give them in the same format --- as
+propositions and lemmas with Lamport-style proofs --- because the point of the exercise is that the
+audit's claims are as checkable as the artefact's.
+
+Where their formal proofs are is a different matter, and the difference is a fact about the platforms
+rather than a choice about presentation. The eleven propositions of the previous section were published on
+the proof-checking service, which re-checked them in its own environment; these ten were submitted to the
+registry, which verified them mechanically and then reviewed them editorially. We did not publish these
+ten on the service. Each proposition below therefore carries a link to the audit bundle, where the formal
+proof sits in the card file that produced it, and to the registry package, where the same proofs are
+carried in the form the registry compared.
+
+Three of the ten are negative controls: they are statements that a certain inference must \emph{fail}, and
+they are what keeps the other seven from being tautologies.
+
+\subsection{The numerical leaf of the audited paper}
+
+\begin{lemma}[The square-root bound]\label{lem:sqrt2}
+$\sqrt{2} < 3/2$, equivalently $2\sqrt{2} < 3$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} The real number $3/2$ is positive, and $(3/2)^2 = 9/4 > 2$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} The square-root function is strictly increasing on the
+non-negative reals, so $9/4 > 2$ gives $\sqrt{9/4} > \sqrt{2}$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Since $3/2 \ge 0$, $\sqrt{9/4} = 3/2$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} Hence $\sqrt{2} < 3/2$, and multiplying by $2 > 0$ gives
+$2\sqrt{2} < 3$.
+\end{proof}
+\noindent\acard{card\_sqrt2\_lt\_three\_halves}{cards/Card\_D5\_1.lean}
+
+\begin{lemma}[The audited paper's numerical leaf]\label{lem:margin}
+$\dfrac{7}{8} - \dfrac{\sqrt{2}}{4} > \dfrac{1}{2}$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:sqrt2}, $\sqrt{2} < 3/2$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Multiplying by $1/4 > 0$ preserves the inequality:
+$\sqrt{2}/4 < 3/8$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Subtracting from $7/8$ reverses it:
+$7/8 - \sqrt{2}/4 > 7/8 - 3/8 = 1/2$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} The slack is $(3 - 2\sqrt{2})/8$, which is positive by
+Lemma~\ref{lem:sqrt2}.
+\end{proof}
+\noindent\acard{card\_reach\_margin}{cards/Card\_D5\_1.lean}
+
+\begin{lemma}[Stability of the Fibers step]\label{lem:stable}
+Let $\varepsilon \in \mathbb{R}$ with $\varepsilon(1 + 2\sqrt{2}) < 1/2$. Then
+$1 - \varepsilon - 2\sqrt{2}\,\varepsilon > 1/2$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{hyp})} Assume $\varepsilon(1 + 2\sqrt{2}) < 1/2$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Expanding the hypothesis:
+$\varepsilon + 2\sqrt{2}\,\varepsilon < 1/2$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Negating and adding $1$ to both sides:
+$1 - \varepsilon - 2\sqrt{2}\,\varepsilon > 1/2$.
+\end{proof}
+\noindent\acard{card\_reach\_margin\_stable}{cards/Card\_D5\_1.lean}
+
+\begin{lemma}[The admissible range is exact]\label{lem:exact}
+For every $\varepsilon \in \mathbb{R}$: $1 - \varepsilon - 2\sqrt{2}\,\varepsilon > 1/2$ if and only if
+$\varepsilon(1 + 2\sqrt{2}) < 1/2$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} Forward: the condition on the right is the hypothesis of
+Lemma~\ref{lem:stable}, whose conclusion is the statement on the left.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Backward: assume
+$1 - \varepsilon - 2\sqrt{2}\,\varepsilon > 1/2$. Subtracting $1$ and negating gives
+$\varepsilon + 2\sqrt{2}\,\varepsilon < 1/2$, which is the condition on the right.
+
+\textbf{L3} \textnormal{(\justcls{arith})} The two directions give the equivalence; no sign assumption on
+$\varepsilon$ was used.
+\end{proof}
+\noindent\acard{card\_reach\_margin\_exact}{cards/Card\_D5\_1.lean}
+
+\begin{lemma}[The audited paper's constant is admissible]\label{lem:epsok}
+$\dfrac{1}{8}\bigl(1 + 2\sqrt{2}\bigr) < \dfrac{1}{2}$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:sqrt2}, $\sqrt{2} < 3/2$, and therefore
+$1 + 2\sqrt{2} < 1 + 3 = 4$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Multiplying by $1/8 > 0$:
+$(1/8)(1 + 2\sqrt{2}) < 4/8 = 1/2$.
+\end{proof}
+\noindent\acard{card\_paper\_epsilon\_ok}{cards/Card\_D5\_1.lean}
+
+\subsection{The inequality the proof of Reach needs}
+
+\begin{lemma}[The inequality Reach needs]\label{lem:reachneeds}
+Let $q, d \in \mathbb{R}$ with $q > 0$. Then $q(d+1) - q^{2} \ge q^{2} + q$ if and only if $2q \le d$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} Expanding, $q(d+1) - q^{2} = qd + q - q^{2}$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} The inequality of L1 is therefore
+$qd + q - q^{2} \ge q^{2} + q$, which, after subtracting $q$ from both sides and then adding $q^{2}$ to
+both sides, is $qd \ge 2q^{2}$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Since $q > 0$, dividing by $q$ turns $qd \ge 2q^{2}$ into
+$d \ge 2q$, that is, $2q \le d$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} Conversely, if $2q \le d$ then $qd \ge 2q^{2}$, and reversing
+L2 gives the inequality of L1.
+
+\textbf{L5} \textnormal{(\justcls{arith})} The two directions give the equivalence.
+\end{proof}
+\noindent\acard{card\_reach\_needs\_two\_q\_le\_d}{cards/Card\_D3\_1.lean}
+
+\begin{lemma}[The artefact's statement does not license the proof]\label{lem:ctrl32}
+It is not the case that, for all $q, d \in \mathbb{R}$ with $q > 0$ and $2 \le d$, one has
+$q(d+1) - q^{2} \ge q^{2} + q$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{case})} Suppose, for a contradiction, that the statement held for
+every such pair.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Take $q = 3$ and $d = 2$: then $q > 0$ and $2 \le d$, so the
+supposition applies.
+
+\textbf{L3} \textnormal{(\justcls{arith})} For these values the left-hand side is $3\cdot 3 - 9 = 0$ and
+the right-hand side is $9 + 3 = 12$, so the supposition would give $0 \ge 12$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} But $0 \ge 12$ is false, and the supposition is refuted.
+\end{proof}
+\noindent\acard{card\_control\_lemma32\_statement\_is\_insufficient}{cards/Card\_D3\_1.lean}
+
+\begin{lemma}[The two indexing conventions agree]\label{lem:index}
+Let $q, d \in \mathbb{N}$ with $2q \le d$. Then $2q + 1 \le d + 1$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{hyp})} Assume $2q \le d$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Adding $1$ to both sides preserves the inequality:
+$2q + 1 \le d + 1$.
+\end{proof}
+\noindent\acard{card\_lemma31\_bound\_in\_paper\_indexing}{cards/Card\_D3\_1.lean}
+
+\subsection{The two deviations, and what they cost}
+
+\begin{lemma}[The factor two is real]\label{lem:ctrl2delta}
+It is not the case that, for all $\mu, \delta \in \mathbb{R}$ with $\mu > 0$, the inequality
+$\mu/4 \le 2\delta$ implies $\mu/4 \le \delta$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{case})} Suppose, for a contradiction, that the implication held for
+every such pair.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Take $\mu = 1$ and $\delta = 1/5$: then $\mu > 0$, and
+$\mu/4 = 1/4 \le 2/5 = 2\delta$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} But $\mu/4 = 1/4 \le \delta = 1/5$ is false, so the implication
+fails for this pair.
+
+\textbf{L4} \textnormal{(\justcls{arith})} The supposition is refuted.
+\end{proof}
+\noindent\acard{card\_control\_2delta\_is\_not\_delta}{cards/Card\_D5\_1.lean}
+
+\begin{proposition}[An approximate identity does not entail an exact one]\label{prop:ctrlapprox}
+There are bounded operators $T, N$ on the one-dimensional real space $\mathbb{R}$, and a real number
+$\tau$, such that $\|Tv - Nv\| \le 2\tau\|v\|$ for every $v$, while $T$ and $N$ are different operators.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{def})} Let $T$ be the operator $v \mapsto 3v$, let $N$ be the operator
+$v \mapsto v$, and let $\tau = 1$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} For every $v$, $\|Tv - Nv\| = \|3v - v\| = \|2v\| = 2\|v\|$,
+using $3v - v = 2v$, the homogeneity of the norm and $2 \ge 0$; and $2\|v\| = 2 \cdot 1 \cdot \|v\| =
+2\tau\|v\|$, which is the required bound.
+
+\textbf{L3} \textnormal{(\justcls{arith})} The two operators differ: at $v = 1$ we have $T(1) = 3$ and
+$N(1) = 1$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} So the estimate holds for every $v$ and the identity fails for
+some $v$: the estimate does not entail the identity.
+\end{proof}
+\noindent\acard{card\_control\_approximate\_does\_not\_force\_exact}{cards/Card\_D1\_1.lean}
+
+\subsection{What these ten propositions establish, and what they do not}
+\label{sec:auditproplimits}
+
+Three things are worth separating. What the ten establish: the audited paper's tightest numerical leaf is
+certified, with its slack quantified (Lemma~\ref{lem:margin}) and its constant shown to be admissible
+(Lemma~\ref{lem:epsok}); the admissible range of the projection-error constant is exactly
+$\varepsilon < 1/(2 + 4\sqrt{2})$ (Lemma~\ref{lem:exact}); the inequality the audited paper's proof of
+Reach needs is identified, and shown to be equivalent to the bound the artefact's own multiplier lemma
+supplies (Lemmas~\ref{lem:reachneeds} and~\ref{lem:index}); the artefact's statement of that lemma does
+not license the proof (Lemma~\ref{lem:ctrl32}); the factor two in the artefact's limit step is real
+(Lemma~\ref{lem:ctrl2delta}); and an approximate identity does not entail an exact one, so the transfer
+between the two operators is not a tautology (Proposition~\ref{prop:ctrlapprox}).
+
+What they do not establish: anything about the truth of either audited theorem. These propositions are
+audit certificates. They neither assert nor deny the audited result, and three of them are statements that
+a certain inference fails. We repeat the point because the point is the paper's.
+
+And what they are not: not the artefact's statements. Two of the ten restate what the artefact or the
+audited paper already had --- Lemma~\ref{lem:sqrt2} is the artefact's own private bound on $\sqrt{2}$,
+restated so that it can be checked without taking the artefact on trust, and Lemma~\ref{lem:margin} is the
+audited paper's own numerical leaf. The remaining eight are statements the audit derived. We say so
+because the registry's editorial review of the package raised exactly this point against an earlier
+version of our metadata, which had called all ten propositions new; the metadata was corrected, and the
+correction is recorded in the package's own manifest. The evidence labels remain the four of
+Section~\ref{sec:layers}: the two restatements are located statements rather than new formalisations, the
+eight derived ones are new formalisations, and the three negative controls are controls --- statements that
+have to be false, and are.
+
+The formal proofs are linked under each proposition: the audit bundle holds the card file that produced
+each one, and the registry package holds the same proofs in the form the registry compared. The registry's
+own public run verifies them mechanically; the review that followed rejected the package, and
+Section~\ref{sec:repro} says what that means for what may be cited.
+
 \section{What the method found}
 \label{sec:findings}
 
@@ -1199,7 +1424,7 @@ Bundle mirror \cite{AuditMirror} &
   ledgers, the logs, our own Lean, and the source of this paper. It is the mutable home of the files; the
   anchors in this paper are \texttt{file:line} pairs in the audited artefacts, not in the mirror. \\
 Citable archive \cite{ZenodoBundle} &
-  \url{https://doi.org/10.5281/zenodo.25211435}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
+  \url{https://doi.org/10.5281/zenodo.25213525}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
   the frozen copy of the bundle, with this paper's source and its compiled form, and the two deposit archives
   as deposited. Preservation rather than verification: the archive is ours, and its contents we checked
   ourselves. \\
@@ -1455,7 +1680,7 @@ repository \url{https://github.com/pageman/formalization-audit-isp}, public, 202
 concordance manifests, the ledgers, the logs, our own Lean, and the source of this paper.
 
 \bibitem{ZenodoBundle} Pajo, P., \emph{Auditing AI-generated Lean 4 formalizations: the audit bundle}, Zenodo
-record \url{https://doi.org/10.5281/zenodo.25211435} (version DOI), concept DOI
+record \url{https://doi.org/10.5281/zenodo.25213525} (version DOI), concept DOI
 \url{https://doi.org/10.5281/zenodo.25176952}, 2026. The frozen copy of the bundle, of this paper's source, and
 of its compiled form.
 
