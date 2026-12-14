@@ -46,10 +46,10 @@ nowhere in it), and its three claims resolve as follows.
 | the audit bundle | https://github.com/pageman/formalization-audit-isp @ `e66e71c128e8f0d77fec53c67d2d32c20e94aafa` | public |
 | the citable archive | Zenodo [10.5281/zenodo.25176953](https://doi.org/10.5281/zenodo.25176953) (concept `10.5281/zenodo.25176952`) | public, v1.0.0 |
 | the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
-| the Palomar package | https://github.com/pageman/isp-audit-palomar | public; **submitted and mechanically verified**, `submission_id k7mx6ujf6tr7` |
+| the Palomar package | https://github.com/pageman/isp-audit-palomar | public; **mechanically verified, editorial review rejected it** (`k7mx6ujf6tr7`); not registered |
 | the hexagonmath.org deposit | — | **not submitted** |
 
-## 4. The Palomar package — SUBMITTED AND MECHANICALLY VERIFIED
+## 4. The Palomar package — VERIFIED, AND THE EDITORIAL REVIEW REJECTED IT
 
 Repository: **https://github.com/pageman/isp-audit-palomar** (public, created 2026-12-14).
 
@@ -73,8 +73,53 @@ The package was submitted through the registry's agent path, and the registry ve
 | verification | run `49241657554` → conclusion `success`; report `status: pass`, `errors: []`, `warnings: []` |
 | kernels | `con-ron` accepted 12632 declarations (`--verified`); NanoDa accepted (advisory) |
 | licence | declared `CC-BY-SA-4.0`, detected `CC-BY-SA-4.0` |
-| editorial review | queued; the submission waits at `awaiting-review` |
-| registration | **not performed** — the author's decision, taken only after the review is read |
+| editorial review | **done — rejected** (2026-12-14 11:04 UTC) |
+| registration | **not performed** — refused by the registry for this review |
+
+### The editorial review (2026-12-14 11:04 UTC) — REJECTED
+
+The review finished 26 minutes after the Challenge rendering check passed, and it did not accept
+the submission. `blocking_problems_identified: true`, `has_nonblocking_warnings: false`,
+`requested_changes: []`, reviewer model `codex:gpt-6.2-sol`, review digest
+`e6203ecaded8c4d694f9a972724a7658512e53a1f4b90c8e7e109afec9e4ab4e`.
+
+Its summary: operator theorists assessing the claimed invariant-subspace counterexample *are* a
+plausible audience for the broader audit, but the compared declarations establish only scalar
+bounds and generic counterexamples, and the submitted evidence does not establish a consequence
+for the audited construction substantial enough for a serious research note. The metadata,
+statement-alignment, definition-fidelity and proof-account checks **were not run**, because the
+rejection does not depend on them; so they carry no scores, and the rubric publishes no score
+anyway. The registry refuses to register a review that identified blocking problems, so this
+submission cannot be registered, and the registry has no appeal route.
+
+Its five comments, in the reviewer's words:
+
+1. the five Fibers declarations certify a scalar inequality, rearrange a scalar lower bound and
+   check the paper's choice of ε; the exact cutoff is for that lower bound; they contain no
+   projection or operator estimate establishing that the Fibers step survives throughout the
+   stated range;
+2. the Reach declarations reduce the dimension inequality to `2q ≤ d` for positive q and disprove
+   its implication from `d ≥ 2` alone, but the witness `q = 3, d = 2` does not model the full
+   hypotheses of the artifact's Lemma 3.2, nor establish that such parameters occur where the
+   paper's proof uses the bound;
+3. the Limit declaration shows that the weaker of two scalar inequalities does not imply the
+   stronger for arbitrary μ and δ, and contains no sequence or limit argument; the submission
+   itself says the weaker estimate still yields the intended contradiction as δ_N tends to zero;
+4. the operator control shows that two continuous linear maps on ℝ can satisfy a single error bound
+   and differ, but imposes no compatibility between stages, no dense-union condition and no error
+   tending to zero, so it does not establish whether the paper's exact identity can be recovered
+   from the artifact's actual construction;
+5. the source note calls all ten propositions new, while the Challenge identifies the square-root
+   bound as already proved in the artifact and the margin inequality as the paper's own numerical
+   claim — specify what the audit cards contribute and state where mathematical novelty remains
+   unknown.
+
+Comment 5 is a real defect in this bundle's own metadata: `formalization.yaml` says the ten
+propositions are "new", while the package's README records the square-root bound as the
+artifact's own and the margin inequality as the paper's claim. That inconsistency is fixable in a
+resubmission and is worth fixing on its own account. The research-interest ground is not: the
+registry's remedy is a corrected, strengthened commit and a fresh submission, and only the author
+decides whether to spend it.
 
 The verification report is public, because the registry's workflow is public:
 <https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554>.
@@ -162,7 +207,8 @@ Two facts from the registry's verifier that shaped the package and are worth rec
 |---|---|---|
 | editorial review | Palomar | queued; the submission waits at `awaiting-review` |
 | delete the Palomar proof gist | author | the credential in hand can read gists but not delete them; deletion needs the `gist` scope |
-| registration (`POST /register`) | author, on instruction | permanent; only after the author reads the review |
+| registration (`POST /register`) | — | **not possible for this review**: the registry refuses to register a review that identified blocking problems |
+| strengthen and resubmit, or withdraw | author | the registry has no appeal route; its stated remedy is a corrected, strengthened commit and a fresh submission |
 | hexagonmath.org deposit | author | needs the ORCID confirmed and the account `pageman` signed in with it |
 | Zenodo v1.1.0 with the Palomar package | — | optional |
 | the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags; the classic PAT in hand can |
