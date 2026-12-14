@@ -1,0 +1,177 @@
+{
+  "namespace": "IspAudit.Section2",
+  "cards": [
+    {
+      "name": "l1_nonneg",
+      "card": "IspAudit.Section2.l1_nonneg",
+      "card_module": "Theorems.Thm_IspAudit_Section2_l1_nonneg",
+      "solution_module": "Solutions.Sol_l1_nonneg",
+      "check_module": "Checks.Check_l1_nonneg",
+      "statement": "(p : ℂ[X]) : 0 ≤ l1 p",
+      "helpers": [],
+      "definitions_used": [
+        "l1"
+      ]
+    },
+    {
+      "name": "ell_nonneg",
+      "card": "IspAudit.Section2.ell_nonneg",
+      "card_module": "Theorems.Thm_IspAudit_Section2_ell_nonneg",
+      "solution_module": "Solutions.Sol_ell_nonneg",
+      "check_module": "Checks.Check_ell_nonneg",
+      "statement": "(p : ℂ[X]) : 0 ≤ ell p",
+      "helpers": [],
+      "definitions_used": [
+        "ell"
+      ]
+    },
+    {
+      "name": "ell_X2_mul_le",
+      "card": "IspAudit.Section2.ell_X2_mul_le",
+      "card_module": "Theorems.Thm_IspAudit_Section2_ell_X2_mul_le",
+      "solution_module": "Solutions.Sol_ell_X2_mul_le",
+      "check_module": "Checks.Check_ell_X2_mul_le",
+      "statement": "(p : ℂ[X]) : ell (X ^ 2 * p) ≤ 2 * (l1 p + ell p)",
+      "helpers": [
+        "wt",
+        "wt_eq_of_subset",
+        "ell_eq_wt"
+      ],
+      "definitions_used": [
+        "l1",
+        "ell"
+      ]
+    },
+    {
+      "name": "norm_pow_le_one",
+      "card": "IspAudit.Section2.norm_pow_le_one",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_pow_le_one",
+      "solution_module": "Solutions.Sol_norm_pow_le_one",
+      "check_module": "Checks.Check_norm_pow_le_one",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (A : E →L[ℂ] E) (hA : ‖A‖ ≤ 1) (j : ℕ) : ‖A ^ j‖ ≤ 1",
+      "helpers": [],
+      "definitions_used": []
+    },
+    {
+      "name": "norm_aeval_le",
+      "card": "IspAudit.Section2.norm_aeval_le",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_aeval_le",
+      "solution_module": "Solutions.Sol_norm_aeval_le",
+      "check_module": "Checks.Check_norm_aeval_le",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (A : E →L[ℂ] E) (hA : ‖A‖ ≤ 1) (p : ℂ[X]) : ‖aeval A p‖ ≤ l1 p",
+      "helpers": [
+        "aeval_eq_sum_supp",
+        "norm_pow_le_one"
+      ],
+      "definitions_used": [
+        "l1"
+      ]
+    },
+    {
+      "name": "norm_pow_intertwine",
+      "card": "IspAudit.Section2.norm_pow_intertwine",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_pow_intertwine",
+      "solution_module": "Solutions.Sol_norm_pow_intertwine",
+      "check_module": "Checks.Check_norm_pow_intertwine",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] (A : E →L[ℂ] E) (B : F →L[ℂ] F) (W : F →L[ℂ] E)\n    (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (j : ℕ) :\n    ‖(A ^ j) ∘L W - W ∘L (B ^ j)‖ ≤ j * ‖A ∘L W - W ∘L B‖",
+      "helpers": [
+        "norm_pow_le_one"
+      ],
+      "definitions_used": []
+    },
+    {
+      "name": "norm_aeval_intertwine",
+      "card": "IspAudit.Section2.norm_aeval_intertwine",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_aeval_intertwine",
+      "solution_module": "Solutions.Sol_norm_aeval_intertwine",
+      "check_module": "Checks.Check_norm_aeval_intertwine",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] (A : E →L[ℂ] E) (B : F →L[ℂ] F) (W : F →L[ℂ] E)\n    (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (p : ℂ[X]) :\n    ‖aeval A p ∘L W - W ∘L aeval B p‖ ≤ ell p * ‖A ∘L W - W ∘L B‖",
+      "helpers": [
+        "aeval_eq_sum_supp",
+        "norm_pow_le_one",
+        "norm_pow_intertwine"
+      ],
+      "definitions_used": [
+        "ell"
+      ]
+    },
+    {
+      "name": "norm_aeval_sub_le",
+      "card": "IspAudit.Section2.norm_aeval_sub_le",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_aeval_sub_le",
+      "solution_module": "Solutions.Sol_norm_aeval_sub_le",
+      "check_module": "Checks.Check_norm_aeval_sub_le",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (A B : E →L[ℂ] E) (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (p : ℂ[X]) :\n    ‖aeval A p - aeval B p‖ ≤ ell p * ‖A - B‖",
+      "helpers": [
+        "aeval_eq_sum_supp",
+        "norm_pow_le_one",
+        "norm_pow_intertwine",
+        "norm_aeval_intertwine"
+      ],
+      "definitions_used": [
+        "ell"
+      ]
+    },
+    {
+      "name": "norm_aeval_le_of_coeff",
+      "card": "IspAudit.Section2.norm_aeval_le_of_coeff",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_aeval_le_of_coeff",
+      "solution_module": "Solutions.Sol_norm_aeval_le_of_coeff",
+      "check_module": "Checks.Check_norm_aeval_le_of_coeff",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {p : ℂ[X]} {L : ℝ} (hp : l1 p + ell p ≤ L) (A : E →L[ℂ] E)\n    (hA : ‖A‖ ≤ 1) : ‖aeval A p‖ ≤ L",
+      "helpers": [
+        "ell_nonneg",
+        "aeval_eq_sum_supp",
+        "norm_pow_le_one",
+        "norm_aeval_le"
+      ],
+      "definitions_used": [
+        "l1",
+        "ell"
+      ]
+    },
+    {
+      "name": "norm_aeval_sub_le_of_coeff",
+      "card": "IspAudit.Section2.norm_aeval_sub_le_of_coeff",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_aeval_sub_le_of_coeff",
+      "solution_module": "Solutions.Sol_norm_aeval_sub_le_of_coeff",
+      "check_module": "Checks.Check_norm_aeval_sub_le_of_coeff",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {p : ℂ[X]} {L : ℝ} (hp : l1 p + ell p ≤ L) (A B : E →L[ℂ] E)\n    (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) : ‖aeval A p - aeval B p‖ ≤ L * ‖A - B‖",
+      "helpers": [
+        "l1_nonneg",
+        "aeval_eq_sum_supp",
+        "norm_pow_le_one",
+        "norm_pow_intertwine",
+        "norm_aeval_intertwine",
+        "norm_aeval_sub_le"
+      ],
+      "definitions_used": [
+        "l1",
+        "ell"
+      ]
+    },
+    {
+      "name": "norm_aeval_X2_sub_le_of_coeff",
+      "card": "IspAudit.Section2.norm_aeval_X2_sub_le_of_coeff",
+      "card_module": "Theorems.Thm_IspAudit_Section2_norm_aeval_X2_sub_le_of_coeff",
+      "solution_module": "Solutions.Sol_norm_aeval_X2_sub_le_of_coeff",
+      "check_module": "Checks.Check_norm_aeval_X2_sub_le_of_coeff",
+      "statement": "{E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {p : ℂ[X]} {L : ℝ} (hp : l1 p + ell p ≤ L)\n    (A B : E →L[ℂ] E) (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) :\n    ‖aeval A (X ^ 2 * p) - aeval B (X ^ 2 * p)‖ ≤ 2 * L * ‖A - B‖",
+      "helpers": [
+        "wt",
+        "wt_eq_of_subset",
+        "ell_eq_wt",
+        "ell_X2_mul_le",
+        "aeval_eq_sum_supp",
+        "norm_pow_le_one",
+        "norm_pow_intertwine",
+        "norm_aeval_intertwine",
+        "norm_aeval_sub_le"
+      ],
+      "definitions_used": [
+        "l1",
+        "ell"
+      ]
+    }
+  ]
+}
