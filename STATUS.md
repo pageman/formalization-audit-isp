@@ -89,8 +89,67 @@ prose:
 | Zenodo v1.1.0 with the Palomar package | — | optional |
 | the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags |
 | the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | unapproved; same token need |
-| the prove2.me mission | author | needs a prove2.me account and API key; nothing to link to yet |
+| the prove2.me mission | author | needs a prove2.me account and API key; the payload to submit is ready (eleven cards, see §7), but nothing can be published without it |
 | rotate the pasted GitHub and Zenodo tokens | author | the GitHub token is already dead (401); the Zenodo token is still live |
+
+
+## 7. The local Lean environments, and the prove2.me payload (2026-12-14, second pass)
+
+Two Lean 4 + Mathlib environments now stand in this workspace, each pinned to the environment of the
+platform it targets.
+
+| environment | toolchain | Mathlib | what it is for |
+|---|---|---|---|
+| `/workspace/leanenv` | `v4.33.1` | `0df444a360eaa60ab8c11dca51a86af692955474` | prove2.me's own default environment |
+| `/workspace/palomarenv` | `v4.37.0-rc2` | `bcc06535f883616dc5bbe0d6717b96c876d316f6` | the Palomar package's own pin |
+
+The first pin is the one prove2.me's `references/lean-setup.md` documents; the second is the toolchain
+of the Mathlib revision the Palomar package's own manifest pins. Both are installed with elan 4.5.0
+(`/workspace/.elan`).
+
+### The slim import set
+
+`import Mathlib` pulls the whole library. The audited targets are therefore also built with the import
+list narrowed to what they use: nine seeds, whose transitive closure is **1818 of Mathlib's 8311
+modules**. `lake exe cache get` follows imports itself, so seeding those nine modules fetches exactly
+that closure. `omega` is a Lean core tactic and needs no Mathlib import.
+
+### The prove2.me payload
+
+`/workspace/make_prove2me_payload.py` reshapes the artefact's Lamport conversion into the platform's
+module layout — `Definitions/`, `Theorems/`, `Solutions/` — so that a card can be published and a
+solution submitted against it:
+
+* **eleven cards**: `l1_nonneg`, `ell_nonneg`, `ell_X2_mul_le`, `norm_pow_le_one`,
+  `norm_aeval_le`, `norm_pow_intertwine`, `norm_aeval_intertwine`, `norm_aeval_sub_le`,
+  `norm_aeval_le_of_coeff`, `norm_aeval_sub_le_of_coeff`, `norm_aeval_X2_sub_le_of_coeff`;
+* two published definitions, `l1` and `ell`;
+* each solution is **self-contained**: every helper it uses, private or public, is re-proved inside its
+  own namespace `IspAudit.Section2.Sol_<name>`, which is closed before the theorem, and every helper
+  reference in the proof body is qualified. So no solution imports its own target, no solution carries
+  a `sorry`, and no proof term depends on one;
+* `/workspace/check_payload.py` audits the tree against **ten rules**, each with a negative control: the
+  audit reports *11 cards, all rules pass*, the self-test *0 of 10 negative controls failed to fire*.
+  R9 is the fidelity check — every proof body is compared with the artefact's own body, the only
+  permitted difference being the qualified helper references.
+
+The payload, its manifest, the generator and the auditor are in the mirror under `prove2me/`.
+
+### What the kernel said
+
+All 35 modules build at the pinned revision: **2136 jobs, exit 0, no errors**. Each check module closes
+
+~~~
+theorem type_identity : @IspAudit.Section2.<name> = @solution := rfl
+~~~
+
+which can only be closed by `rfl` if the solution's statement and the card's statement elaborate to the
+same proposition, binder for binder — and then prints the axiom receipt: **every one of the eleven
+solutions depends only on `[propext, Classical.choice, Quot.sound]`**, with no `sorryAx`.
+
+A build is a kernel check by Lean's own kernel. It is not a claim about the mathematics, it is not the
+Comparator's judgement, and it is not a platform verdict: prove2.me's verdict needs a submission, and
+the platform's environment is the one the pin reproduces.
 
 ## 6. The credentials that were pasted
 
