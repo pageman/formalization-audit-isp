@@ -10,7 +10,11 @@ check it. It was produced on 2026-12-14 in the workspace described in ../PROVE2M
 | `payload_manifest.json` | the eleven cards: name, module names, statement text, helpers, definitions used |
 | `make_prove2me_payload.py` | the generator: the audited artefact's Lean file to the platform's module layout |
 | `check_payload.py` | the auditor: ten rules, each with a negative control |
-| `payload.zip` | the thirty-five generated Lean modules, unpacked into the layout below |
+| `Definitions/`, `Theorems/`, `Solutions/`, `Checks/` | the thirty-five generated modules, as the platform's layout |
+
+The two files `Solutions/Sol_blocks_lamport.lean` and `Solutions/Sol_blocks_lamport_slim.lean` are the
+audited artefact's Lamport conversion as it stands, the second with the import list narrowed; they are the
+input to the generator, kept beside its output.
 
 ## The layout
 
