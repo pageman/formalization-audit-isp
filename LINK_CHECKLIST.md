@@ -267,3 +267,23 @@ There is also a follow-up you may or may not want: the identical observation app
 `DaidipyaMathur/ISP-LP` itself (`Minimal/Lemma2.lean`:42, `Minimal/Lemma2Reach.lean`:22,
 `Minimal/Lemma1.lean`:298). We have not opened that issue. It would be a second public post and is not
 covered by the approval you gave for the Anthropic one, so it waits for you.
+
+---
+
+## Step 8 — Palomar registry (2026-12-14) — PARTLY DONE
+
+| item | where | state |
+|---|---|---|
+| the repository | https://github.com/pageman/isp-audit-palomar | DONE (public; 13 of 14 files pushed) |
+| the Challenge/Solution pair | `IspAudit/Challenge.lean`, `IspAudit/Solution.lean` | DONE (ten propositions, Mathlib only) |
+| the Comparator configuration | `comparator.json` | DONE |
+| the metadata | `formalization.yaml` | DONE (v0.4; every required field present) |
+| the local check | `check_package.py --self-test` | DONE (11 negative controls fire) |
+| the preflight workflow | `.github/workflows/palomar-preflight.yml` | **TODO** — the connector App cannot write `.github/workflows/`; needs a token with the `workflow` scope, or a browser paste |
+| the mechanical preflight | Palomar's reusable workflow at `e54accd4d2753bddebc7a485cad6f6ca73ec6df5` | **TODO** — runs once the workflow file is present; submit only on `status: pass` |
+| the intake | five steps, six calls | **TODO** — the tag step needs a classic PAT with `repo` scope |
+| the editorial review | private to the access token | pending |
+| the registration | `POST /register` | pending, on the author's instruction only |
+
+Nothing in this step is deposited anywhere yet, and the deposit form's link table must not claim
+otherwise.
