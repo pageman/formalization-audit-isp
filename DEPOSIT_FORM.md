@@ -399,3 +399,23 @@ and the text was kept verbatim in `venue/hexagon_guidelines_live.txt`. The full 
 
 **The only rule that cannot be closed by us** is the contributor's ORCID-linked identity: the venue links
 contributors through ORCID iDs and forbids AI systems as contributors.
+
+---
+
+## 10. Registry and platform state (2026-12-14)
+
+* **Palomar.** A dedicated public repository, `pageman/isp-audit-palomar`, now holds the
+  Challenge/Solution pair, the Comparator configuration, the `formalization.yaml` metadata, the pinned
+  project files and the licences. The Challenge imports Mathlib only, because the registry's verifier
+  refuses any project-local source in the Challenge's transitive import closure
+  (`challenge.untrusted_imports`); the ten audit propositions that name the audited artifact's own
+  definitions therefore stay in this bundle, and the repository's README names them as excluded. The
+  mechanical preflight has **not** been run: the workflow file could not be pushed by the connector App
+  (it cannot write `.github/workflows/`), and it needs a token with the `workflow` scope or a browser
+  paste. Nothing has been submitted to the registry, and no registration exists.
+* **prove2.me.** No mission exists, so there is no prove2.me URL to cite here. The only
+  self-contained, already-proved unit is `Blocks_lamport.lean` (11 declarations, no `sorry`,
+  `import Mathlib` only); the intended mission name is `ISP_Audit_Section2`. Creating it needs a
+  prove2.me account and an API key, and the statements must be re-anchored to the platform's Mathlib
+  revision.
+* The dated state of everything else is in `STATUS.md`.
