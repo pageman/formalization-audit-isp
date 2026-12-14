@@ -93,6 +93,13 @@
    "module": "Theorems.Thm_IspAudit_Section2_norm_pow_le_one"
   }
  ],
+ "fidelity_check": {
+  "statements_identical": 11,
+  "preambles_identical": 11,
+  "solution_sources_identical": 11,
+  "checked_theorems": 11,
+  "note": "compared against the files in prove2me/ of the mirror repository; the platform writes the card's proof placeholder on one line (:= by sorry) and the local cards use two, so the comparison normalises that only"
+ },
  "submissions": {
   "IspAudit.Section2.l1_nonneg": {
    "submission_id": "9345de39-6a8a-4147-890f-d7ddaddf2b75",
