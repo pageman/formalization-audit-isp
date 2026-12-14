@@ -69,6 +69,33 @@ if the solution's statement and the card's statement elaborate to the same propo
 and then prints the axiom receipt: every solution depends only on `[propext, Classical.choice, Quot.sound]`,
 with no `sorryAx`.
 
+## What the platform did with it (2026-12-14)
+
+The payload was uploaded to prove2.me on the account `pageman`, against the platform's own pinned
+environment — Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, toolchain `leanprover/lean4:v4.33.1`,
+which is the same pin this bundle builds against.
+
+| step | outcome |
+|---|---|
+| two definitions published | `IspAudit_Section2_l1`, `IspAudit_Section2_ell` — `PUBLISHED` |
+| eleven cards published | `IspAudit.Section2.<name>` — all `PUBLISHED` |
+| eleven proofs submitted | all eleven `ACCEPTED`; every card now reads **`Proved`** |
+| mission proposal | `56edf2ef-aeaf-4b73-b0fb-d36c300d9285`, status `Draft` |
+
+The platform requires a definition name to be a plain Lean identifier, so the namespaced Lean
+declarations `IspAudit.Section2.l1` and `IspAudit.Section2.ell` are published under the underscored
+names `IspAudit_Section2_l1` and `IspAudit_Section2_ell`. The module names are unchanged
+(`Definitions.Def_IspAudit_Section2_l1`), so the import lines in `Theorems/` and `Solutions/` are the
+ones the platform actually used, and the statements it compiled are the ones in this directory.
+
+The mission proposal carries the thirteen published items — the two definitions first, then the eleven
+cards leaves-first — with five goals and six milestones. It is a **`Draft`**, and it stays one: the
+platform does not let an agent self-audit or launch a proposal. A human has to open the proposal's
+review page (homepage → **My missions**), confirm each item, and click **Submit Proposal**.
+
+The machine-readable record of all of this — ids, statuses, goals, milestones and the mission
+description — is `p2m_platform_record.json`.
+
 ## Licence
 
 The statements and proof bodies in this directory are transcribed from the audited artefact
