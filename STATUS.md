@@ -46,10 +46,10 @@ nowhere in it), and its three claims resolve as follows.
 | the audit bundle | https://github.com/pageman/formalization-audit-isp @ `e66e71c128e8f0d77fec53c67d2d32c20e94aafa` | public |
 | the citable archive | Zenodo [10.5281/zenodo.25176953](https://doi.org/10.5281/zenodo.25176953) (concept `10.5281/zenodo.25176952`) | public, v1.0.0 |
 | the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
-| the Palomar package | https://github.com/pageman/isp-audit-palomar | public; **preflight not yet run** |
+| the Palomar package | https://github.com/pageman/isp-audit-palomar | public; **submitted and mechanically verified**, `submission_id k7mx6ujf6tr7` |
 | the hexagonmath.org deposit | — | **not submitted** |
 
-## 4. The Palomar package — BUILT, one step from the preflight
+## 4. The Palomar package — SUBMITTED AND MECHANICALLY VERIFIED
 
 Repository: **https://github.com/pageman/isp-audit-palomar** (public, created 2026-12-14).
 
@@ -58,9 +58,36 @@ Repository: **https://github.com/pageman/isp-audit-palomar** (public, created 20
   (`leanprover/lean4:v4.37.0-rc2`, which is exactly the toolchain of the pinned Mathlib revision
   `bcc06535f883616dc5bbe0d6717b96c876d316f6`), `lake-manifest.json` (Mathlib's own pinned
   closure), `LICENSE` (CC BY-SA 4.0 legal code), `NOTICE`.
-* `check_package.py --self-test`: **11 negative controls fire** and the package passes.
+* `check_package.py --self-test`: **12 negative controls fire** and the package passes.
 * The preflight workflow `.github/workflows/palomar-preflight.yml` calls Palomar's own reusable
   workflow at `PalomarSubmission` commit `e54accd4d2753bddebc7a485cad6f6ca73ec6df5`.
+
+### What the registry did with it (2026-12-14)
+
+The package was submitted through the registry's agent path, and the registry verified it itself:
+
+| step | what happened |
+|---|---|
+| preflight | run `49240793476` → `status: pass` |
+| intake | `submission_id k7mx6ujf6tr7`, commit `96aacc76a6d683534762c29065c3b1885152d540` |
+| verification | run `49241657554` → conclusion `success`; report `status: pass`, `errors: []`, `warnings: []` |
+| kernels | `con-ron` accepted 12632 declarations (`--verified`); NanoDa accepted (advisory) |
+| licence | declared `CC-BY-SA-4.0`, detected `CC-BY-SA-4.0` |
+| editorial review | queued; the submission waits at `awaiting-review` |
+| registration | **not performed** — the author's decision, taken only after the review is read |
+
+The verification report is public, because the registry's workflow is public:
+<https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554>.
+
+The proof artifacts the registry asks for are gone: the `palomar-verify-…` tag was deleted
+(HTTP 204), and so was the stale tag left by an earlier attempt. The secret gist that names the
+account is still present, because the credential in hand can read gists but cannot delete them;
+it carries only the consumed challenge nonce, not proof.
+
+An unsandboxed local `lake comparator` run against the same commit and the same `comparator.json`
+returned `judgement: accepted`, with the statement comparison, the axiom check and both kernel
+replays succeeding. That is a local check, not the registry's verdict, and not a mathematical
+claim: a green build is not correctness.
 
 Two facts that shaped the package, both read out of the registry's own verifier rather than from
 prose:
@@ -133,15 +160,13 @@ Two facts from the registry's verifier that shaped the package and are worth rec
 
 | item | who | blocker |
 |---|---|---|
-| push `.github/workflows/palomar-preflight.yml` to the new repo | author or a PAT with the `workflow` scope | the connector App cannot write the `.github/workflows/` path (403) |
-| run the Palomar preflight, read `status: pass` | CI, then author reads the report | needs the workflow file present |
-| Palomar intake (5 steps, 6 calls) | author + a classic PAT with `repo` scope | the tag step must create `refs/tags/palomar-verify-…`; the App has no ref-creation tool and the stored PAT is dead (401) |
-| editorial review | Palomar | after intake |
+| editorial review | Palomar | queued; the submission waits at `awaiting-review` |
+| delete the Palomar proof gist | author | the credential in hand can read gists but not delete them; deletion needs the `gist` scope |
 | registration (`POST /register`) | author, on instruction | permanent; only after the author reads the review |
 | hexagonmath.org deposit | author | needs the ORCID confirmed and the account `pageman` signed in with it |
 | Zenodo v1.1.0 with the Palomar package | — | optional |
-| the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags |
-| the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | unapproved; same token need |
+| the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags; the classic PAT in hand can |
+| the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | not yet approved by the author; the token need is now met |
 | the prove2.me mission | author | needs a prove2.me account and API key; the payload to submit is ready (eleven cards, see §7), but nothing can be published without it |
 | rotate the pasted GitHub and Zenodo tokens | author | the GitHub token is already dead (401); the Zenodo token is still live |
 
