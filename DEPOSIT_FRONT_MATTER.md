@@ -83,7 +83,7 @@ nothing about the truth of either audited theorem.
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25197684
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25198446
   (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
   10.5281/zenodo.25176953)
 Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own

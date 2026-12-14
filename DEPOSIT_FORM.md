@@ -26,7 +26,7 @@ directory; the PDF is `method_paper.pdf` (19 pages, pdfLaTeX, exit 0, zero error
 The venue's own deposits put DOIs, repository links and a manuscript-to-proof map in this field; ours:
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25197684
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25198446
   (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
   10.5281/zenodo.25176953)
 Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
@@ -114,11 +114,11 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25197684`
-   (https://doi.org/10.5281/zenodo.25197684), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
+1. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25198446`
+   (https://doi.org/10.5281/zenodo.25198446), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
    Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
    preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
-   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.1`, and the mirror and the two
+   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.2`, and the mirror and the two
    audited commits recorded as related identifiers. The first version of the same work, `10.5281/zenodo.25176953`
    (`v1.0.0`), stays public with its own DOI.
 2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the

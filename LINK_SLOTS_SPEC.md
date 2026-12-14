@@ -82,11 +82,12 @@ mirror's release tag, and the two audited commits recorded as related identifier
 the **version DOI**; the concept DOI is the pointer for a later version and belongs in the paper's availability
 line.
 
-**Live as of 2026-12-14, 14:40 UTC.** **Version DOI `10.5281/zenodo.25197684`** (https://doi.org/10.5281/zenodo.25197684),
-concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25197684. The first version,
-`10.5281/zenodo.25176953` (v1.0.0), is the same work published earlier the same day; it holds the manuscript before the
-public-record layer was added, and it stays public with its own DOI. Version `v1.0.1` was created so that the archive holds
-the manuscript exactly as deposited. Both were uploaded through the REST API rather than the GitHub-integration
+**Live as of 2026-12-14, 14:40 UTC.** **Version DOI `10.5281/zenodo.25198446`** (https://doi.org/10.5281/zenodo.25198446),
+concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25198446. Two earlier versions of the
+same work stay public with their own DOIs: `10.5281/zenodo.25176953` (`v1.0.0`), which holds the manuscript before the
+public-record layer was added, and `10.5281/zenodo.25197684` (`v1.0.1`), which carries the link layer but whose bundled
+integrity baseline was one edit behind two of its own files. Version `v1.0.2` is the one deposited: the manuscript exactly
+as deposited, with a bundle archive whose own baseline verifies against every file it carries. Both were uploaded through the REST API rather than the GitHub-integration
 route, so each record carries the five files listed above directly.
 
 ## Slot 2 — Palomar: a registry record for a machine-checked formalization
@@ -262,7 +263,7 @@ Lamport conversion, which is self-contained and portable.
 ## The paste-ready block
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25197684
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25198446
   (concept DOI https://doi.org/10.5281/zenodo.25176952)
 Public mirror (the bundle's mutable home):
   https://github.com/pageman/formalization-audit-isp
@@ -280,7 +281,7 @@ Proof-checking service entries (eleven block estimates, each Proved by the servi
 ```
 
 Every line is now filled with something that exists. The Zenodo version DOI is
-`10.5281/zenodo.25197684`; the mirror is live; the Palomar package and the registry's own verification run are
+`10.5281/zenodo.25198446`; the mirror is live; the Palomar package and the registry's own verification run are
 public; and the prove2.me slot points at eleven theorem pages that the platform reports as `Proved`. **What is
 missing is the registry permalink, and it is missing because the registry refused to register the review**, not
 because nobody filled in a placeholder. The venue says contributors *may* link to formalizations, so nothing here

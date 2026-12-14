@@ -15,12 +15,13 @@ no credentials and no raw session transcripts.
 
 ## Citable identifier
 
-The bundle is archived and published on Zenodo: **version DOI `10.5281/zenodo.25197684`**
-(https://doi.org/10.5281/zenodo.25197684), concept DOI `10.5281/zenodo.25176952`. The record carries the manuscript's PDF as its
+The bundle is archived and published on Zenodo: **version DOI `10.5281/zenodo.25198446`**
+(https://doi.org/10.5281/zenodo.25198446), concept DOI `10.5281/zenodo.25176952`. The record carries the manuscript's PDF as its
 preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree of this
-repository as one archive. The first version of the same work, `10.5281/zenodo.25176953` (`v1.0.0`),
-stays public with its own DOI; `v1.0.1` is the version that holds the manuscript exactly as deposited,
-with the public-record layer in it. The bundle content is pinned at commit
+repository as one archive. Two earlier versions of the same work stay public with their own DOIs:
+`10.5281/zenodo.25176953` (`v1.0.0`, before the public-record layer) and `10.5281/zenodo.25197684`
+(`v1.0.1`, whose bundled integrity baseline was one edit behind two of its own files). `v1.0.2` is the
+version deposited. The bundle content is pinned at commit
 `f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`, which is the commit every `file:line` anchor in the paper names.
 This repository grows; that commit does not move.
 
