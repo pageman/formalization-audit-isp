@@ -289,7 +289,7 @@ contributor chose the comparative shape: one instrument, two artefacts. `method_
 quotations, 0 vacuous, all six negative controls DETECTED, 13 of 13 rows load-bearing — *CONCORDANCE HOLDS*.
 Claim scanner: artefact A 16 files / 13 in the import closure, artefact B 18 / 14; in both, `sorry` is absent
 from the import closure and present in the repository's challenge file; 0 axiom or opaque declarations in
-either; the planted-file control DETECTED. The bundle's integrity baseline: **62 files, all verifying**.
+either; the planted-file control DETECTED. The bundle's integrity baseline: **112 files, all verifying**.
 
 
 ---

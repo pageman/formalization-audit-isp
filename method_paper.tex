@@ -742,9 +742,11 @@ module at a time and runs the axiom probe only at the end, and the bundle's \tex
 invocation. The dependency order is read off the sources rather than guessed: \texttt{Statement}, then \texttt{Minimal}
 in the order its imports force, then \texttt{Solution} and \texttt{Challenge}.
 
-\paragraph{Integrity.} A SHA-256 baseline over the bundle's files is refreshed after every change and
-verified independently; at the time of writing all 106 files verify with no failure. This is a checksum of
-our own bundle, not a claim about the audited artefact, whose contents are fixed by the pinned commit.
+\paragraph{Integrity.} A SHA-256 baseline over the bundle's files --- every published file except the
+baseline itself --- is refreshed after every change and verified independently; at the time of writing all 112
+files verify with no failure. The paths in the baseline are relative to the bundle's root, so a reader who
+extracts the archive can run the check there and see the same answer. This is a checksum of our own bundle,
+not a claim about the audited artefact, whose contents are fixed by the pinned commit.
 
 \paragraph{The port probe.} The registry expects source files to use the Lean module system \cite{Palomar}, while
 the audited artefact is pinned to a toolchain that predates it. We executed that move on
