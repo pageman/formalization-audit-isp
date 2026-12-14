@@ -16,7 +16,7 @@ directory; the PDF is `method_paper.pdf` (16 pages, pdfLaTeX, exit 0, zero error
   `paulamerigo.pajojr@benilde.edu.ph`. One human contributor, ORCID-linked; *AI systems cannot be contributors* |
 | **Hexagon account** | `pageman`. The venue takes the ORCID from the ORCID sign-in, so the account must be
   linked to `0000-0002-0044-3114` — the same iD the paper prints |
-| **Licence** | Apache-2.0 (consistent with the audited artefact and with our own scripts) |
+| **Licence** | CC BY-SA 4.0 (our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact) |
 | **TeX source** | `method_paper.tex` — the two-artefact method paper (16 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes); no `.sty`, no `.aux`, no `.log` and no `.pdf` in the upload |
 | **Author comments** | the link block below |
 | **Disclosure labels** | "Primarily AI-generated text" + "Human understanding: all parts" |
@@ -26,7 +26,7 @@ directory; the PDF is `method_paper.pdf` (16 pages, pdfLaTeX, exit 0, zero error
 The venue's own deposits put DOIs, repository links and a manuscript-to-proof map in this field; ours:
 
 ```
-Verification bundle, mirror and citable identifier: <ZENODO-VERSION-DOI>   (https://doi.org/10.5281/zenodo.<VERSION-ID>)
+Verification bundle, mirror and citable identifier: 10.5281/zenodo.25176953   (https://doi.org/10.5281/zenodo.25176953)
 Public mirror with the pinned commit (the bundle's archive: the checkers, the manifests, the ledgers, the
   logs, our own Lean, and the ported development the cards import):
   https://github.com/pageman/formalization-audit-isp @ f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439
@@ -103,17 +103,19 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 ## 4. What cannot be filled in yet
 
-Two slots are empty by necessity, not by oversight:
+One slot was empty by necessity, not by oversight. It is now filled; the other is still open.
 
 1. **The Palomar permalink** — registration ends with a human decision (`POST /register` only after the review has
    been shown to the account holder). Until then the deposit links the mirror and the map.
-2. **The Zenodo DOI** — the public mirror now exists (`https://github.com/pageman/formalization-audit-isp`), so
-   the DOI can be minted from it: create the `v1.0.0` release on that repository (the connector exposes no release
-   or tag tool, so this is one browser click) and let Zenodo's GitHub integration mint the version DOI; uploading
-   the bundle to Zenodo by hand works too. The Author comments carry the placeholder until then.
+2. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25176953`
+   (https://doi.org/10.5281/zenodo.25176953), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through Zenodo's REST
+   API rather than through the GitHub-integration route: the record carries the paper's PDF as its preview, the
+   TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one archive; licence
+   CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.0`, and the mirror and the two audited commits
+   recorded as related identifiers.
 
-Both can be filled by depositing after registration, or the deposit can carry the mirror links alone, as other
-deposits in the listing do.
+The Palomar permalink can still be filled by depositing after registration, or the deposit can carry the mirror
+and Zenodo links alone, as other deposits in the listing do.
 
 ## 5. Disposition of every artefact — what goes where, and when
 

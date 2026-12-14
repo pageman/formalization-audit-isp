@@ -75,7 +75,7 @@ nothing about the truth of either audited theorem.
 |---|---|
 | contributors | **Paul Pajo** — sole author, *Independent Researcher*, ORCID `0000-0002-0044-3114`, `paulamerigo.pajojr@benilde.edu.ph`. One human contributor, ORCID-linked. The venue's rule: *artificial-intelligence systems cannot be contributors* |
 | Hexagon account | `pageman`, signed in with ORCID `0000-0002-0044-3114` — the same iD the paper prints, since the venue reads the ORCID from the sign-in |
-| licence | Apache-2.0 (chosen at deposit; Hexagon keeps copyright, and the deposit is distributed under it) |
+| licence | CC BY-SA 4.0 (chosen at deposit; Hexagon keeps copyright, and the deposit is distributed under it. our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact) |
 | TeX source | `method_paper.tex` — the seven-section method paper — compiled with pdfLaTeX to `method_paper.pdf` (16 pages, 0 errors, 0 undefined references, 0 overfull boxes). The clean-room check: the uploaded ZIP is extracted to an empty directory and compiled with `pdflatex`; exit status 0, no errors, PDF produced |
 | disclosure labels | "Primarily AI-generated text" + "Human understanding: all parts". Note: the live guidelines page describes the AI-use *supplementary upload* ("such as prompts and transcripts of model responses") rather than a disclosure label; the labels are what the deposit form carries |
 | supplementary (AI-use slot) | upload 2: the AI-use record, the two referee reports (one Lean listing each replaced by prose, because the repository does not accept code such as Lean formalizations as part of a submission), the session review, the execution records and the logs |
@@ -83,7 +83,7 @@ nothing about the truth of either audited theorem.
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: <ZENODO-VERSION-DOI>   (https://doi.org/10.5281/zenodo.<VERSION-ID>)
+Verification bundle, mirror and citable identifier: 10.5281/zenodo.25176953   (https://doi.org/10.5281/zenodo.25176953)
 Public mirror with the pinned commit (the bundle's archive: the checkers, the manifests, the ledgers, the
   logs, our own Lean, and the ported development the cards import):
   https://github.com/pageman/formalization-audit-isp @ f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439
@@ -139,7 +139,7 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
 | "Works are linked to contributors through their ORCID iDs." | ACTION | the paper and the form both carry the ORCID field; the account holder must fill it before upload |
 | "Artificial-intelligence systems cannot be contributors." | PASS | one human contributor; the AI is disclosed in the paper's disclosure section and in the supplementary upload, never credited |
 | "Contributors may also upload supplementary information about their use of AI, such as prompts and transcripts of model responses." | PASS | upload 2 carries the AI-use record, the referee reports, the session review, the execution records and the logs |
-| "uploads the TeX source files, lists the contributors, and chooses the license under which the work will be distributed." | PASS | TeX source uploaded; one contributor listed; licence Apache-2.0 |
+| "uploads the TeX source files, lists the contributors, and chooses the license under which the work will be distributed." | PASS | TeX source uploaded; one contributor listed; licence CC BY-SA 4.0 |
 | "Each deposit is screened automatically to ensure that the work compiles without error, is a scholarly contribution to the mathematical sciences or theoretical computer science, and that it does not contain offensive or abusive material." | PASS | compiles without error; a verification study of two public artefacts is a scholarly contribution; no abusive material — people and institutions are named only as the subjects of checks |
 | "Submissions to Hexagon are not rejected on grounds of significance or novelty (as long as appropriate sources are cited)." | PASS | 29 bibliography entries, every one cited in the text: both audited artefacts, Mathlib, Lean, Palomar, the classical invariant-subspace literature, and the December 2026 episode |
 | "Acceptance of a work represents a decision to disseminate and preserve the work, and is not a judgment about its correctness, quality, or novelty." | PASS | nothing in the deposit depends on the venue judging the mathematics; the paper states twice that it claims nothing about the truth of either audited theorem |
@@ -160,6 +160,7 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
    on 2026-12-14 (*Paul Pajo*, Independent Researcher, ORCID `0000-0002-0044-3114`,
    `paulamerigo.pajojr@benilde.edu.ph`) and the PDF was recompiled: the byline on the title page, the address
    block on the last page and the PDF metadata now all carry the same name.
-3. **The three link slots** — Zenodo DOI, Palomar permalink, prove2.me entry: account-holder steps.
+3. **The link slots** — the Zenodo DOI is filled (`10.5281/zenodo.25176953`, concept DOI `10.5281/zenodo.25176952`); the Palomar
+   permalink and the prove2.me entry remain account-holder steps.
 4. **The uploads are built and checked** — `venue/hexagon_upload_1_source.zip` and
    `venue/hexagon_upload_2_ai_use.zip`, with the gate's report alongside them.
