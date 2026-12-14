@@ -88,99 +88,89 @@ rule.
 
 ## Step 2 — The Zenodo DOI
 
-**DONE (2026-12-14).** Published as version DOI **`10.5281/zenodo.25176953`**
-(https://doi.org/10.5281/zenodo.25176953), concept DOI **`10.5281/zenodo.25176952`** — the record is at
-https://zenodo.org/records/25176953 and answers anonymously.
+**DONE (2026-12-14).** The bundle is published. Version DOI **`10.5281/zenodo.25197684`**
+(https://doi.org/10.5281/zenodo.25197684), concept DOI `10.5281/zenodo.25176952`, record at
+https://zenodo.org/records/25197684, version `v1.0.1`, licence CC BY-SA 4.0, creator the ORCID-linked human.
 
-*What went in the Zenodo deposit, what must stay out of it, and the two identifiers are
-written out in `LINK_SLOTS_SPEC.md` §"Slot 1"; this is what was done.*
+The first version, `10.5281/zenodo.25176953` (`v1.0.0`), is the same work published earlier on 14 December and
+stays public with its own DOI; it holds the manuscript before the public-record layer was added. `v1.0.1` was
+minted so that the archive holds the manuscript exactly as deposited, with the link layer in it.
 
-1. The bundle was uploaded directly through Zenodo's REST API rather than through the GitHub-integration
-   route: the paper's PDF as the preview, `method_paper.tex`, `hexagon_upload_1_source.zip`,
-   `hexagon_upload_2_ai_use.zip` (both exactly as deposited), and the bundle tree as one archive.
-2. Metadata: title *Auditing AI-generated Lean 4 formalizations: the audit bundle*, creator the
-   ORCID-linked human, licence **CC BY-SA 4.0**, version `v1.0.0`, access open, and three related
-   identifiers — this mirror (`isVersionOf`) and the two audited commits (`isDerivedFrom`).
-3. Zenodo minted the two identifiers; the **version DOI** is the one in the Author-comments block, and
-   the concept DOI is the stable pointer for a later version.
-4. The archived copy of the venue form inside the record still shows the DOI placeholder: the archive
-   was taken before this line was filled, which is why a later version of the record would differ by
-   that one line.
+*How it was uploaded.* Through Zenodo's REST API rather than the GitHub-integration route, so the record carries
+the files directly: the paper's PDF as the preview, `method_paper.tex`, `hexagon_upload_1_source.zip`,
+`hexagon_upload_2_ai_use.zip` (both exactly as deposited), and the bundle tree as one archive. Metadata: title
+*Auditing AI-generated Lean 4 formalizations: the audit bundle*, creator the ORCID-linked human, licence
+**CC BY-SA 4.0**, access open, and three related identifiers — this mirror (`isVersionOf`) and the two audited
+commits (`isDerivedFrom`).
 
----
-
-## Step 3 — The Palomar permalink (optional, gated on a human decision)
+## Step 3 — The Palomar entry (submitted, verified, reviewed, **not registered**)
 
 *Full specification, including the exact permalink shapes and the registration sequence, in
 `LINK_SLOTS_SPEC.md` §"Slot 2".*
 
-**The registrable object is our own propositions, not the audited theorem** — and the three cards are the
-subject: the operator-identity transfer, the reach lemma's statement against its proof, and the margin certificate.
-They import artefact A's modules, so the submitted repository carries the ported copy of those modules with their
-`LICENSE` and `NOTICE` intact. That is why the port must be finished: not only for the wrapper route, but for ours. The registry's scope rule excludes
-purported solutions of famous open problems that lack a careful comparison with the standard conjecture, a serious
-literature account and an honest gap statement — and the audited artefact is a purported solution of the invariant
-subspace problem. So the record is an *original* development of our own statements (the three kernel-checked cards), with
-`related_formalizations` recording artefact A's repository and commit. The thin-wrapper route over Anthropic's artefact
-requires their permission, which we do not have.
+**This slot is closed, and closed by the registry, not by us.** What happened, in order:
 
-Palomar registers *formal results*: a Challenge/Solution pair at one pinned GitHub commit, replayed
-through Lean and NanoDa, with the permitted assumptions checked.
+1. The registrable object was our own propositions, never the audited theorem — ten of the audit cards that
+   can be stated in the library's own vocabulary. The Challenge imports the library and nothing else, because the
+   registry's verifier refuses project-local source in the Challenge's transitive import closure; the ten cards
+   that name the audited artefact's own definitions stayed in the bundle.
+2. The package was built at its own pin (`leanprover/lean4:v4.37.0-rc2`, Mathlib `bcc06535…`), pushed to
+   `https://github.com/pageman/isp-audit-palomar`, and submitted (`POST /api/submit`, submission
+   `k7mx6ujf6tr7`). The submitted commit is `96aacc76a6d683534762c29065c3b1885152d540`.
+3. The registry's own verification run **49241657554** completed with conclusion `success`, report `status: pass`,
+   `errors: []`, `warnings: []`: the Comparator accepted the solution, a second independent checker accepted
+   12,632 declarations as verified, an advisory kernel exited cleanly, and the declared licence was the one
+   detected. The temporary tag and the secret gist were both deleted afterwards.
+4. The **editorial** stage then reviewed the package and returned five comments with
+   `blocking_problems_identified: true`. The registry refuses to register a review that identifies blocking
+   problems and offers no appeal, so the submission was not registered.
 
-1. The port prerequisite is partly done: the port probe (`/workspace/isp_lean/port_probe/PROBE_OUTCOME.md`)
-   established that `Statement.lean` compiles with a bare `module` header under
-   `leanprover/lean4:v4.37.0-rc2` (the revision Mathlib master pins — *not* the nightly).
-2. What remains: add the module header to the other Lean files, do the visibility pass
-   (`public`, `public import`), rebuild, and run the Comparator + NanoDa replay.
-3. The API handshake, in order: `POST /api/submit` (temporary verify tag plus a secret gist carrying the
-   challenge) then `POST /api/verify` for a Bearer token, then `GET /api/submission` for the public run
-   URL, then `GET /api/review`, and then **`POST /register` only after the review has been shown to you
-   and you have instructed registration**.
-4. The permalink it returns goes into the front matter.
+**There is no permalink, no badge and no registry entry for this package, and the paper does not cite one.**
+What it cites instead is the registry's own public verification run, plus a paragraph in §6 that reports the
+review's substance — including the one comment that found an error in our own metadata, which was corrected in
+a commit *after* the submitted one, so the verified artefact is untouched.
 
----
-## Step 4 — The prove2.me entry (optional)
+If the package is strengthened and resubmitted, a later version of the deposit can carry the permalink. That is
+the author's decision and it is not required for this deposit: the venue says contributors *may* link to
+formalizations, so a missing record does not block anything.
 
-prove2.me hosts *missions*: a curated set of small machine-verified statements that others try to prove. The
-captain role fits this deposit, and the Lamport decomposition is exactly the right shape.
+## Step 4 — The prove2.me entries (eleven cards published; the mission awaits one click)
 
-*The full specification — the three missions, their contents, the namespacing and the publication mechanics — is
-in `LINK_SLOTS_SPEC.md` §"Slot 3"; this step is the mechanics.*
+*Full specification — the missions, the contents, the namespacing and the publication mechanics — is in
+`LINK_SLOTS_SPEC.md` §"Slot 3".*
 
-1. **One mission now**, because the mission is the platform's top-level object and the top-level link:
-   `ISP_Audit_Section2` (paper §2, units L2.1–L2.15), whose Lean re-derivation `Blocks_lamport.lean` imports
-   Mathlib only and is therefore portable. The public shape is `https://prove2.me/missions/<Mission_Name>`.
-   A second mission, `ISP_Audit_Section3` (paper §3, units L3.1–L3.6), is gated on first writing a
-   self-contained re-derivation: that slice exists today only as a document anchored into artefact A's modules.
-   **The audit cards are not published here** — they import artefact A's modules, which are pinned to a different
-   Mathlib than the platform's; they are the Palomar record's subject instead.
-2. Publish each statement as a card with `POST /api/v1/submit-problem`, namespaced
-   (`ISP_Audit_Section2.L2_4` → import slug `Theorems.Thm_ISP_Audit_Section2_L2_4`), then a sketch for each goal
-   card, then the leaves with `POST /api/v1/verify` (the proof file's theorem is named `solution`, at the root of
-   the file), then set the goals with `PATCH /api/v1/missions/<id>`.
-3. **Re-anchor to the platform's environment first.** The platform verifies against its own Mathlib revision, not
-   `d13f23b7`; the import gate refuses a card whose preamble imports something not yet proved.
-4. The mission URL goes into the front matter (one line now; the §3 mission can be added in a later version).
+**DONE (2026-12-14).** Eleven propositions were published on the platform and proved there: the nonnegativity of
+the two coefficient sums, the norm bound for a power of a contraction, the norm bound for polynomial evaluation,
+the Lipschitz bound, the two telescoping inequalities, and the three packaged forms. Each carries the platform's
+status **`Proved`**, verified against the platform's own environment (Lean 4.33.1, Mathlib `0df444a…`), and
+all eleven were checked against our local files — statements, preambles and proofs identical.
 
----
+The public links are the theorem pages, one per card, e.g.
+`https://prove2.me/theorems/IspAudit.Section2.l1_nonneg`; the full list of eleven is in `LINK_SLOTS_SPEC.md`
+§"Slot 3" and in the paper's Table 5.
 
-## Step 5 — Fill the three link slots
+**One click remains, and it is yours.** The mission that will group the cards is a proposal,
+`56edf2ef-aeaf-4b73-b0fb-d36c300d9285` ("ISP_Audit_Section2", type `ResearchPaper`), and it is still a **Draft**
+with all thirteen items unconfirmed. The platform does not let an agent confirm or submit a proposal: a human has
+to open https://prove2.me/my-missions, confirm the items and press **Submit Proposal**. Until that happens there is
+no mission page, and `https://prove2.me/missions/ISP_Audit_Section2` must not be cited — it returns HTTP 200
+like every URL on that client-rendered site, including slugs that cannot exist.
+
+## Step 5 — Fill the link slots
 
 Two files carry them, and they must agree:
 
-* `DEPOSIT_FRONT_MATTER.md`:78–81 — the Author-comments block that is pasted into the venue's form;
-* `DEPOSIT_FORM.md`:25–30 — the same block in the deposit record.
+* `DEPOSIT_FRONT_MATTER.md` — the Author-comments block that is pasted into the venue's form;
+* `DEPOSIT_FORM.md` — the same block in the deposit record.
 
-| slot | value from | shape |
+**All four slots are now filled with something that exists** (2026-12-14):
+
+| slot | value | where it was checked |
 |---|---|---|
-| `<ZENODO-DOI>` | step 2 (the **version** DOI) | `https://doi.org/10.5281/zenodo.<VERSION-ID>` |
-| `<GITHUB owner/repository>` and the 40-char SHA | step 1 | `https://github.com/<owner>/<repo> @ <SHA>` |
-| `<PALOMAR-PERMALINK>` | step 3, if you do it | `https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1`, plus the run URL |
-| `<PROVE2ME-URL>` | step 4, if you do it — **three** mission URLs | `https://prove2.me/missions/ISP_Audit_Section2`, `.../ISP_Audit_Section3`, `.../ISP_Audit_Cards` |
-
-The paste-ready block is at the end of `LINK_SLOTS_SPEC.md`.
-
----
+| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25197684` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
+| `<GITHUB owner/repository>` | `https://github.com/pageman/formalization-audit-isp` | the repository is public |
+| `<PALOMAR-PERMALINK>` | **none exists.** The slot carries the package at the submitted commit `96aacc76…` and the registry's own verification run `49241657554`, and one line saying that no entry was registered | the run's API reports `conclusion: success`; the registry refused the registration |
+| `<PROVE2ME-URL>` | the eleven theorem pages, e.g. `https://prove2.me/theorems/IspAudit.Section2.l1_nonneg` | the platform's API reports each as `Proved`; page status is worthless there |
 
 ## Step 6 — The venue submission itself
 
@@ -270,20 +260,22 @@ covered by the approval you gave for the Anthropic one, so it waits for you.
 
 ---
 
-## Step 8 — Palomar registry (2026-12-14) — PARTLY DONE
+## Step 8 — Palomar registry (2026-12-14) — SUBMITTED, VERIFIED, REVIEWED, NOT REGISTERED
 
 | item | where | state |
 |---|---|---|
-| the repository | https://github.com/pageman/isp-audit-palomar | DONE (public; 13 of 14 files pushed) |
+| the repository | https://github.com/pageman/isp-audit-palomar | DONE (public) |
 | the Challenge/Solution pair | `IspAudit/Challenge.lean`, `IspAudit/Solution.lean` | DONE (ten propositions, Mathlib only) |
 | the Comparator configuration | `comparator.json` | DONE |
-| the metadata | `formalization.yaml` | DONE (v0.4; every required field present) |
-| the local check | `check_package.py --self-test` | DONE (11 negative controls fire) |
-| the preflight workflow | `.github/workflows/palomar-preflight.yml` | **TODO** — the connector App cannot write `.github/workflows/`; needs a token with the `workflow` scope, or a browser paste |
-| the mechanical preflight | Palomar's reusable workflow at `e54accd4d2753bddebc7a485cad6f6ca73ec6df5` | **TODO** — runs once the workflow file is present; submit only on `status: pass` |
-| the intake | five steps, six calls | **TODO** — the tag step needs a classic PAT with `repo` scope |
-| the editorial review | private to the access token | pending |
-| the registration | `POST /register` | pending, on the author's instruction only |
+| the metadata | `formalization.yaml` | DONE (v0.4); the newness claim was corrected after the review |
+| the local check | `check_package.py --self-test` | DONE (12 negative controls fire) |
+| the preflight workflow | `.github/workflows/palomar-preflight.yml` | DONE (pushed with a classic PAT) |
+| the mechanical preflight | Palomar's reusable workflow at `e54accd4d2753bddebc7a485cad6df5` | DONE — `status: pass`, no errors, no warnings |
+| the intake | five steps, six calls | DONE — submission `k7mx6ujf6tr7`; the temporary tag and the secret gist are both deleted |
+| the editorial review | private to the access token | DONE — **rejected**, five comments, `blocking_problems_identified: true` |
+| the registration | `POST /register` | **REFUSED** — the registry does not register a review that identifies blocking problems |
 
-Nothing in this step is deposited anywhere yet, and the deposit form's link table must not claim
-otherwise.
+What is public is the verification run
+<https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554> and the package repository. There is
+no registry entry, no permalink and no badge, and the deposit must not claim one. The review's substance is
+reported in §6 of the paper, including the comment that found an error in our own metadata.

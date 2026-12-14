@@ -82,10 +82,12 @@ mirror's release tag, and the two audited commits recorded as related identifier
 the **version DOI**; the concept DOI is the pointer for a later version and belongs in the paper's availability
 line.
 
-**Live as of 2026-12-14.** Version DOI `10.5281/zenodo.25176953` (https://doi.org/10.5281/zenodo.25176953), concept DOI
-`10.5281/zenodo.25176952`, record at https://zenodo.org/records/25176953. It was uploaded through the REST API rather
-than the GitHub-integration route, so the record carries the five files listed above directly; the mirror's
-`v1.0.0` release is the version marker on the GitHub side.
+**Live as of 2026-12-14, 14:40 UTC.** **Version DOI `10.5281/zenodo.25197684`** (https://doi.org/10.5281/zenodo.25197684),
+concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25197684. The first version,
+`10.5281/zenodo.25176953` (v1.0.0), is the same work published earlier the same day; it holds the manuscript before the
+public-record layer was added, and it stays public with its own DOI. Version `v1.0.1` was created so that the archive holds
+the manuscript exactly as deposited. Both were uploaded through the REST API rather than the GitHub-integration
+route, so each record carries the five files listed above directly.
 
 ## Slot 2 — Palomar: a registry record for a machine-checked formalization
 
@@ -107,20 +109,37 @@ invariant subspace problem. The registrable object is therefore **our own propos
 shape (at least one `original-proof` entry with relationship `other`, the rest `background` or `other`), with
 `related_formalizations` recording artefact A's repository and commit and the relationship to it.
 
-Our own propositions are the three kernel-checked cards: the operator-identity transfer (`Card_D1_1`), the reach
-lemma's statement against its proof (`Card_D3_1`), the margin certificate (`Card_D5_1`) — and any disproof-ledger
-proposition that compiles standalone. The alternative route, a thin wrapper over Anthropic's artefact, needs the
+Our own propositions are the audit cards. Ten of them can be stated in the library's own vocabulary and
+were submitted; the other ten name the audited artefact's own definitions and cannot be, because the
+registry's verifier refuses project-local source in the Challenge's transitive import closure
+(`challenge.untrusted_imports`). The submitted repository is
+`https://github.com/pageman/isp-audit-palomar`, at the submitted commit
+`96aacc76a6d683534762c29065c3b1885152d540`. The alternative route, a thin wrapper over Anthropic's artefact, needs the
 authors' permission and an authorisation relationship in `formalization.yaml`; we do not have that permission, so it
 is not available.
 
-**What is still missing before a submission can start.** The port probe established that a bare `module` header
-compiles under `leanprover/lean4:v4.37.0-rc2` (the revision Mathlib master pins — not the nightly, which cannot
-resolve Mathlib at all). Artefact A has **16 Lean files**; only `Statement.lean` has been ported. What remains:
-the module header on the other files, the visibility pass (`public`, `public import`), the toolchain move with a Mathlib
-re-pin, the rebuild, the Comparator + NanoDa replay, a written `formalization.yaml`, and Palomar's own preflight
-workflow run at `mode: full` with `execution_profile: palomar-standard-v1`. Artefact A's `comparator.json` already
-has the right shape (Challenge/Solution, three theorem names, the three permitted axioms, nanoda enabled) and its
-`Challenge.lean` is 24 lines, far inside the cap.
+**What actually happened — the whole sequence, in order.** The bare `module` header and the
+`@[expose] public section` were both needed and both were found by building the package at its own pin
+(`leanprover/lean4:v4.37.0-rc2`, Mathlib `bcc06535f883616dc5bbe0d6717b96c876d316f6`): an explicit module name is a
+parse error at that toolchain, and declarations are invisible to the Comparator without a public section. The
+package was written, checked locally, pushed, submitted (`POST /api/submit`, submission
+`k7mx6ujf6tr7`), and verified by the registry's own run **49241657554**: conclusion `success`,
+report `status: pass`, `errors: []`, `warnings: []`; the Comparator accepted the solution, a second
+independent checker accepted 12,632 declarations as verified, an advisory kernel exited cleanly, and the declared
+licence was the one detected. The temporary tag and the secret gist have both been deleted.
+
+The **editorial** stage then reviewed the package and returned five comments with
+`blocking_problems_identified: true`: the compared declarations establish scalar bounds and generic
+counterexamples but do not establish a consequence for the audited construction substantial enough for a
+research note, and the metadata check found that our own source note called all ten propositions new when one
+of them restates the audited artefact's own numerical bound and another restates the audited paper's own leaf.
+The registry **refuses to register** a review that identifies blocking problems, and there is no appeal route, so
+the submission was not registered. **There is no registry entry, no permalink and no badge for it, and the paper
+must not cite one.** The remedy is a strengthened package and a fresh submission; that is the author's decision.
+
+What the corrected `formalization.yaml` now says — it was changed in a commit *after* the submitted one,
+so the verified artefact is untouched — is that the ten propositions are the audit's own cards, that they are not
+claimed to be new mathematics, and that the registry's review was not registered.
 
 **The registration sequence**, in order: `POST /api/submit` → a temporary tag `palomar-verify-{challenge}` at the
 commit and a secret gist carrying the challenge → `POST /api/verify` for a Bearer token → delete the temporary tag
@@ -128,8 +147,9 @@ and gist → `GET /api/submission` for `run.url` (the public Actions run) and `r
 `GET /api/review`, which stays private → `POST /register` with `{"review_sha256": "..."}`, **only after a human has
 seen the review and has instructed registration**.
 
-**What goes in the slot.** The permalink, the run URL, and one line saying what the record is — our propositions,
-not the audited theorem — so that no reader can mistake the permalink for a claim on the authors' result.
+**What goes in the slot, now that there is no permalink.** The package URL at the submitted commit, the
+registry's own public verification run, and one line saying that no registry entry exists and why — so that no
+reader mistakes the run for an endorsement, and no reader is sent looking for a permalink that does not exist.
 
 **The link shapes** (verified live on 2026-12-13 against `palomar-registry.org/llms.txt`):
 
@@ -139,6 +159,11 @@ machine record  : https://data.palomar-registry.org/entries/PALOMAR-YYYY-MM-DD-N
 badge           : https://palomar-registry.org/badges/PALOMAR-YYYY-MM-DD-NNNNNN.svg
 repo listing    : https://palomar-registry.org/?repo={owner}/{repo}
 ```
+**None of these four shapes exists for our submission.** They are the shapes a registered record takes, and
+this one was not registered. The link that does exist is the registry's own public verification run,
+`https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554`, which is a GitHub Actions run in the
+registry's public repository: it carries the repository, the commit and the authorisation relationship, and it
+carries no review text, because the review stays private until a submitter registers it.
 
 ## Slot 3 — prove2.me: the top-level links
 
@@ -147,14 +172,33 @@ machine-verified statements — and its public page is `https://prove2.me/missio
 the style of `Collatz_Conjecture`. The index is `https://prove2.me/missions`, and the two roles are documented at
 `https://prove2.me/tour/mission-captain` and `https://prove2.me/tour/mission-solver`. The captain role is ours.
 
-**So the slot carries one mission link now, and a second one later** — one per converted unit, because a
-mission is what a reader can open and what the platform shows. The allocation is forced by what each body of
-statements imports:
+**What exists today: no mission.** Our proposal `56edf2ef-aeaf-4b73-b0fb-d36c300d9285` ("ISP_Audit_Section2", type
+`ResearchPaper`, fields `formal-verification` and `functional-analysis`) is still a **Draft**, all thirteen of its items
+unconfirmed, and only a human can launch it: the platform does not let an agent confirm a proposal or submit
+one. So the slot cannot point at a mission page, and `https://prove2.me/missions/ISP_Audit_Section2` — which
+returns HTTP 200 like every other URL on the site — names a mission that does not exist. What is public, and what
+the slot points at instead, is the eleven published cards themselves.
 
-| link | what it holds | source in this workspace |
-|---|---|---|
-| `https://prove2.me/missions/ISP_Audit_Section2` | paper §2 as Lamport-style propositions and lemmas: the vocabulary (L2.1); the norm of a power of a contraction (L2.2); a polynomial in a contraction is bounded by the ℓ¹-weight (L2.3); the telescoping/intertwining inequality (L2.4); summing it over the support (L2.5); the difference form (L2.6); the factor-2 bookkeeping (L2.7); the three estimates (1) (L2.8–L2.10); the constant L(t) (L2.11); nilpotency of a block (L2.13); the dimension of a block (L2.14); fact (B) (L2.15) | `lamport_blocks.md`, `Blocks_lamport.lean` |
-| `https://prove2.me/missions/ISP_Audit_Section3` | paper §3: the vocabulary of the step (L3.1); Lemma 3.1, the multipliers (L3.2); the set-up of the proof of Lemma 3.2 (L3.3); part (b) Reach (L3.4); part (c) Split (L3.5); the assembly of Lemma 3.2 (L3.6) | `lamport_step.md` — **gated**: this slice exists as a document anchored into artefact A's modules, and it has no self-contained re-derivation yet |
+**What the slot carries.** One theorem page per published card, in the platform's own URL shape
+`https://prove2.me/theorems/<Theorem_Name>`:
+
+| link | what it holds |
+|---|---|
+| `https://prove2.me/theorems/IspAudit.Section2.l1_nonneg` | the coefficient-sum norm is nonnegative |
+| `https://prove2.me/theorems/IspAudit.Section2.ell_nonneg` | the degree-weighted coefficient sum is nonnegative |
+| `https://prove2.me/theorems/IspAudit.Section2.ell_X2_mul_le` | the shift `p ↦ X²p` costs a factor of two in the weighted sum |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_pow_le_one` | a contraction has powers of norm at most one |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_le` | the norm of a polynomial in a contraction is at most its ℓ¹-weight |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_pow_intertwine` | the telescoping inequality for a power |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_intertwine` | the telescoping inequality for polynomial evaluation |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_sub_le` | the Lipschitz bound for polynomial evaluation |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_le_of_coeff` | the norm bound, packaged against one constant |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_sub_le_of_coeff` | the Lipschitz bound, packaged against one constant |
+| `https://prove2.me/theorems/IspAudit.Section2.norm_aeval_X2_sub_le_of_coeff` | the `X²` step, packaged against one constant |
+
+All eleven carry the platform's status `Proved`. The §3 slice is not among them and never will be in this
+form: it exists today only as a document anchored into artefact A's modules and has no self-contained
+re-derivation, and a platform card may import only code published on the platform.
 
 **The audit cards do not go here.** `Card_D1_1.lean` imports `Minimal.Main`, `Card_D3_1.lean` imports
 `Minimal.Lemma2` and `Card_D5_1.lean` imports `Minimal.Limit` — they are proved *inside* the audited artefact's
@@ -163,9 +207,15 @@ environment. They cannot be published there as they stand, and they are not need
 record's subject instead (Slot 2). A fourth mission (`ISP_Audit_Section4`, the second artefact's §§4–8) would only be
 added if that conversion is done; it is not converted yet, and the paper says so.
 
-**Per-card links.** The cards live inside the mission page; the API returns their `theorem_id`s. The public per-card
-URL template is **not** on the site in a form we could verify from here — the mission page is client-rendered — so
-the card URLs are to be read off the live mission page once the mission exists, rather than guessed.
+**Per-card links, and a trap worth recording.** The per-card URL template is
+`https://prove2.me/theorems/<Theorem_Name>`, and the name is the Lean declaration name with its dots kept.
+**HTTP status proves nothing here.** The site is a client-rendered single-page application: every URL returns
+HTTP 200 with the same boilerplate, including slugs that cannot exist — `https://prove2.me/theorems/IspAudit.Section2.bogus_name_zzz`
+also returns 200, and so does a bogus mission slug. The check that discriminates is the API:
+`GET /api/v1/theorems/<uuid>` returns the theorem and its status for our eleven and 404 for an unknown uuid, and
+`GET /api/v1/missions` lists the public missions (100 at the time of writing, none of them ours). The eleven
+cards were therefore verified at the API level and not by their page status, and the mirror's
+`prove2me/p2m_platform_record.json` holds the ids and statuses that verification produced.
 
 **The mechanism, and the names.** Card names are a global key, so they must be namespaced: `ISP_Audit_Section2.L2_4`,
 and the import slug follows the platform's rule — the full dotted name with every dot replaced by an underscore,
@@ -175,11 +225,12 @@ card's decomposition is submitted as a sketch (`SKETCH_ACCEPTED`), leaves are pr
 and the proof file's theorem must be named `solution` **at the root of the file** — and the mission's goals are set with
 `PATCH /api/v1/missions/<id>` and `{"goal_ids": [...]}`.
 
-**The one real caveat.** The platform verifies against its own environment, not ours: our two artefacts are pinned
-to Lean 4.34.1 with Mathlib `d13f23b7`, and the platform's environment is a different revision. Every statement has
-to be re-anchored to the platform's Mathlib before it is published, and the import gate binds `submit-problem`, so a
-statement whose preamble imports a card that is not yet proved is refused outright. Budget for that re-anchoring;
-it is the difference between a link and a dead link.
+**The caveat, and what it turned out to be.** The platform verifies against its own environment. Our two
+artefacts are pinned to Lean 4.34.1 with Mathlib `d13f23b7`; the platform's environment is Lean 4.33.1 with Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474` — which is also the pin of our local `/workspace/leanenv`, so the re-anchoring
+was done against a toolchain we build ourselves. The eleven statements, their preambles and their proofs were
+then compared with the local files: all eleven are identical, the only difference being that the platform writes a
+card's proof placeholder on one line and our local cards use two.
 
 ## Slot 4 — the mirror (not a venue link, but the thing the other three depend on)
 
@@ -211,17 +262,27 @@ Lamport conversion, which is self-contained and portable.
 ## The paste-ready block
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.<VERSION-ID>
-Public mirror with the pinned commit: https://github.com/<owner>/<repo> @ <40-char SHA>
-Registered formalization record (our own audit propositions, not the audited theorem):
-  https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1
-  verification run: <run.url>
-Proof-checking service entries for the Lamport-style conversion:
-  https://prove2.me/missions/ISP_Audit_Section2
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25197684
+  (concept DOI https://doi.org/10.5281/zenodo.25176952)
+Public mirror (the bundle's mutable home):
+  https://github.com/pageman/formalization-audit-isp
+Registry package (our own audit propositions, not the audited theorem), submitted commit
+  96aacc76a6d683534762c29065c3b1885152d540:
+  https://github.com/pageman/isp-audit-palomar
+Registry verification run (Comparator, Lean's kernel, a second independent checker, an advisory kernel;
+  conclusion success, no error, no warning):
+  https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554
+  No registry entry exists: the registry's editorial review identified blocking problems, the registry does not
+  register such a review, and we did not register it. We cite the run, not a permalink.
+Proof-checking service entries (eleven block estimates, each Proved by the service in its own environment):
+  https://prove2.me/theorems/IspAudit.Section2.l1_nonneg
+  and ten sibling pages, listed in this file and in the paper's Table 5.
 ```
 
-The mirror line is now filled. The Zenodo line needs the DOI (and a `v1.0.0` release on the mirror — the
-connector exposes no release or tag creation, so that one click is yours, or Zenodo can take the bundle as a
-manual upload instead). The Palomar and prove2.me lines are optional: the venue says contributors *may* link to
-formalizations, so a missing record does not block the deposit, and a later version of the deposit can carry
-them.
+Every line is now filled with something that exists. The Zenodo version DOI is
+`10.5281/zenodo.25197684`; the mirror is live; the Palomar package and the registry's own verification run are
+public; and the prove2.me slot points at eleven theorem pages that the platform reports as `Proved`. **What is
+missing is the registry permalink, and it is missing because the registry refused to register the review**, not
+because nobody filled in a placeholder. The venue says contributors *may* link to formalizations, so nothing here
+blocks the deposit; and if the package is strengthened and resubmitted, a later version of the deposit can carry
+the permalink that this one does not.

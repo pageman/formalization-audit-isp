@@ -1,7 +1,7 @@
 # Hexagon submission packet — field-by-field
 
 Everything the venue's deposit form asks for, with the values we would submit. Compiled artefacts are in this
-directory; the PDF is `method_paper.pdf` (16 pages, pdfLaTeX, exit 0, zero errors, 0 undefined references,
+directory; the PDF is `method_paper.pdf` (19 pages, pdfLaTeX, exit 0, zero errors, 0 undefined references,
 0 overfull boxes) and is the document itself.
 
 ## 1. Form fields
@@ -17,7 +17,7 @@ directory; the PDF is `method_paper.pdf` (16 pages, pdfLaTeX, exit 0, zero error
 | **Hexagon account** | `pageman`. The venue takes the ORCID from the ORCID sign-in, so the account must be
   linked to `0000-0002-0044-3114` — the same iD the paper prints |
 | **Licence** | CC BY-SA 4.0 (our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact) |
-| **TeX source** | `method_paper.tex` — the two-artefact method paper (16 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes); no `.sty`, no `.aux`, no `.log` and no `.pdf` in the upload |
+| **TeX source** | `method_paper.tex` — the two-artefact method paper (19 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes); no `.sty`, no `.aux`, no `.log` and no `.pdf` in the upload |
 | **Author comments** | the link block below |
 | **Disclosure labels** | "Primarily AI-generated text" + "Human understanding: all parts" |
 
@@ -26,15 +26,24 @@ directory; the PDF is `method_paper.pdf` (16 pages, pdfLaTeX, exit 0, zero error
 The venue's own deposits put DOIs, repository links and a manuscript-to-proof map in this field; ours:
 
 ```
-Verification bundle, mirror and citable identifier: 10.5281/zenodo.25176953   (https://doi.org/10.5281/zenodo.25176953)
-Public mirror with the pinned commit (the bundle's archive: the checkers, the manifests, the ledgers, the
-  logs, our own Lean, and the ported development the cards import):
-  https://github.com/pageman/formalization-audit-isp @ f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439
-Registered formalization record (our own audit propositions, not the audited theorem):
-  <PALOMAR-ENTRY-URL>   (https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1)
-  verification run: <RUN-URL>
-Proof-checking service entry for the Lamport-style conversion of the paper's second section:
-  https://prove2.me/missions/ISP_Audit_Section2
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25197684
+  (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
+  10.5281/zenodo.25176953)
+Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
+  Lean, and the paper's source):
+  https://github.com/pageman/formalization-audit-isp
+Registry package (our own audit propositions, not the audited theorem), at the submitted commit
+  96aacc76a6d683534762c29065c3b1885152d540:
+  https://github.com/pageman/isp-audit-palomar
+Registry verification run -- the registry's own public run over that package (Comparator, Lean's kernel,
+  a second independent checker, an advisory kernel): conclusion success, no error, no warning:
+  https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554
+  There is no registry entry for this package: the registry's editorial review identified blocking
+  problems, the registry does not register such a review, and we did not register it. We cite the run,
+  not a permalink.
+Proof-checking service entries (eleven block estimates, each proved by the service in its own
+  environment; all eleven are listed in the paper's Table 5):
+  https://prove2.me/theorems/IspAudit.Section2.l1_nonneg
 
 Manuscript-to-proof map (Table 1 of the PDF): every converted step is anchored to a declaration
 name and a file:line in the audited artefact at commit <40-char SHA>; the anchors are verified by
@@ -101,50 +110,30 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 | 15 | §7.4 priority; the references begin |
 | 16 | the references (29 entries) and the contributor address block |
 
-## 4. What cannot be filled in yet
+## 4. What is filled, and what cannot be
 
-One slot was empty by necessity, not by oversight. It is now filled; the other is still open.
+Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Palomar permalink** — registration ends with a human decision (`POST /register` only after the review has
-   been shown to the account holder). Until then the deposit links the mirror and the map.
-2. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25176953`
-   (https://doi.org/10.5281/zenodo.25176953), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through Zenodo's REST
-   API rather than through the GitHub-integration route: the record carries the paper's PDF as its preview, the
-   TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one archive; licence
-   CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.0`, and the mirror and the two audited commits
-   recorded as related identifiers.
+1. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25197684`
+   (https://doi.org/10.5281/zenodo.25197684), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
+   Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
+   preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
+   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.1`, and the mirror and the two
+   audited commits recorded as related identifiers. The first version of the same work, `10.5281/zenodo.25176953`
+   (`v1.0.0`), stays public with its own DOI.
+2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the
+   bundle, our own Lean, the prove2.me payload and the platform record.
+3. **The Palomar slot — filled with what exists, and there is no permalink.** The registry's own verification run
+   over our package is public (run `49241657554`, conclusion `success`) and the package is public at its submitted
+   commit; but the registry's editorial review identified blocking problems, the registry does not register such
+   a review, and there is no route of appeal, so **no registry entry, permalink or badge exists**, and the deposit
+   cites the run instead. The paper says so in §6 and in Table 5.
+4. **The prove2.me slot — filled.** Eleven theorem pages, each carrying the platform's status `Proved`, verified at
+   the platform's API rather than by their page status (that site returns HTTP 200 for every URL, including slugs
+   that cannot exist). The mission that will group them is a Draft proposal and needs one human click.
 
-The Palomar permalink can still be filled by depositing after registration, or the deposit can carry the mirror
-and Zenodo links alone, as other deposits in the listing do.
-
-## 5. Disposition of every artefact — what goes where, and when
-
-| artefact | home | when |
-|---|---|---|
-| **the port probe** (log, ported `Statement.lean`, the recipe script) | the **audit bundle**: public GitHub mirror at a pinned commit, archived with a Zenodo DOI; and as ancillary files in Hexagon ZIP 1 | done 2026-12-05 — logs `01`–`04`, the ported `Statement.lean`, the recipe scripts and `PROBE_OUTCOME.md` (the ported statement compiles, exit status 0); it is *evidence for* §5 of the deposit, not a registry entry |
-| `method_paper.tex` / `method_paper.pdf` | the Hexagon submission (ZIP 1 carries the TeX source; the PDF is what the record page serves) | now |
-| `lamport_blocks.md`, `Blocks_lamport.lean` (public mirror only — a Lean file never enters an upload), `concordance_manifest_v2.json` (and the v1 pilot, kept as the record of what the weaker checker did), `cards/concordance_cards_check.py`, `cards/section6_manifest.json`, `cards/section6_concordance_check.py`, `concordance_report.txt`, `kernel_check.txt` | audit bundle + Hexagon ZIP 1 ancillary | now |
-| the referee report, the numeric scripts, the variant logs | audit bundle + Hexagon ZIP 2 (AI-use supplementary) | now |
-| the **ported Lean development** (Challenge/Solution with module headers, `formalization.yaml`, `comparator.json`) | **Palomar**, as a registry record — once it exists, is checked, and is registered by a human | after the port is finished and the scope rule is met (our own propositions as the registered result) |
-| the Lamport decomposition (§§2–3 complete: `lamport_blocks.md` + `lamport_step.md`, `concordance_manifest_v2.json` + `concordance_manifest_v3.json`) | **prove2.me** (captain role), optionally | after the decomposition is final |
-| the reusable core (blocks, coefficient estimates, the split operator) | **mathlib**, as a PR | a separate project |
-| a library-building roadmap | **Tau Ceti** | not applicable to a verification study |
-
-**Why the probe result is not a Palomar record.** Palomar registers *formal results*: a Challenge/Solution pair whose
-proofs are machine-checked and compared. A port probe has no statement/proof pair of its own — its output is a log
-and a recipe — and its subject is a diagnostic about somebody else's project. Registering it would be a category
-error, and it would fail the registry's own test that the result have a plausible research audience. The probe's
-correct home is the citable archive, where it serves as the evidence for the claim the deposit actually makes:
-that the port is mechanically possible, with the exact recipe, on the exact toolchain the library pins.
-
-**Why registration is deliberately last.** Registration is a permanent publication: the registry publishes the
-snapshot, the metadata and the review, and the final step is an explicit human instruction after reading the
-review. Zenodo is cheaper and reversible-ish (a new version rather than a new DOI), so the bundle goes there
-first, with the GitHub release tag giving the pinned commit that a later thin-wrapper record can cite.
-
-**We do not have to wait for the registry to deposit.** The venue gives every version of a deposit its own
-permanent identifier, so the deposit can go in now carrying the mirror links and the map table, and a later
-version can carry the registry permalink in the Author comments.
+Nothing here blocks the deposit: the venue says contributors *may* link to formalizations. If the Palomar package
+is strengthened and resubmitted, a later version of the deposit can carry the permalink this one does not.
 
 ---
 
@@ -380,7 +369,7 @@ and the text was kept verbatim in `venue/hexagon_guidelines_live.txt`. The full 
    document or a credential-shaped string. A clean-room build of the uploaded source compiles with pdfLaTeX:
    exit 0, no errors.
 3. **Five uncited bibliography entries.** `AnthropicArtefact`, `Lamport`, `Lean`, `Mathlib` and `Palomar` were
-   listed but never cited in the text; all five are now cited where the text discusses them, so all 29 entries
+   listed but never cited in the text; all five are now cited where the text discusses them. Six further entries were added for the public records (`AuditMirror`, `ZenodoBundle`, `PalomarPackage`, `PalomarRun`, `Prove2Me`, `Issue80`), so all 35 entries
    are cited. The venue's rule — *"as long as appropriate sources are cited"* — is now satisfied visibly.
 4. **Three stale venue statements corrected.** The packet claimed the venue "does not perform peer review" and
    that AI-disclosure labels are *required*; the live page says neither, so both claims are dropped and the

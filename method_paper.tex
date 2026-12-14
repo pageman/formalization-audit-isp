@@ -692,7 +692,10 @@ should not rely on this paper for it.
 
 The deposit ships the checkers, the manifests, the cards, the logs and the ledger. A reader can re-run every
 checker that does not need a proof assistant, and can re-run the kernel-level ones given the pinned
-toolchain.
+toolchain. Four kinds of public record carry that material --- a mirror, a citable archive, a third party's
+verification run, and an independent proof-checking service's own copies of the machine-checked cards ---
+and the paragraphs below say what each of them holds and, as importantly, what each of them does not
+certify.
 
 \paragraph{The checkers that need no proof assistant.} These are ordinary Python programs, run from the
 bundle's root: the concordance checker \texttt{cards/concordance\_cards\_check.py}, which takes the manifest
@@ -740,19 +743,107 @@ invocation. The dependency order is read off the sources rather than guessed: \t
 in the order its imports force, then \texttt{Solution} and \texttt{Challenge}.
 
 \paragraph{Integrity.} A SHA-256 baseline over the bundle's files is refreshed after every change and
-verified independently; at the time of writing all 85 files verify with no failure. This is a checksum of
+verified independently; at the time of writing all 106 files verify with no failure. This is a checksum of
 our own bundle, not a claim about the audited artefact, whose contents are fixed by the pinned commit.
 
-\paragraph{The registrable form.} The registry this deposit points at \cite{Palomar} expects source files to use the Lean
-module system, while the audited artefact is pinned to a toolchain that predates it. We executed that move on
+\paragraph{The port probe.} The registry expects source files to use the Lean module system \cite{Palomar}, while
+the audited artefact is pinned to a toolchain that predates it. We executed that move on
 a copy of the artefact: pinning the toolchain the library itself pins and adopting the library's own
 toolchain file, the library's compiled files and its eight dependency packages were fetched, and the
 artefact's statement module, with a bare module header inserted after its licence block, then compiled with
 exit status zero, with no errors and no warnings. Two constraints fall out of the exercise and belong to
 whoever performs the port: the module header must be bare, since an explicit module name is a parse error in
 that toolchain, and declarations are private to their module by default, so those that other modules consume
-have to be made public. We ported one file; we did not port the development, rebuild the proofs, or replay the
-comparator.
+have to be made public. The probe ported one file of the audited development; it was a feasibility test for the move rather than a
+submission, and it is kept as evidence rather than as a record.
+
+\paragraph{The registry submission.} What we did submit to the registry was not that port but a package of ten
+propositions of our own --- ten of the audit cards of Section~\ref{sec:ledger}, stated in the library's
+own vocabulary --- together with a Challenge and a Solution, a Comparator configuration naming the three permitted
+axioms, and a self-report. The Challenge imports the library and nothing else, because the registry's verifier
+computes the Challenge's transitive source closure and refuses project-local source inside it; the card
+propositions that name the audited artefact's own definitions would have pulled that artefact's code into the
+trust boundary of the statement, so they stayed in the bundle and were not submitted. The package is public
+\cite{PalomarPackage}, and the registry's own public verification run \cite{PalomarRun} completed with the
+conclusion \emph{success}. What that run establishes is worth stating precisely, because it is easy to read
+too much into it: the Comparator accepted the solution, with Lean's own kernel inside it; a second, independent
+checker accepted $12{,}632$ declarations as verified; an advisory kernel exited cleanly; the declared licence
+was the one detected; and the run recorded no error and no warning. Verification is a statement about the
+proofs --- these ten statements hold, and their proofs use the three permitted axioms and nothing else --- and
+it says nothing about the audited theorem, which the package neither asserts nor denies. The registry judged
+the package under its own pin, Lean~4.37.0-rc2 with the library at
+\texttt{bcc06535f883616dc5bbe0d6717b96c876d316f6}, which is not the pin this paper's other kernel checks use.
+
+\paragraph{What the registry said, and why there is no registry entry.} The registry's editorial stage then
+reviewed the package, and its verdict was that the submission had blocking problems. The compared declarations
+establish scalar bounds and generic counterexamples, the review held, but do not establish a consequence for
+the audited construction substantial enough for a research note; because the rejection does not depend on
+them, the metadata, statement-alignment, definition-fidelity and proof-account checks were not run and carry
+no scores. One of its five comments concerns the interface this paper reports in Section~\ref{sec:d31}, and it
+cuts both ways: the reviewer read the submitted declarations as reducing the dimension inequality to
+$2q \le d$ and as refuting its implication from $d \ge 2$ alone, which is the finding of that section, and then
+objected that the witness those declarations instantiate does not model the audited artefact's Lemma~3.2 in
+full, and does not occur at the point of the audited proof where the bound is used. Another comment concerns our own metadata, which called all
+ten propositions new, when one of them restates the audited artefact's own numerical bound and another
+restates the audited paper's own leaf. That was our error, and we have corrected the file. The registry does
+not register a review that identifies blocking problems and offers no route of appeal, so we did not register
+it. There is therefore no registry entry, no permalink and no badge for this submission, and this paper does
+not cite one. What is public is the verification run; what we report here is the substance of the review,
+because a record that cannot be linked is still a record, and a reader is entitled to know that it went against
+us.
+
+\paragraph{The platform copies.} Eleven of the block estimates that the audited development's second section
+uses --- the nonnegativity of the two coefficient sums, the norm bound for a power of a contraction, the
+Lipschitz bound for polynomial evaluation, the intertwining inequality, and the three packaged forms of it ---
+were also published on an independent proof-checking service, which re-checked them in its own environment
+against its own revision of the library, each carrying the status \emph{Proved} \cite{Prove2Me}. The statements
+are the same ones, transcribed without a change of hypotheses; the transcription is not a formality, so we
+checked it in both directions: all eleven statements, their preambles and their proofs are identical to the
+ones in the bundle. The card propositions that name the audited artefact's own definitions could not go there,
+since a service card may import only code published on the service and those definitions are not published
+there; they stayed in the bundle, and a reader should not expect to find them among the eleven.
+
+\paragraph{The public records.} Table~\ref{tab:records} lists the records and says what each of them is worth.
+
+\begin{table}[t]
+\centering
+\caption{The public records, and what each one certifies.}
+\label{tab:records}
+\small
+\begin{tabular}{@{}p{0.29\textwidth}p{0.63\textwidth}@{}}
+\toprule
+Record & What it holds, and what it does not certify \\
+\midrule
+Bundle mirror \cite{AuditMirror} &
+  \url{https://github.com/pageman/formalization-audit-isp}: the checkers, the two concordance manifests, the
+  ledgers, the logs, our own Lean, and the source of this paper. It is the mutable home of the files; the
+  anchors in this paper are \texttt{file:line} pairs in the audited artefacts, not in the mirror. \\
+Citable archive \cite{ZenodoBundle} &
+  \url{https://doi.org/10.5281/zenodo.25197684}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
+  the frozen copy of the bundle, with this paper's source and its compiled form, and the two deposit archives
+  as deposited. Preservation rather than verification: the archive is ours, and its contents we checked
+  ourselves. \\
+Registry package \cite{PalomarPackage} &
+  \url{https://github.com/pageman/isp-audit-palomar}: the Challenge and Solution of the ten propositions
+  above, the Comparator configuration, the self-report, and the licences. It is not a registry entry: the
+  registry's editorial review found blocking problems and was not registered. \\
+Verification run \cite{PalomarRun} &
+  \url{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554}: the registry's own
+  public run over that package --- the Comparator, Lean's kernel, a second independent checker, and an
+  advisory kernel --- which completed with the conclusion \emph{success}. It certifies the proofs; it does not
+  certify the editorial judgement, which was not registered. \\
+Platform copies \cite{Prove2Me} &
+  \url{https://prove2.me/theorems/IspAudit.Section2.l1_nonneg} and ten sibling pages: the eleven block
+  estimates of the paragraph above, each \emph{Proved} in the service's own environment. They are the
+  statements, re-checked elsewhere; the artefact-dependent half is not among them, and is in the bundle. \\
+\end{tabular}
+\end{table}
+
+The rows answer different questions and are not interchangeable: a reader who wants to check this paper's
+numbers needs the bundle and the archive; a reader who wants a third party's checkers to have looked at our
+package needs the verification run; a reader who wants to attack the statements without trusting our
+transcription of them needs the platform copies. None of them says anything about the truth of either audited
+theorem, and the row that is absent --- a registry entry --- is absent for the reason given above.
 
 \section{Disclosure, limitations, and references}
 \label{sec:disclosure}
@@ -837,7 +928,9 @@ can see: that the reach lemma's Lean statement is weaker than the paper's proof 
 comment on the artefact's own repository; it reports that the argument is airtight, and our reading of the limit
 step differs from its reading. We record the disagreement rather than resolve it: the difference is the one the
 artefact's own deviations file records, and the difference between a norm limit of extensions and a strong limit
-of compressions is visible in the artefact's own documentation.
+of compressions is visible in the artefact's own documentation. Our own statement-level observation of the
+first of these findings was reported to the artefact's own tracker, under our names, with no claim of priority
+and with a cross-reference to that comment \cite{Issue80}.
 
 \paragraph{The instrument transfers, and that is why we report it as a method.} A second Lean formalization of a
 claimed counterexample --- to all reflexive Lebesgue spaces $L^p$, $1<p<\infty$, rather than to $\ell^2$ alone
@@ -974,6 +1067,33 @@ formalizations, \url{math.mit.edu/~drew/}, including the 12 December 2026 batch.
 \bibitem[RubinsteinChecks]{RubinsteinChecks} M.~Rubinstein, \emph{Alp\"oge/Claude proof of the
 Generalized Riemann Hypothesis}, and his independent checks of the Lean archives,
 \url{www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}.
+
+\bibitem{AuditMirror} Pajo, P., \emph{Formalization audit bundle} (public mirror),
+repository \url{https://github.com/pageman/formalization-audit-isp}, public, 2026. The checkers, the two
+concordance manifests, the ledgers, the logs, our own Lean, and the source of this paper.
+
+\bibitem{ZenodoBundle} Pajo, P., \emph{Auditing AI-generated Lean 4 formalizations: the audit bundle}, Zenodo
+record \url{https://doi.org/10.5281/zenodo.25197684} (version DOI), concept DOI
+\url{https://doi.org/10.5281/zenodo.25176952}, 2026. The frozen copy of the bundle, of this paper's source, and
+of its compiled form.
+
+\bibitem{PalomarPackage} Pajo, P., \emph{Quantitative certificates for an audited invariant-subspace paper}:
+the Challenge/Solution package submitted to the Palomar registry, repository
+\url{https://github.com/pageman/isp-audit-palomar}, at the submitted commit
+\url{https://github.com/pageman/isp-audit-palomar/commit/96aacc76a6d683534762c29065c3b1885152d540}, 2026.
+The registry's editorial review of this package identified blocking problems and was not registered, so the
+package is not a registry entry.
+
+\bibitem{PalomarRun} Palomar registry, \emph{verification run for submission \texttt{k7mx6ujf6tr7}}, GitHub
+Actions run \url{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554}, 14 December
+2026. Conclusion: success; no error and no warning reported.
+
+\bibitem{Prove2Me} The eleven block-estimate propositions of this paper as published and proved on the
+proof-checking service prove2.me, at \url{https://prove2.me/theorems/IspAudit.Section2.l1_nonneg} and ten
+sibling pages, each carrying the status \emph{Proved}, 2026.
+
+\bibitem[Issue80]{Issue80} Pajo, P., \emph{A formalized Step Lemma whose conclusion does not expose the bound
+its proof uses}, \url{https://github.com/anthropics/formal-math/issues/80}, 13 December 2026.
 
 \end{thebibliography}
 

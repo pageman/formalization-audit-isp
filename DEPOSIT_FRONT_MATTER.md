@@ -76,22 +76,31 @@ nothing about the truth of either audited theorem.
 | contributors | **Paul Pajo** — sole author, *Independent Researcher*, ORCID `0000-0002-0044-3114`, `paulamerigo.pajojr@benilde.edu.ph`. One human contributor, ORCID-linked. The venue's rule: *artificial-intelligence systems cannot be contributors* |
 | Hexagon account | `pageman`, signed in with ORCID `0000-0002-0044-3114` — the same iD the paper prints, since the venue reads the ORCID from the sign-in |
 | licence | CC BY-SA 4.0 (chosen at deposit; Hexagon keeps copyright, and the deposit is distributed under it. our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact) |
-| TeX source | `method_paper.tex` — the seven-section method paper — compiled with pdfLaTeX to `method_paper.pdf` (16 pages, 0 errors, 0 undefined references, 0 overfull boxes). The clean-room check: the uploaded ZIP is extracted to an empty directory and compiled with `pdflatex`; exit status 0, no errors, PDF produced |
+| TeX source | `method_paper.tex` — the seven-section method paper — compiled with pdfLaTeX to `method_paper.pdf` (19 pages, 0 errors, 0 undefined references, 0 overfull boxes). The clean-room check: the uploaded ZIP is extracted to an empty directory and compiled with `pdflatex`; exit status 0, no errors, PDF produced |
 | disclosure labels | "Primarily AI-generated text" + "Human understanding: all parts". Note: the live guidelines page describes the AI-use *supplementary upload* ("such as prompts and transcripts of model responses") rather than a disclosure label; the labels are what the deposit form carries |
 | supplementary (AI-use slot) | upload 2: the AI-use record, the two referee reports (one Lean listing each replaced by prose, because the repository does not accept code such as Lean formalizations as part of a submission), the session review, the execution records and the logs |
 
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: 10.5281/zenodo.25176953   (https://doi.org/10.5281/zenodo.25176953)
-Public mirror with the pinned commit (the bundle's archive: the checkers, the manifests, the ledgers, the
-  logs, our own Lean, and the ported development the cards import):
-  https://github.com/pageman/formalization-audit-isp @ f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439
-Registered formalization record (our own audit propositions, not the audited theorem):
-  <PALOMAR-ENTRY-URL>   (https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1)
-  verification run: <RUN-URL>
-Proof-checking service entry for the Lamport-style conversion of the paper's second section:
-  https://prove2.me/missions/ISP_Audit_Section2
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25197684
+  (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
+  10.5281/zenodo.25176953)
+Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
+  Lean, and the paper's source):
+  https://github.com/pageman/formalization-audit-isp
+Registry package (our own audit propositions, not the audited theorem), at the submitted commit
+  96aacc76a6d683534762c29065c3b1885152d540:
+  https://github.com/pageman/isp-audit-palomar
+Registry verification run -- the registry's own public run over that package (Comparator, Lean's kernel,
+  a second independent checker, an advisory kernel): conclusion success, no error, no warning:
+  https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554
+  There is no registry entry for this package: the registry's editorial review identified blocking
+  problems, the registry does not register such a review, and we did not register it. We cite the run,
+  not a permalink.
+Proof-checking service entries (eleven block estimates, each proved by the service in its own
+  environment; all eleven are listed in the paper's Table 5):
+  https://prove2.me/theorems/IspAudit.Section2.l1_nonneg
 
 Manuscript-to-proof map: every converted step is anchored to a declaration name and a file:line in the
 audited artefact at commit <40-char SHA>; the anchors are verified by the accompanying checker, which needs

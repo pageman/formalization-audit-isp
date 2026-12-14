@@ -15,11 +15,32 @@ no credentials and no raw session transcripts.
 
 ## Citable identifier
 
-The bundle is archived and published on Zenodo: **version DOI `10.5281/zenodo.25176953`**
-(https://doi.org/10.5281/zenodo.25176953), concept DOI `10.5281/zenodo.25176952`. The record carries the manuscript's PDF as its
+The bundle is archived and published on Zenodo: **version DOI `10.5281/zenodo.25197684`**
+(https://doi.org/10.5281/zenodo.25197684), concept DOI `10.5281/zenodo.25176952`. The record carries the manuscript's PDF as its
 preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree of this
-repository as one archive. The bundle content is pinned at commit
+repository as one archive. The first version of the same work, `10.5281/zenodo.25176953` (`v1.0.0`),
+stays public with its own DOI; `v1.0.1` is the version that holds the manuscript exactly as deposited,
+with the public-record layer in it. The bundle content is pinned at commit
 `f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`, which is the commit every `file:line` anchor in the paper names.
+This repository grows; that commit does not move.
+
+## The public records
+
+The paper's link layer points at five public records. Each one answers a different question, and each says what
+it does not certify.
+
+| record | where | what it holds |
+|---|---|---|
+| the bundle | this repository | the checkers, the manifests, the ledgers, the logs, our own Lean, the manuscript's source |
+| the citable archive | https://doi.org/10.5281/zenodo.25197684 | the frozen copy of the bundle, with the manuscript's source and PDF |
+| the registry package | https://github.com/pageman/isp-audit-palomar | the Challenge/Solution pair of ten of our own propositions, the Comparator configuration and the self-report |
+| the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | the registry's own public run over that package: conclusion `success`, no error, no warning |
+| the platform copies | https://prove2.me/theorems/IspAudit.Section2.l1_nonneg and ten sibling pages | eleven machine-checked block estimates, each carrying the status `Proved` |
+
+**There is no registry entry for the package.** The registry's editorial review identified blocking problems, the
+registry does not register a review that does, and there is no appeal; so there is no permalink and no badge, and
+the paper cites the verification run instead. The review's substance is reported in the paper's section 6, including
+the one comment that found an error in our own metadata, which was corrected in a commit after the submitted one.
 
 ## The two audited artefacts
 
@@ -32,7 +53,7 @@ repository as one archive. The bundle content is pinned at commit
 
 ## Running the checks
 
-`bundle/README.md` lists every script, every manifest and every environment variable. In short: the checkers
+`venue/README.md` lists every script, every manifest and every environment variable. In short: the checkers
 read their roots from the environment (`HEXAGON_ARTEFACT_ROOT`, `HEXAGON_PAPER`, `HEXAGON_ARTEFACT_B_ROOT`,
 `HEXAGON_PAPER_B`, `HEXAGON_MATHLIB_ROOT`, `HEXAGON_DECL_INDEX`, `HEXAGON_MANIFEST`), so they can be run against
 a reader's own checkouts; each script's docstring gives its invocation and its exit-status convention.
@@ -50,7 +71,7 @@ they must be run one file at a time; the scripts here do that for you.
 
 The checkers, the ledgers, the logs and the manuscript were produced by an AI system working under human
 supervision; the human in the loop set the scope, required every checker to carry negative controls that must
-fire, and reviewed the findings before they were written. See `bundle/AI_USE.md`.
+fire, and reviewed the findings before they were written. See `venue/AI_USE.md`.
 
 The audited artefacts are the work of their authors, and the priority of their results is theirs. Nothing here is
 a claim about the truth of either audited theorem.
@@ -59,4 +80,4 @@ a claim about the truth of either audited theorem.
 
 Our own material is CC BY-SA 4.0. If the ported copy of the first artefact's modules is added later, it will carry
 that project's own `LICENSE` and `NOTICE` verbatim, including the credits for the Mathlib-derived proofs it
-tracks; it keeps Apache-2.0 and is not relicensed. See `bundle/README.md` for the file-by-file listing.
+tracks; it keeps Apache-2.0 and is not relicensed. See `venue/README.md` for the file-by-file listing.

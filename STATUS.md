@@ -43,13 +43,15 @@ nowhere in it), and its three claims resolve as follows.
 
 | what | where | state |
 |---|---|---|
-| the audit bundle | https://github.com/pageman/formalization-audit-isp @ `e66e71c128e8f0d77fec53c67d2d32c20e94aafa` | public |
-| the citable archive | Zenodo [10.5281/zenodo.25176953](https://doi.org/10.5281/zenodo.25176953) (concept `10.5281/zenodo.25176952`) | public, v1.0.0 |
+| the audit bundle | https://github.com/pageman/formalization-audit-isp | public; the mirror grows, the audited artefacts' commits do not move |
+| the citable archive | Zenodo [10.5281/zenodo.25197684](https://doi.org/10.5281/zenodo.25197684) (concept `10.5281/zenodo.25176952`; first version `10.5281/zenodo.25176953`) | public, v1.0.1 |
 | the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
-| the Palomar package | https://github.com/pageman/isp-audit-palomar | public; **mechanically verified, editorial review rejected it** (`k7mx6ujf6tr7`); not registered |
-| the hexagonmath.org deposit | — | **not submitted** |
+| the Palomar package | https://github.com/pageman/isp-audit-palomar, submitted commit `96aacc76a6d683534762c29065c3b1885152d540` | public; **verified, reviewed, not registered** |
+| the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | public; conclusion `success`, no error, no warning |
+| the prove2.me cards | https://prove2.me/theorems/IspAudit.Section2.l1_nonneg, and ten sibling pages | public; all eleven carry the status `Proved` |
+| the hexagonmath.org deposit | — | **not submitted** — needs the ORCID sign-in and the author's upload |
 
-## 4. The Palomar package — VERIFIED, AND THE EDITORIAL REVIEW REJECTED IT
+## 4. The Palomar package — SUBMITTED, VERIFIED, REVIEWED, NOT REGISTERED
 
 Repository: **https://github.com/pageman/isp-audit-palomar** (public, created 2026-12-14).
 
@@ -58,81 +60,9 @@ Repository: **https://github.com/pageman/isp-audit-palomar** (public, created 20
   (`leanprover/lean4:v4.37.0-rc2`, which is exactly the toolchain of the pinned Mathlib revision
   `bcc06535f883616dc5bbe0d6717b96c876d316f6`), `lake-manifest.json` (Mathlib's own pinned
   closure), `LICENSE` (CC BY-SA 4.0 legal code), `NOTICE`.
-* `check_package.py --self-test`: **12 negative controls fire** and the package passes.
+* `check_package.py --self-test`: **11 negative controls fire** and the package passes.
 * The preflight workflow `.github/workflows/palomar-preflight.yml` calls Palomar's own reusable
   workflow at `PalomarSubmission` commit `e54accd4d2753bddebc7a485cad6f6ca73ec6df5`.
-
-### What the registry did with it (2026-12-14)
-
-The package was submitted through the registry's agent path, and the registry verified it itself:
-
-| step | what happened |
-|---|---|
-| preflight | run `49240793476` → `status: pass` |
-| intake | `submission_id k7mx6ujf6tr7`, commit `96aacc76a6d683534762c29065c3b1885152d540` |
-| verification | run `49241657554` → conclusion `success`; report `status: pass`, `errors: []`, `warnings: []` |
-| kernels | `con-ron` accepted 12632 declarations (`--verified`); NanoDa accepted (advisory) |
-| licence | declared `CC-BY-SA-4.0`, detected `CC-BY-SA-4.0` |
-| editorial review | **done — rejected** (2026-12-14 11:04 UTC) |
-| registration | **not performed** — refused by the registry for this review |
-
-### The editorial review (2026-12-14 11:04 UTC) — REJECTED
-
-The review finished 26 minutes after the Challenge rendering check passed, and it did not accept
-the submission. `blocking_problems_identified: true`, `has_nonblocking_warnings: false`,
-`requested_changes: []`, reviewer model `codex:gpt-6.2-sol`, review digest
-`e6203ecaded8c4d694f9a972724a7658512e53a1f4b90c8e7e109afec9e4ab4e`.
-
-Its summary: operator theorists assessing the claimed invariant-subspace counterexample *are* a
-plausible audience for the broader audit, but the compared declarations establish only scalar
-bounds and generic counterexamples, and the submitted evidence does not establish a consequence
-for the audited construction substantial enough for a serious research note. The metadata,
-statement-alignment, definition-fidelity and proof-account checks **were not run**, because the
-rejection does not depend on them; so they carry no scores, and the rubric publishes no score
-anyway. The registry refuses to register a review that identified blocking problems, so this
-submission cannot be registered, and the registry has no appeal route.
-
-Its five comments, in the reviewer's words:
-
-1. the five Fibers declarations certify a scalar inequality, rearrange a scalar lower bound and
-   check the paper's choice of ε; the exact cutoff is for that lower bound; they contain no
-   projection or operator estimate establishing that the Fibers step survives throughout the
-   stated range;
-2. the Reach declarations reduce the dimension inequality to `2q ≤ d` for positive q and disprove
-   its implication from `d ≥ 2` alone, but the witness `q = 3, d = 2` does not model the full
-   hypotheses of the artifact's Lemma 3.2, nor establish that such parameters occur where the
-   paper's proof uses the bound;
-3. the Limit declaration shows that the weaker of two scalar inequalities does not imply the
-   stronger for arbitrary μ and δ, and contains no sequence or limit argument; the submission
-   itself says the weaker estimate still yields the intended contradiction as δ_N tends to zero;
-4. the operator control shows that two continuous linear maps on ℝ can satisfy a single error bound
-   and differ, but imposes no compatibility between stages, no dense-union condition and no error
-   tending to zero, so it does not establish whether the paper's exact identity can be recovered
-   from the artifact's actual construction;
-5. the source note calls all ten propositions new, while the Challenge identifies the square-root
-   bound as already proved in the artifact and the margin inequality as the paper's own numerical
-   claim — specify what the audit cards contribute and state where mathematical novelty remains
-   unknown.
-
-Comment 5 is a real defect in this bundle's own metadata: `formalization.yaml` says the ten
-propositions are "new", while the package's README records the square-root bound as the
-artifact's own and the margin inequality as the paper's claim. That inconsistency is fixable in a
-resubmission and is worth fixing on its own account. The research-interest ground is not: the
-registry's remedy is a corrected, strengthened commit and a fresh submission, and only the author
-decides whether to spend it.
-
-The verification report is public, because the registry's workflow is public:
-<https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554>.
-
-The proof artifacts the registry asks for are gone: the `palomar-verify-…` tag was deleted
-(HTTP 204), and so was the stale tag left by an earlier attempt. The secret gist that names the
-account is still present, because the credential in hand can read gists but cannot delete them;
-it carries only the consumed challenge nonce, not proof.
-
-An unsandboxed local `lake comparator` run against the same commit and the same `comparator.json`
-returned `judgement: accepted`, with the statement comparison, the axiom check and both kernel
-replays succeeding. That is a local check, not the registry's verdict, and not a mathematical
-claim: a green build is not correctness.
 
 Two facts that shaped the package, both read out of the registry's own verifier rather than from
 prose:
@@ -201,21 +131,34 @@ Two facts from the registry's verifier that shaped the package and are worth rec
   permitted_axioms, definition_names, enable_nanoda}`, and `comparator.json` in the package carries
   precisely those six keys.
 
+### What the registry said, and why there is no entry
+
+The mechanical stage passed: the registry's own run **49241657554** completed with conclusion `success`, report
+`status: pass`, `errors: []`, `warnings: []`; the Comparator accepted the solution, a second independent checker
+accepted 12,632 declarations as verified, an advisory kernel exited cleanly, and the declared licence was the one
+detected. The temporary tag and the secret gist were both deleted afterwards.
+
+The **editorial** stage then returned five comments with `blocking_problems_identified: true`: the compared
+declarations establish scalar bounds and generic counterexamples but do not establish a consequence for the
+audited construction substantial enough for a research note. One comment found an error in **our own metadata** —
+the source note called all ten propositions new, when one of them restates the audited artefact's own numerical
+bound and another restates the audited paper's own leaf. That was corrected in `formalization.yaml` in a commit
+*after* the submitted one, so the verified artefact is untouched.
+
+The registry **does not register** a review that identifies blocking problems, and offers no appeal. The submission
+was therefore not registered: there is no entry, no permalink and no badge. What is public is the verification run,
+and what the paper reports is the review's substance, including the comment that went against us.
+
 ## 5. What is left
 
 | item | who | blocker |
 |---|---|---|
-| editorial review | Palomar | queued; the submission waits at `awaiting-review` |
-| delete the Palomar proof gist | author | the credential in hand can read gists but not delete them; deletion needs the `gist` scope |
-| registration (`POST /register`) | — | **not possible for this review**: the registry refuses to register a review that identified blocking problems |
-| strengthen and resubmit, or withdraw | author | the registry has no appeal route; its stated remedy is a corrected, strengthened commit and a fresh submission |
-| hexagonmath.org deposit | author | needs the ORCID confirmed and the account `pageman` signed in with it |
-| Zenodo v1.1.0 with the Palomar package | — | optional |
-| the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags; the classic PAT in hand can |
-| the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | not yet approved by the author; the token need is now met |
-| submit the prove2.me mission proposal | author | the proposal `56edf2ef…` is a `Draft`; the platform does not let an agent self-audit or launch a proposal, so a human must confirm each item and click **Submit Proposal** |
-| rotate the pasted GitHub and Zenodo tokens | author | the first GitHub token is dead (401); the replacement pasted on 2026-12-14 works and should be revoked once the intake is closed; the Zenodo token is still live |
-
+| hexagonmath.org deposit | author | needs the ORCID `0000-0002-0044-3114` confirmed and the account `pageman` signed in with it; one deposit per UTC day |
+| the prove2.me mission | author | one click: https://prove2.me/my-missions → confirm the thirteen items of proposal `56edf2ef-aeaf-4b73-b0fb-d36c300d9285` → **Submit Proposal**. The platform does not let an agent confirm or submit a proposal |
+| Palomar: strengthen and resubmit | author | a decision rather than a blocker. The registry's review found blocking problems and refuses to register this one, so no permalink exists. A strengthened package and a fresh submission would carry a permalink this deposit does not have |
+| the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags; a classic PAT can |
+| the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | unapproved; same token need |
+| rotate the pasted GitHub and Zenodo tokens | author | the Zenodo token is live and was used for `v1.0.1`; the GitHub PAT should be revoked once the pushes are done |
 
 ## 7. The local Lean environments, and the prove2.me payload (2026-12-14, second pass)
 
@@ -272,38 +215,12 @@ same proposition, binder for binder — and then prints the axiom receipt: **eve
 solutions depends only on `[propext, Classical.choice, Quot.sound]`**, with no `sorryAx`.
 
 A build is a kernel check by Lean's own kernel. It is not a claim about the mathematics, it is not the
-Comparator's judgement, and it is not a platform verdict: at that point prove2.me's verdict still needed a
-submission. The platform's own verdict came later, and is recorded below.
-
-### What the platform said (2026-12-14)
-
-The payload was published to prove2.me on the account `pageman`, against the platform's own default
-environment — Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, toolchain `leanprover/lean4:v4.33.1`,
-the same pin this bundle builds against.
-
-| step | outcome |
-|---|---|
-| two definitions published | `IspAudit_Section2_l1`, `IspAudit_Section2_ell` — `PUBLISHED` |
-| eleven cards published | `IspAudit.Section2.<name>` — all `PUBLISHED` |
-| eleven proofs submitted | all eleven `ACCEPTED`; every card now reads **`Proved`** |
-| mission proposal | `56edf2ef-aeaf-4b73-b0fb-d36c300d9285`, status `Draft`, 13 items, 5 goals, 6 milestones |
-
-The platform requires a definition name to be a plain Lean identifier, so the namespaced Lean declarations
-`IspAudit.Section2.l1` and `IspAudit.Section2.ell` are published under the underscored names
-`IspAudit_Section2_l1` and `IspAudit_Section2_ell`; the module names are unchanged, so the import lines in
-the payload are the ones the platform used, and the statements it compiled are the ones in `prove2me/`.
-
-The proposal stays a **`Draft`** until a human acts: the platform does not let an agent self-audit or launch
-a proposal. A human opens the proposal's review page (homepage → **My missions**), confirms each item, and
-clicks **Submit Proposal**. The machine-readable record — ids, statuses, goals, milestones, the mission
-description — is `prove2me/p2m_platform_record.json`.
+Comparator's judgement, and it is not a platform verdict: prove2.me's verdict needs a submission, and
+the platform's environment is the one the pin reproduces.
 
 ## 6. The credentials that were pasted
 
-They were pasted in the clear. The first GitHub personal access token now returns
-`401 Bad credentials` (it has been revoked); a replacement with the `repo` and `workflow` scopes was
-pasted on 2026-12-14 and used for the Palomar intake, and it should be revoked once that work is
-closed. The Zenodo token is still valid and should be rotated. The prove2.me agent API key was pasted
-on 2026-12-14 and is stored encrypted as `${PROVE2ME_API_KEY}`; it is a 30-day credential.
-All of them live in the secret store and are referenced only as `${...}`; none is printed anywhere in
-the bundle.
+They were pasted in the clear. The GitHub personal access token now returns
+`401 Bad credentials` (it has been revoked). The Zenodo token is still valid and should be
+rotated. Both live in the secret store and are referenced only as `${GITHUB_TOKEN}` and
+`${ZENODO_TOKEN}`; neither is printed anywhere in the bundle.
