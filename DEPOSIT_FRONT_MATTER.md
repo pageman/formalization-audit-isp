@@ -83,10 +83,10 @@ nothing about the truth of either audited theorem.
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25210364
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25211435
   (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
-  10.5281/zenodo.25176953). The manuscript PDF deposited with this work is byte-identical to the one in
-  version 10.5281/zenodo.25208043, and the version DOI the manuscript itself prints is the one of the
+  10.5281/zenodo.25176953). The manuscript PDF deposited with this work is the one in version
+  10.5281/zenodo.25211435, and the version DOI the manuscript itself prints is the one of the
   record that carries that PDF.
 Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
   Lean, and the paper's source):
@@ -145,7 +145,7 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
 
 | live rule | status | how this deposit satisfies it |
 |---|---|---|
-| "Hexagon accepts pdfLaTeX sources only." | PASS | `method_paper.tex` compiles with pdfLaTeX from a clean extraction of the uploaded ZIP: exit 0, no errors, 16-page PDF |
+| "Hexagon accepts pdfLaTeX sources only." | PASS | `method_paper.tex` compiles with pdfLaTeX from a clean extraction of the uploaded ZIP: exit 0, no errors, 24-page PDF |
 | "Code such as Lean formalizations is not accepted as part of a Hexagon submission." | PASS | neither upload contains a Lean file, and no shipped document contains a code listing; the paper carries declaration names and `file:line` pointers only |
 | "Contributors may instead link to formalizations in mathlib, Palomar, prove2.me, or Tau Ceti." | PASS | the formalization links in the Author comments point at Palomar and prove2.me; GitHub and Zenodo appear only as the versioned archive and mirror |
 | "Works are linked to contributors through their ORCID iDs." | ACTION | the paper and the form both carry the ORCID field; the account holder must fill it before upload |
@@ -157,7 +157,7 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
 | "Acceptance of a work represents a decision to disseminate and preserve the work, and is not a judgment about its correctness, quality, or novelty." | PASS | nothing in the deposit depends on the venue judging the mathematics; the paper states twice that it claims nothing about the truth of either audited theorem |
 | "its contributor(s) must reasonably believe that the work is correct and of interest to the mathematical community, and have made a good faith effort to ensure that it accurately cites prior work that should be cited" | PASS | the classical literature (Enflo, Read, Lomonosov, Argyros–Haydon, Radjavi–Rosenthal, Chalendar–Partington) and the two artefacts' own papers are cited; the two historical attributions that could not be verified against primary sources are recorded as unverified in the referee report and in the paper's limitations |
 | "A new Hexagon account can submit one deposit per day, counted from 00:00 to 23:59 UTC." | INFO | the day's slot is unspent |
-| "A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB." | PASS | upload 1: 1.17 MiB zipped, 4.85 MiB expanded; upload 2: 0.09 MiB zipped, 0.24 MiB expanded |
+| "A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB." | PASS | upload 1: 0.03 MiB zipped, 0.10 MiB expanded; upload 2: 0.09 MiB zipped, 0.24 MiB expanded |
 | "the work, and every file in it, can lawfully be distributed, and any third-party material is properly licensed or otherwise permitted" | PASS | no copy of either audited paper or development is redistributed; the quotations inside the manifests and ledgers are the scholarly quotations the comparison rests on |
 | "We may authorize trusted account holders to submit on behalf of other people or organizations." | N/A | a single human contributor submits, so no third-party authorisation is needed |
 
@@ -167,12 +167,12 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
    (2 December 2026, verified live on 2026-12-13); the README's 'link to appear' placeholder was simply never
    updated. The one-deposit-per-UTC-day slot can be spent whenever. What remains open is a *scope* decision, not a
    timing one — see `PRIOR_ART.md`.
-2. **The manuscript body — written, and the contributor fields are filled.** `method_paper.tex` (16 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) implements §2–§7 of
+2. **The manuscript body — written, and the contributor fields are filled.** `method_paper.tex` (24 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) implements §2–§7 of
    `DEPOSIT_METHODOLOGY_PLAN.md` and carries this front matter unchanged. The four contributor macros were filled
    on 2026-12-14 (*Paul Pajo*, Independent Researcher, ORCID `0000-0002-0044-3114`,
    `paulamerigo.pajojr@benilde.edu.ph`) and the PDF was recompiled: the byline on the title page, the address
    block on the last page and the PDF metadata now all carry the same name.
-3. **The link slots** — the Zenodo DOI is filled (`10.5281/zenodo.25176953`, concept DOI `10.5281/zenodo.25176952`); the Palomar
+3. **The link slots** — the Zenodo DOI is filled (`10.5281/zenodo.25211435`, concept DOI `10.5281/zenodo.25176952`); the Palomar
    permalink and the prove2.me entry remain account-holder steps.
 4. **The uploads are built and checked** — `venue/hexagon_upload_1_source.zip` and
    `venue/hexagon_upload_2_ai_use.zip`, with the gate's report alongside them.

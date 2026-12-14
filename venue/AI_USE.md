@@ -58,4 +58,10 @@ unchanged.
    of the model's work, but they contain credentials for third-party services used during the session.
    Rather than publish a redacted transcript, the curated record above is offered; it contains every
    check, every log and every ledger that the paper's claims rest on, and the checkers that produce them
-   travel with the submission itself, where a reader can re-run them.
+   travel with the bundle, which is published at the mirror and at the citable archive, where a reader
+   can re-run them.
+3. The source upload carries the manuscript's source and nothing else. The repository does not accept
+   code such as Lean formalizations as part of a submission, so the checkers, the manifests and the
+   cards are not uploaded with it: the source upload is the manuscript's pdfLaTeX source together with
+   its readme and its licence notice, and the bundle is linked from the manuscript and from that
+   readme.

@@ -200,3 +200,25 @@ narrower than artefact A's own (eight declarations against 157) and much narrowe
 about thirty minutes, which interrupted the elaboration twice; the work was resumed from the last
 successfully written olean each time, and no module was elaborated twice. And `lake build -j` is not a
 valid option in Lake 5.0.0, so the serial route is the only one that stays inside the 4.88 GiB cgroup.
+
+---
+
+## 2026-12-14, 20:30-21:10 UTC - the super-compliant pass
+
+* Added section 4 to `method_paper.tex`: the audited artefact's second section, its eleven statements, as
+  eleven propositions and lemmas with Lamport-style proofs - a numbered tree of steps, each carrying one of
+  six justification classes (hypothesis, definition, earlier lemma, explicit arithmetic, case analysis,
+  external reference). Every proof is followed by a link to the machine-checked card that carries it. No Lean
+  source is inlined and none is quoted: the venue does not accept code such as Lean formalizations as part of
+  a submission, and the audited development is the work of its authors.
+* The proofs are ours, a prose rendering of the mathematics; the statements are the artefact's own, attributed
+  in the section itself and in `venue/NOTICE.md`.
+* The eleven statements were re-verified live before being printed: the API resolves each of the thirteen
+  identifiers, and each of the thirteen pages renders in a headless browser - the eleven theorems with the
+  status PROVED, the two definitions as DEFINITION. A by-name address still resolves in the API but does not
+  resolve as a page, so the cards are cited by identifier.
+* The source upload was reduced to three entries: the manuscript's source, the deposit readme and the licence
+  and attribution notice. The checkers, the manifests, the cards and the ledgers travel with the published
+  bundle and are linked from the manuscript, from the readme and from the AI-use record.
+* The manuscript is 24 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes; the source upload
+  compiles from a clean extraction, which is what the compliance gate does.

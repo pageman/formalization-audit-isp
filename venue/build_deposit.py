@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Build the two Hexagon uploads from the working bundle, and check the venue's limits.
 
-ZIP 1 -- submission source: the paper's pdfLaTeX source plus the ancillary verification material.
+ZIP 1 -- submission source: the paper's pdfLaTeX source, a readme that maps every artefact by
+         address, and the licence and attribution notice.  Nothing else: the venue does not accept
+         code such as Lean formalizations as part of a submission, so the checkers, the manifests and
+         the cards travel with the published bundle and are linked, not uploaded.
 ZIP 2 -- AI-use supplementary material: the record of the work's production.
 
 Rules enforced here (the live guidelines are in venue/hexagon_guidelines_live.txt):
@@ -30,26 +33,8 @@ LEAN_PROSE = (
 
 ZIP1 = [
     ("venue/README.md", "README.md"),
+    ("venue/NOTICE.md", "NOTICE.md"),
     ("method_paper.tex", "method_paper.tex"),
-    ("mathlib_decl_index.txt", "mathlib_decl_index.txt"),
-    ("concordance_manifest_v3.json", "concordance_manifest_v3.json"),
-    ("concordance_manifest_lp.json", "concordance_manifest_lp.json"),
-    ("cards/concordance_cards_check.py", "cards/concordance_cards_check.py"),
-    ("cards/comparative_claims_scan.py", "cards/comparative_claims_scan.py"),
-    ("cards/disproof_d6_scan.py", "cards/disproof_d6_scan.py"),
-    ("cards/cards_anchor_check.py", "cards/cards_anchor_check.py"),
-    ("cards/artefact_sorry_axiom_scan.py", "cards/artefact_sorry_axiom_scan.py"),
-    ("cards/cards_manifest.json", "cards/cards_manifest.json"),
-    ("cards/section6_manifest.json", "cards/section6_manifest.json"),
-    ("DISPROOF_TARGETS.md", "DISPROOF_TARGETS.md"),
-    ("DISPROOF_TARGETS_B.md", "DISPROOF_TARGETS_B.md"),
-    ("COMPARATIVE_AUDIT.md", "COMPARATIVE_AUDIT.md"),
-    ("PRIORITY_EPISODE.md", "PRIORITY_EPISODE.md"),
-    ("PRIOR_ART.md", "PRIOR_ART.md"),
-    ("_build_lamport_step.py", "_build_lamport_step.py"),
-    ("_build_lp_manifest.py", "_build_lp_manifest.py"),
-    ("_lp_serial_elab.sh", "_lp_serial_elab.sh"),
-    ("_stage_lp_deps.sh", "_stage_lp_deps.sh"),
 ]
 
 ZIP2 = [
@@ -133,11 +118,7 @@ def report(path):
     return zipped, expanded
 
 
-import glob
-CARDS = sorted(glob.glob(os.path.join(H, "cards", "CARD_*.md")))
-ZIP1 = ZIP1 + [(os.path.relpath(c, H), "cards/" + os.path.basename(c)) for c in CARDS]
-
-print("building the two uploads (%d card statements)" % len(CARDS))
+print("building the two uploads")
 build(OUT1, ZIP1)
 build(OUT2, ZIP2, SANITISED)
 print()

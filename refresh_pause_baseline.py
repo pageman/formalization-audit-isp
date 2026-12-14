@@ -127,6 +127,7 @@ PUBLISHED = [
     "prove2me/payload_manifest.json",
     "refresh_pause_baseline.py",
     "venue/AI_USE.md",
+    "venue/NOTICE.md",
     "venue/README.md",
     "venue/build_deposit.py",
     "venue/compliance_gate.py",

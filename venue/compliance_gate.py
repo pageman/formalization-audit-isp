@@ -181,7 +181,7 @@ def r11_thirdparty(entries1, entries2):
     ok = not third
     rec("R11", "the work, and every file in it, can lawfully be distributed, and any third-party material is properly licensed or otherwise permitted",
         "PASS" if ok else "FAIL",
-        "no copy of either audited paper or development is redistributed: the deposits carry our own source, our own scripts and our own ledgers, and short quotations from the audited papers inside the manifests and ledgers are the scholarly quotations the comparison rests on%s"
+        "no copy of either audited paper or development is redistributed: the deposits carry our own source, our own record of how the work was made, and short quotations from the audited papers inside our own ledgers and manifests -- which are published with the bundle rather than uploaded -- are the scholarly quotations the comparison rests on%s"
         % ("; offending entries: %s" % third if third else ""))
     return ok
 

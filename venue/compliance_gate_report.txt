@@ -4,7 +4,7 @@ Hexagon compliance gate -- live guidelines fetched 2026-12-13
                extracted the upload to a clean directory and compiled it with pdflatex: exit 0, 0 errors, 0 fatal, PDF produced: True
 
 [R2 PASS      ] Code such as Lean formalizations is not accepted as part of a Hexagon submission.
-               0 Lean files and 0 code listings across 52 shipped files; Lean-source quotations in the paper are single-line quotations used as evidence, and the two public developments are cited by commit
+               0 Lean files and 0 code listings across 13 shipped files; Lean-source quotations in the paper are single-line quotations used as evidence, and the two public developments are cited by commit
 
 [R3 PASS      ] Contributors may instead link to formalizations in mathlib, Palomar, prove2.me, or TauCeti.
                the Author-comments block names the sanctioned hosts -- the Palomar registry, cited by its own public verification run because no registry permalink exists, and prove2.me, by the eleven theorem pages -- and GitHub and Zenodo appear only as the versioned archive and the mirror, which is the venue's own deposit convention
@@ -25,13 +25,13 @@ Hexagon compliance gate -- live guidelines fetched 2026-12-13
                the front matter quotes the venue's sentence verbatim and the deposit depends on nothing the venue might judge; the earlier wording 'does not perform peer review' was dropped because the live page does not say it
 
 [R9 PASS      ] A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB.
-               hexagon_upload_1_source.zip: 1.17 MiB zipped, 4.85 MiB expanded; hexagon_upload_2_ai_use.zip: 0.09 MiB zipped, 0.24 MiB expanded -- both far inside the limits
+               hexagon_upload_1_source.zip: 0.03 MiB zipped, 0.10 MiB expanded; hexagon_upload_2_ai_use.zip: 0.09 MiB zipped, 0.24 MiB expanded -- both far inside the limits
 
 [R10 PASS     ] its contributor(s) must reasonably believe that the work is correct and of interest to the mathematical community, and have made a good faith effort to ensure that it accurately cites prior work that should be cited
                35 bibliography entries, every one of them cited in the text; the set includes both audited artefacts, Mathlib, Lean, Palomar, the classical invariant-subspace literature (Enflo, Read, Lomonosov, Argyros-Haydon) and the December 2026 episode
 
 [R11 PASS     ] the work, and every file in it, can lawfully be distributed, and any third-party material is properly licensed or otherwise permitted
-               no copy of either audited paper or development is redistributed: the deposits carry our own source, our own scripts and our own ledgers, and short quotations from the audited papers inside the manifests and ledgers are the scholarly quotations the comparison rests on
+               no copy of either audited paper or development is redistributed: the deposits carry our own source, our own record of how the work was made, and short quotations from the audited papers inside our own ledgers and manifests -- which are published with the bundle rather than uploaded -- are the scholarly quotations the comparison rests on
 
 [R12 INFO     ] A new Hexagon account can submit one deposit per day, counted from 00:00 to 23:59 UTC.
                the day's slot is unspent; the deposit has been waiting on the account-holder steps (contributor fields, the three link slots), not on the slot

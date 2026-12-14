@@ -72,7 +72,7 @@ The venue allows supplementary information about the use of AI. Ours:
 
 | upload | built file | contents | size (measured) |
 |---|---|---|---|
-| ZIP 1 — submission source (limit 100 MiB) | `venue/hexagon_upload_1_source.zip` | `method_paper.tex`, the two concordance manifests, the five shipped checkers, the 21 card statements, the four ledgers (A's probes, B's probes, the comparative audit, the priority record), the prior-art survey, the declaration index, the two manifest builders and the two serial-elaboration scripts | 1.17 MiB zipped, 4.85 MiB expanded |
+| ZIP 1 — submission source (limit 100 MiB) | `venue/hexagon_upload_1_source.zip` | `method_paper.tex`, the deposit readme (`venue/README.md`) and the licence and attribution notice (`venue/NOTICE.md`) — and nothing else: the venue does not accept code such as Lean formalizations as part of a submission, so the checkers, manifests, cards and ledgers travel with the published bundle and are linked from the manuscript and from the readme | 0.03 MiB zipped, 0.10 MiB expanded |
 | ZIP 2 — AI-usage supplementary | `venue/hexagon_upload_2_ai_use.zip` | the AI-use record (`venue/AI_USE.md`), the two referee reports with one Lean listing each replaced by prose, the session review, the two execution records and four logs | 0.09 MiB zipped, 0.24 MiB expanded |
 
 Both are built by `venue/build_deposit.py`, which refuses to write an upload that contains a Lean file, a code
@@ -118,16 +118,16 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25210364`
-   (https://doi.org/10.5281/zenodo.25210364), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
+1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25211435`
+   (https://doi.org/10.5281/zenodo.25211435), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
    Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
    preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
-   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.4`, and the mirror and the two
-   audited commits recorded as related identifiers. The manuscript PDF in `v1.0.4` is byte-identical to the one in
-   `10.5281/zenodo.25208043` (`v1.0.3`) except for two corrected links: the proof-checking service's card
-   addresses, which the platform serves by identifier rather than by the name of the declaration. The earlier
-   versions `10.5281/zenodo.25176953` (`v1.0.0`), `10.5281/zenodo.25197684` (`v1.0.1`) and
-   `10.5281/zenodo.25198446` (`v1.0.2`) stay public with their own DOIs.
+   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.5`, and the mirror and the two
+   audited commits recorded as related identifiers. The manuscript in `v1.0.5` is the manuscript of `v1.0.4` with one section added: the eleven block estimates of
+   the audited artefact's second section, stated as propositions and lemmas with Lamport-style proofs, each linked
+   to the machine-checked card that carries it. The earlier versions `10.5281/zenodo.25176953` (`v1.0.0`),
+   `10.5281/zenodo.25197684` (`v1.0.1`), `10.5281/zenodo.25198446` (`v1.0.2`),
+   `10.5281/zenodo.25208043` (`v1.0.3`) and `10.5281/zenodo.25210364` (`v1.0.4`) stay public with their own DOIs.
 2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the
    bundle, our own Lean, the prove2.me payload and the platform record.
 3. **The Palomar slot — filled with what exists, and there is no permalink.** The registry's own verification run
@@ -187,7 +187,7 @@ own pending Hexagon announcement.
 ## 7. The manuscript body (2026-12-12)
 
 **The deposit now has a body.** `HEXAGON/method_paper.tex` is the seven-section method paper described in
-`DEPOSIT_METHODOLOGY_PLAN.md` §3, and `HEXAGON/method_paper.pdf` is its compiled form: 16 pages, pdfLaTeX,
+`DEPOSIT_METHODOLOGY_PLAN.md` §3, and `HEXAGON/method_paper.pdf` is its compiled form: 24 pages, pdfLaTeX,
 0 errors, 0 warnings, 0 overfull boxes. It carries the front matter of `DEPOSIT_FRONT_MATTER.md` (the same
 244-word abstract, the same title), four tables, and a 13-entry bibliography.
 
@@ -263,7 +263,7 @@ The posted body is byte-identical to `HEXAGON/ISSUE_D3_1_body_posted.md`.
 ## 9. The comparative rewrite (2026-12-13)
 
 **The deposit's scope changed again, and the manuscript with it.** Following the literature check (§8), the
-contributor chose the comparative shape: one instrument, two artefacts. `method_paper.tex` is now **16 pages**
+contributor chose the comparative shape: one instrument, two artefacts. `method_paper.tex` is now **24 pages**
 (pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) and carries:
 
 * a new title and a new abstract (295 words in the front matter, 197-word fallback), both naming the two
@@ -296,7 +296,7 @@ contributor chose the comparative shape: one instrument, two artefacts. `method_
 quotations, 0 vacuous, all six negative controls DETECTED, 13 of 13 rows load-bearing — *CONCORDANCE HOLDS*.
 Claim scanner: artefact A 16 files / 13 in the import closure, artefact B 18 / 14; in both, `sorry` is absent
 from the import closure and present in the repository's challenge file; 0 axiom or opaque declarations in
-either; the planted-file control DETECTED. The bundle's integrity baseline: **112 files, all verifying**.
+either; the planted-file control DETECTED. The bundle's integrity baseline: **113 files, all verifying**.
 
 
 ---
@@ -340,7 +340,7 @@ outcomes. No probe produced a DISPROVED. The outcomes:
 
 **The manuscript was updated accordingly**: a new **§4.10** ("What the census adds"), a new **C4**
 paragraph in §4.9, a rewritten **§5.8**, two rewritten coverage bullets in §7, and the second artefact's
-kernel-audit procedure in §6. `method_paper.tex` is now **16 pages** (pdfLaTeX, 0 errors, 0 undefined
+kernel-audit procedure in §6. `method_paper.tex` is now **24 pages** (pdfLaTeX, 0 errors, 0 undefined
 references, 0 overfull boxes).
 
 **New files in the bundle:** `PRIORITY_EPISODE.md` (the 7–12 December priority case, measured) and
@@ -369,9 +369,9 @@ and the text was kept verbatim in `venue/hexagon_guidelines_live.txt`. The full 
    `README.md`; the two referee reports are uploaded as copies with one Lean listing each replaced by prose;
    the τ′ definition left the second artefact's ledger; three Lean snippets left the priority record; two
    shell listings left the execution record. The uploads now carry 0 Lean files and 0 code listings across
-   52 shipped files.
-2. **The uploads exist and are measured.** `venue/hexagon_upload_1_source.zip` (42 entries, 1.17 MiB zipped,
-   4.85 MiB expanded) and `venue/hexagon_upload_2_ai_use.zip` (10 entries, 0.09 / 0.24 MiB) are built by
+   13 shipped files.
+2. **The uploads exist and are measured.** `venue/hexagon_upload_1_source.zip` (3 entries, 0.03 MiB zipped,
+   0.10 MiB expanded) and `venue/hexagon_upload_2_ai_use.zip` (10 entries, 0.09 / 0.24 MiB) are built by
    `venue/build_deposit.py`, which refuses to write an upload containing a Lean file, a code listing in a
    document or a credential-shaped string. A clean-room build of the uploaded source compiles with pdfLaTeX:
    exit 0, no errors.

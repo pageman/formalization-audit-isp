@@ -16,6 +16,11 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{remark}[theorem]{Remark}
 
+% Lamport justification classes and the service cards, used in Section~\ref{sec:estimates}.
+\newcommand{\justcls}[1]{\textsc{#1}}
+\newcommand{\fpcard}[2]{\par\noindent{\small\emph{Formal proof (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
+\newcommand{\deffcard}[2]{\par\noindent{\small\emph{Published definition (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
+
 \title[Auditing two AI-generated Lean~4 artefacts]{Auditing AI-generated Lean~4 formalizations: a layered method,
 applied to two claimed counterexamples to the invariant subspace problem}
 
@@ -53,7 +58,9 @@ only what a given layer can support. Each step is instrumented by a checker that
 checker requires the cited line to \emph{declare} the symbol and the paper reference to be a literal quotation
 inside the claimed section, runs six negative controls that must fire, and sweeps the table for redundant rows;
 a Lamport-style conversion turns a formalization into numbered steps, each doubly anchored to a declaration in
-the code; and a disproof-target ledger states what a falsification probe would have to show for every
+the code, whose output for the audited artefact's second section is printed here in full, as eleven
+propositions and lemmas with Lamport-style proofs, each linked to the machine-checked proof of the same
+statement on an independent proof-checking service; and a disproof-target ledger states what a falsification probe would have to show for every
 load-bearing step. The same checker and the same claim scanner were run unchanged over both artefacts, with
 the controls firing on both. The method separates what the kernel certifies from what the papers state, and
 finds in the second artefact a statement gap inherited from the first, a wording gap shared by both, and a
@@ -391,6 +398,368 @@ than contradicting them. The findings of Section~\ref{sec:findings} are therefor
 hiding its gaps; they are the residue that remains after the artefact's own disclosure has been taken into
 account.
 
+
+\section{The block estimates as propositions and lemmas}
+\label{sec:estimates}
+
+The conversion of Section~\ref{sec:lamport} has one output that can be printed without printing code:
+the eleven statements of the audited artefact's second section --- the section in which every constant
+of that argument is fixed --- written as propositions and lemmas, each with a proof in the numbered
+style of Lamport. We give them here in that form, because a reader who wants to know what the
+conversion produced should not have to run the converter.
+
+Three points of form precede the statements.
+
+\emph{What the statements are.} The eleven propositions below are the audited artefact's own: they are
+the second section of its manuscript, restated in its Lean~4 development, and they end with the three
+packaged estimates (1) of that section \cite{AnthropicArtefact}. The development is the work of its
+authors and is distributed under the Apache licence. We do not reprint it, for two reasons that happen
+to point the same way: the venue does not accept code as part of a submission, and the machine-checked
+form of each proof is linked below rather than copied.
+
+\emph{What the proofs are.} The proofs are ours: a prose rendering, in the step format of
+Section~\ref{sec:lamport}, of the mathematics that the development discharges. Every step carries its
+justification class in parentheses, and a step that invokes an earlier result invokes it by name. The
+link under each proof is the machine-checked counterpart, on an independent proof-checking service,
+where the same eleven statements were re-checked in that service's own environment against its own
+revision of the library \cite{Prove2Me}.
+
+\emph{What this section is not.} It is not a verification of the audited manuscript's theorem, and the
+eleven propositions are not that theorem: they are the estimates of the artefact's second section,
+which the audited manuscript consumes later, and which the audit of Section~\ref{sec:findings} examines
+from the outside. A proof that these eleven propositions hold is a statement about the second section
+alone, and the layers of Section~\ref{sec:layers} do not move.
+
+\subsection{Notation}
+\label{sec:estnot}
+
+Write $p \in \mathbb{C}[X]$ as $p = \sum_{j \in \operatorname{supp} p} c_j X^j$, where
+$\operatorname{supp} p$ is the finite set of exponents with nonzero coefficient, and write $|c_j|$
+for the modulus of $c_j$. Two sums of these moduli recur in every proposition below:
+\begin{equation}
+\label{eq:weights}
+l_1(p) := \sum_{j \in \operatorname{supp} p} |c_j|,
+\qquad
+\ell(p) := \sum_{j \in \operatorname{supp} p} j\,|c_j|,
+\qquad
+\omega(p) := l_1(p) + \ell(p) = \sum_{j \in \operatorname{supp} p} (j+1)|c_j|.
+\end{equation}
+The third of these is the weight the audited manuscript attaches to the polynomial of a block, whose
+coefficient sum $\sum (i+1)|c_i|$ is its Section~2 quantity; the first two are the two halves that the
+development keeps apart, and each is published on the service as a definition:
+\deffcard{IspAudit\_Section2\_l1}{0e9cbd17-5a02-59a5-b0e2-eb83188f58a9}
+\deffcard{IspAudit\_Section2\_ell}{c515749f-6460-567c-a290-b0c025f16584}
+For a bounded operator $A$ on a complex normed space, $p(A)$ denotes the evaluation of $p$ at $A$; an
+operator with $\|A\| \le 1$ is called a contraction. We write $\| \cdot \|$ for the norm of an operator
+and $\| \cdot \|$ for the norm of a vector, as the audited manuscript does. In each lemma below, $E$
+and $F$ are complex normed spaces, $A : E \to E$ and $B : F \to F$ are bounded operators, $W : F \to E$
+is a bounded operator, and $\| \cdot \|$ is the operator norm.
+
+\subsection{The two halves of the weight are non-negative}
+
+\begin{lemma}[Non-negativity of the coefficient sums]\label{lem:nonneg}
+For every $p \in \mathbb{C}[X]$ we have $0 \le l_1(p)$ and $0 \le \ell(p)$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{def})} The support of $p$ is finite, so $l_1(p)$ is a finite sum of
+the moduli $|c_j|$ of the coefficients of $p$, and $\ell(p)$ is a finite sum, over the same finite set,
+of the products $j|c_j|$.
+
+\textbf{L2} \textnormal{(\justcls{hyp})} Each $|c_j|$ is the modulus of a complex number, so
+$|c_j| \ge 0$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} A finite sum of non-negative reals is non-negative; applied
+to L1 and L2 this gives $0 \le l_1(p)$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} Each index $j \in \operatorname{supp} p$ is a natural number,
+so $j \ge 0$; with $|c_j| \ge 0$ from L2 the product $j|c_j|$ is non-negative.
+
+\textbf{L5} \textnormal{(\justcls{arith})} A finite sum of non-negative reals is non-negative; applied
+to L1 and L4 this gives $0 \le \ell(p)$.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.l1\_nonneg}{7a694edc-3d02-5b46-9a84-721f774d250b}
+\noindent\fpcard{IspAudit.Section2.ell\_nonneg}{cf400d81-0d77-5cc4-91eb-21b62a89325e}
+
+\subsection{Powers of a contraction}
+
+\begin{lemma}[Powers of a contraction]\label{lem:pows}
+If $\|A\| \le 1$ then $\|A^j\| \le 1$ for every $j \in \mathbb{N}$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{hyp})} Assume $\|A\| \le 1$.
+
+\textbf{L2} \textnormal{(\justcls{case})} We argue by induction on $j$.
+
+\textbf{L2.1} \textnormal{(\justcls{arith})} Base case $j = 0$: the zeroth power of an operator is the
+identity operator, whose norm is $1$, so $\|A^0\| = 1 \le 1$.
+
+\textbf{L2.2} \textnormal{(\justcls{hyp})} Induction step: assume $\|A^j\| \le 1$.
+
+\textbf{L2.3} \textnormal{(\justcls{arith})} By the defining relation between powers,
+$A^{j+1} = A^j A$, and by submultiplicativity of the operator norm,
+$\|A^{j+1}\| \le \|A^j\| \, \|A\|$.
+
+\textbf{L2.4} \textnormal{(\justcls{arith})} With L2, L1 and L2.2 this gives
+$\|A^{j+1}\| \le 1 \cdot 1 = 1$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} The induction is complete, and the claim follows.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_pow\_le\_one}{f67c436b-456f-51cb-bf8f-abe721f34a53}
+
+\subsection{A polynomial in a contraction is bounded by the plain coefficient sum}
+
+\begin{lemma}[The $\ell^1$ bound]\label{lem:l1bound}
+If $\|A\| \le 1$ then $\|p(A)\| \le l_1(p)$ for every $p \in \mathbb{C}[X]$.
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{def})} The evaluation of a polynomial at an operator is the
+corresponding finite sum of powers:
+$p(A) = \sum_{j \in \operatorname{supp} p} c_j A^j$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} The triangle inequality for a finite sum of operators, applied
+to L1, gives
+\[
+\|p(A)\| \le \sum_{j \in \operatorname{supp} p} \|c_j A^j\|.
+\]
+
+\textbf{L3} \textnormal{(\justcls{arith})} The norm of a scalar multiple of an operator is the modulus
+of the scalar times the norm of the operator, so $\|c_j A^j\| = |c_j| \, \|A^j\|$.
+
+\textbf{L4} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:pows}, $\|A^j\| \le 1$ for every
+$j \in \mathbb{N}$.
+
+\textbf{L5} \textnormal{(\justcls{arith})} Combining L3 and L4, each summand of L2 is at most $|c_j|$;
+summing gives $\|p(A)\| \le \sum_{j \in \operatorname{supp} p} |c_j| = l_1(p)$, the last equality
+being the definition of $l_1$ in \eqref{eq:weights}.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_aeval\_le}{f5c222f3-53eb-5af4-ac69-7ea3320d7056}
+
+
+\subsection{The intertwining estimate}
+
+\begin{lemma}[The telescoping bound]\label{lem:intertwine}
+Let $A : E \to E$ and $B : F \to F$ be contractions and $W : F \to E$ a bounded operator. Then, for
+every $j \in \mathbb{N}$,
+\begin{equation}
+\label{eq:intertwine}
+\|A^j W - W B^j\| \le j \, \|AW - WB\|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{hyp})} Assume $\|A\| \le 1$ and $\|B\| \le 1$.
+
+\textbf{L2} \textnormal{(\justcls{case})} We argue by induction on $j$.
+
+\textbf{L2.1} \textnormal{(\justcls{arith})} Base case $j = 0$: both zeroth powers are the identity
+operator, so $A^0 W - W B^0 = W - W = 0$, and both sides of \eqref{eq:intertwine} are $0$.
+
+\textbf{L2.2} \textnormal{(\justcls{hyp})} Induction step: assume
+$\|A^j W - W B^j\| \le j \|AW - WB\|$.
+
+\textbf{L2.3} \textnormal{(\justcls{arith})} The difference of the $(j+1)$-st powers separates:
+\begin{equation}
+\label{eq:telescope}
+A^{j+1} W - W B^{j+1} = A\bigl(A^j W - W B^j\bigr) + (AW - WB) B^j,
+\end{equation}
+which follows by expanding $A^{j+1} = A A^j$, $B^{j+1} = B^j B$ and regrouping.
+
+\textbf{L2.4} \textnormal{(\justcls{arith})} Taking norms in \eqref{eq:telescope}, using the triangle
+inequality and submultiplicativity of the operator norm, gives
+$\|A^{j+1}W - WB^{j+1}\| \le \|A\| \, \|A^j W - WB^j\| + \|AW - WB\| \, \|B^j\|$.
+
+\textbf{L2.5} \textnormal{(\justcls{lem})} By L1 and Lemma~\ref{lem:pows},
+$\|A\| \le 1$ and $\|B^j\| \le 1$.
+
+\textbf{L2.6} \textnormal{(\justcls{arith})} With L2.5 the bound of L2.4 is at most
+$\|A^j W - WB^j\| + \|AW - WB\|$, which by L2.2 is at most
+$(j+1) \|AW - WB\|$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} The induction is complete, and \eqref{eq:intertwine} follows.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_pow\_intertwine}{2133597b-a9f0-5471-ac83-83af73f7e506}
+
+\begin{lemma}[Summing the intertwining bound over the support]\label{lem:sumintertwine}
+Under the hypotheses of Lemma~\ref{lem:intertwine}, and for every $p \in \mathbb{C}[X]$,
+\begin{equation}
+\label{eq:sumintertwine}
+\|p(A) W - W p(B)\| \le \ell(p) \, \|AW - WB\|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{def})} By L1 of Lemma~\ref{lem:l1bound}, $p(A) = \sum_{j} c_j A^j$ and
+$p(B) = \sum_{j} c_j B^j$ over $\operatorname{supp} p$; subtracting the two sums term by term gives
+$p(A) W - W p(B) = \sum_{j \in \operatorname{supp} p} c_j \bigl(A^j W - W B^j\bigr)$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} The triangle inequality for a finite sum, applied to L1,
+gives
+\[
+\|p(A) W - W p(B)\| \le \sum_{j \in \operatorname{supp} p} \|c_j (A^j W - W B^j)\|.
+\]
+
+\textbf{L3} \textnormal{(\justcls{arith})} As in L3 of Lemma~\ref{lem:l1bound},
+$\|c_j (A^j W - W B^j)\| = |c_j| \, \|A^j W - W B^j\|$.
+
+\textbf{L4} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:intertwine},
+$\|A^j W - W B^j\| \le j \, \|AW - WB\|$.
+
+\textbf{L5} \textnormal{(\justcls{arith})} Combining L3 and L4, each summand of L2 is at most
+$|c_j| \, j \, \|AW - WB\|$; summing over $\operatorname{supp} p$ gives
+$\|p(A) W - W p(B)\| \le \sum_{j \in \operatorname{supp} p} j |c_j| \, \|AW - WB\|
+= \ell(p) \, \|AW - WB\|$, the last equality being the definition of $\ell$ in \eqref{eq:weights}.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_aeval\_intertwine}{ff69cf6a-a5b2-5010-b4bc-877e79eae8f3}
+
+\begin{lemma}[The difference form]\label{lem:difference}
+If $\|A\| \le 1$ and $\|B\| \le 1$, then for every $p \in \mathbb{C}[X]$,
+\begin{equation}
+\label{eq:difference}
+\|p(A) - p(B)\| \le \ell(p) \, \|A - B\|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{lem})} Apply Lemma~\ref{lem:sumintertwine} with $W$ the identity
+operator on $E$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} For the identity operator,
+$p(A) W = p(A)$, $W p(B) = p(B)$, $AW = A$ and $WB = B$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Substituting L2 into the conclusion of L1 gives
+\eqref{eq:difference}.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_aeval\_sub\_le}{cf4f6329-6f78-570d-a2c3-29cf46f9b227}
+
+\subsection{Where the constant two comes from}
+
+\begin{lemma}[The factor two]\label{lem:factor2}
+For every $p \in \mathbb{C}[X)$,
+\begin{equation}
+\label{eq:factor2}
+\ell(X^2 p) \le 2\bigl(l_1(p) + \ell(p)\bigr) = 2\,\omega(p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{def})} Multiplication by $X^2$ shifts the exponents: the coefficient of
+$X^{j+2}$ in $X^2 p$ is $c_j$, and all other coefficients of $X^2 p$ vanish. Hence
+$\operatorname{supp}(X^2 p) = \{j+2 : j \in \operatorname{supp} p\}$ and
+$\ell(X^2 p) = \sum_{j \in \operatorname{supp} p} (j+2)\,|c_j|$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} For every $j \ge 0$ one has $j + 2 \le 2j + 2 = 2(j+1)$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Each $|c_j| \ge 0$, so multiplying L2 by $|c_j|$ preserves
+the inequality: $(j+2)|c_j| \le 2(j+1)|c_j|$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} Summing L3 over $\operatorname{supp} p$ and using L1,
+$\ell(X^2 p) \le \sum_{j \in \operatorname{supp} p} 2(j+1)|c_j| = 2\,\omega(p)$, the last equality
+being \eqref{eq:weights}.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.ell\_X2\_mul\_le}{50335080-2d73-510e-90b4-8705d4519093}
+
+
+\subsection{The three packaged estimates}
+
+\begin{proposition}[First estimate]\label{prop:first}
+Let $p \in \mathbb{C}[X]$ and $L \in \mathbb{R}$ with $\omega(p) \le L$. If $\|A\| \le 1$ then
+$\|p(A)\| \le L$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:l1bound}, $\|p(A)\| \le l_1(p)$.
+
+\textbf{L2} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:nonneg}, $\ell(p) \ge 0$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Hence $l_1(p) \le l_1(p) + \ell(p) = \omega(p) \le L$, the last
+inequality being the hypothesis.
+
+\textbf{L4} \textnormal{(\justcls{arith})} Combining L1 and L3 gives $\|p(A)\| \le L$.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_aeval\_le\_of\_coeff}{5da67e85-e694-5736-a16b-e6b3572c126c}
+
+\begin{proposition}[Second estimate]\label{prop:second}
+Let $p \in \mathbb{C}[X]$ and $L \in \mathbb{R}$ with $\omega(p) \le L$. If $\|A\| \le 1$ and
+$\|B\| \le 1$ then $\|p(A) - p(B)\| \le L \|A - B\|$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:difference},
+$\|p(A) - p(B)\| \le \ell(p) \, \|A - B\|$.
+
+\textbf{L2} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:nonneg}, $l_1(p) \ge 0$, so
+$\ell(p) \le \ell(p) + l_1(p) = \omega(p) \le L$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Since $\|A - B\| \ge 0$, multiplying the inequality of L1 by
+$\|A - B\|$ preserves it, and substituting L2 gives $\|p(A) - p(B)\| \le L \|A - B\|$.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_aeval\_sub\_le\_of\_coeff}{8a22535d-50e6-5927-8558-5d213c31eb19}
+
+\begin{proposition}[Third estimate]\label{prop:third}
+Let $p \in \mathbb{C}[X]$ and $L \in \mathbb{R}$ with $\omega(p) \le L$. If $\|A\| \le 1$ and
+$\|B\| \le 1$ then
+\begin{equation}
+\label{eq:third}
+\|(X^2 p)(A) - (X^2 p)(B)\| \le 2 L \, \|A - B\|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{lem})} Apply Lemma~\ref{lem:difference} with $X^2 p$ in place of $p$:
+$\|(X^2 p)(A) - (X^2 p)(B)\| \le \ell(X^2 p) \, \|A - B\|$.
+
+\textbf{L2} \textnormal{(\justcls{lem})} By Lemma~\ref{lem:factor2}, $\ell(X^2 p) \le 2\,\omega(p)$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} With the hypothesis $\omega(p) \le L$ this gives
+$\ell(X^2 p) \le 2L$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} Combining L1 and L3 gives \eqref{eq:third}.
+\end{proof}
+\noindent\fpcard{IspAudit.Section2.norm\_aeval\_X2\_sub\_le\_of\_coeff}{fcb81c27-f292-5933-91c2-e6fbf401b0aa}
+
+\subsection{What these eleven propositions establish, and what they do not}
+\label{sec:estlimits}
+
+The three propositions are the audited artefact's three estimates (1), with the artefact's constants.
+The constant $2$ occurs exactly once in the whole chain, in Lemma~\ref{lem:factor2}, and comes from the
+inequality $j+2 \le 2(j+1)$ --- the audited manuscript's own remark about where that constant is
+created --- and from nowhere else. The weight the propositions take as their hypothesis is
+$\omega(p) = \sum (j+1)|c_j|$, the audited manuscript's coefficient sum for a block.
+
+Three differences between the audited manuscript's second section and the development's second section
+touch these statements, and we record them here because a proof that ignores them would be a proof of
+a statement nobody had stated.
+
+\begin{enumerate}
+\item[(i)] \emph{The constant is a bound, not the maximum.} The audited manuscript defines $L(t)$ as
+the maximum of the coefficient weight over the compact set of polynomials of norm at most one; the
+development produces some $L \ge 1$ for which the bound holds, by a finite-basis argument, and the two
+numbers need not agree. The three propositions hold for \emph{any} $L$ with $\omega(p) \le L$, so they
+do not distinguish the two --- but every tolerance and every dimension downstream is paid for in terms of
+the constant, so the two are not interchangeable in the argument as a whole.
+\item[(ii)] \emph{The polynomial is not unique.} The audited manuscript asserts that each element of
+the ideal of a block has a unique representation $A = p_A(t) t^2$; the development uses no such
+uniqueness and proves none. The propositions therefore hold for every polynomial with the stated
+weight, not for a distinguished one, and a reader who wants to transport them to the manuscript's
+statement must say which polynomial is meant.
+\item[(iii)] \emph{The space is more general.} The development states blocks for normed spaces carrying
+a complex algebra structure; the audited manuscript's blocks are Hilbert spaces, and the inner-product
+structure is what its fourth section's orthogonal-sum notation uses. The propositions are stated here
+for bounded operators on complex normed spaces, which is the weaker hypothesis and hence the one that
+covers the manuscript's setting.
+\end{enumerate}
+
+Two things these eleven propositions do \emph{not} do, stated explicitly because the temptation to
+over-read them is the reason the layers of Section~\ref{sec:layers} exist. They do not establish
+anything about the audited theorem: they are the second section's estimates, and the audited theorem is
+built on them elsewhere, over an operator that the audit of Section~\ref{sec:op} shows is not the
+operator the audited manuscript describes. And they do not establish that the statements match the
+audited manuscript's text: that is the work of the concordance manifest, whose rows are anchored to
+the declarations that discharge them, file and line, at the pinned commit of the artefact.
+
+Each numbered step above is a row of that manifest, and the manifest ships with the audit bundle, so a
+reader can check the correspondence mechanically rather than take our word for it. The bundle is
+published at the mirror \cite{AuditMirror} and at the citable archive \cite{ZenodoBundle}; the eleven
+statements, re-checked on an independent proof-checking service, are at the service's own pages
+\cite{Prove2Me}; and the audit's own propositions --- ten of them, formalised in the library's own
+vocabulary and verified by the registry's public run --- are at the registry package
+\cite{PalomarPackage} and at that run \cite{PalomarRun}. We do not cite a registry entry for that
+package, because none was registered; Section~\ref{sec:repro} says why, and says what the run does and
+does not certify.
+
 \section{What the method found}
 \label{sec:findings}
 
@@ -692,9 +1061,11 @@ should not rely on this paper for it.
 \section{Reproducibility}
 \label{sec:repro}
 
-The deposit ships the checkers, the manifests, the cards, the logs and the ledger. A reader can re-run every
-checker that does not need a proof assistant, and can re-run the kernel-level ones given the pinned
-toolchain. Four kinds of public record carry that material --- a mirror, a citable archive, a third party's
+The deposit carries the manuscript's source and the record of how it was made. The material that lets a
+reader re-run every checker ships with the bundle instead --- the checkers, the manifests, the cards, the
+logs and the ledger --- and the bundle is published at a mirror and at a citable archive, every item of it
+linked below. A reader can re-run every checker that does not need a proof assistant, and can re-run the
+kernel-level ones given the pinned toolchain. Four kinds of public record carry that material --- a mirror, a citable archive, a third party's
 verification run, and an independent proof-checking service's own copies of the machine-checked cards ---
 and the paragraphs below say what each of them holds and, as importantly, what each of them does not
 certify.
@@ -707,8 +1078,8 @@ as its argument; the falsification-probe scanner \texttt{cards/disproof\_d6\_sca
 bundle's \texttt{README.md} gives the exact invocations, and the environment variables that point a reader's
 own checkouts of the two artefacts at the checkers. We do not reproduce the invocations here, for a reason
 that belongs to the deposit rather than to the argument: the venue does not accept code as part of a
-submission, so the scripts travel with the deposit as ancillary files and the paper carries their names and
-what they report.
+submission, so the scripts travel with the bundle, at the mirror and at the citable archive, and the paper
+carries their names and what they report.
 \paragraph{The second artefact.} The same commands build and check the second manifest. The builder extracts
 every quotation from the second paper's own LaTeX source and verifies every anchor against the second
 development, so a quotation that is not in that paper cannot enter the document; the checker then reports 13
@@ -745,7 +1116,7 @@ invocation. The dependency order is read off the sources rather than guessed: \t
 in the order its imports force, then \texttt{Solution} and \texttt{Challenge}.
 
 \paragraph{Integrity.} A SHA-256 baseline over the bundle's files --- every published file except the
-baseline itself --- is refreshed after every change and verified independently; at the time of writing all 112
+baseline itself --- is refreshed after every change and verified independently; at the time of writing all 113
 files verify with no failure. The paths in the baseline are relative to the bundle's root, so a reader who
 extracts the archive can run the check there and see the same answer. This is a checksum of our own bundle,
 not a claim about the audited artefact, whose contents are fixed by the pinned commit.
@@ -800,7 +1171,9 @@ us.
 uses --- the nonnegativity of the two coefficient sums, the norm bound for a power of a contraction, the
 Lipschitz bound for polynomial evaluation, the intertwining inequality, and the three packaged forms of it ---
 were also published on an independent proof-checking service, which re-checked them in its own environment
-against its own revision of the library, each carrying the status \emph{Proved} \cite{Prove2Me}. A card page
+against its own revision of the library, each carrying the status \emph{Proved} \cite{Prove2Me}.
+Section~\ref{sec:estimates} states the eleven as propositions and lemmas, proves them in the numbered style,
+and links each one to the card that carries its machine-checked form. A card page
 there is addressed by the platform's identifier for the card, not by the name of the declaration: the
 identifier is what the citation gives, and a URL assembled from the declaration's name returns the same
 shell as any other address. The statements
@@ -826,7 +1199,7 @@ Bundle mirror \cite{AuditMirror} &
   ledgers, the logs, our own Lean, and the source of this paper. It is the mutable home of the files; the
   anchors in this paper are \texttt{file:line} pairs in the audited artefacts, not in the mirror. \\
 Citable archive \cite{ZenodoBundle} &
-  \url{https://doi.org/10.5281/zenodo.25210364}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
+  \url{https://doi.org/10.5281/zenodo.25211435}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
   the frozen copy of the bundle, with this paper's source and its compiled form, and the two deposit archives
   as deposited. Preservation rather than verification: the archive is ours, and its contents we checked
   ourselves. \\
@@ -862,9 +1235,11 @@ were generated by AI systems --- MiniMax (M3) and Google's Gemini (Neon) --- wor
 and reviewed by a human. Disclosure labels requested by
 this venue: \emph{Primarily AI-generated text}; human understanding: all parts of the mathematics and the
 technical claims, with the reader invited to check the anchors of Table~\ref{tab:cov} against the linked
-artefact. Supplementary material submitted with this deposit consists of the referee report, the concordance
-manifests, the checkers with their negative controls, the kernel logs, the variant logs, the cards and the
-ledger of falsification probes. The audited artefact is the work of its authors; no part of their mathematics
+artefact. The supplementary material submitted with this deposit is the record of how the manuscript was made:
+the AI-use declaration, the two referee reports, the session review, the execution records and the tool
+logs. The checkers with their negative controls, the concordance manifests, the cards and the ledger of
+falsification probes are not part of the deposit; they are published with the bundle, at the mirror and at
+the citable archive, and Section~\ref{sec:repro} says what each of them holds. The audited artefact is the work of its authors; no part of their mathematics
 is claimed as ours, and the priority of the audited result is theirs.
 
 \subsection{What the method does not do}
@@ -1080,7 +1455,7 @@ repository \url{https://github.com/pageman/formalization-audit-isp}, public, 202
 concordance manifests, the ledgers, the logs, our own Lean, and the source of this paper.
 
 \bibitem{ZenodoBundle} Pajo, P., \emph{Auditing AI-generated Lean 4 formalizations: the audit bundle}, Zenodo
-record \url{https://doi.org/10.5281/zenodo.25210364} (version DOI), concept DOI
+record \url{https://doi.org/10.5281/zenodo.25211435} (version DOI), concept DOI
 \url{https://doi.org/10.5281/zenodo.25176952}, 2026. The frozen copy of the bundle, of this paper's source, and
 of its compiled form.
 
