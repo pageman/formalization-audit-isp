@@ -82,7 +82,7 @@ def r3_hosts():
     ok = pal and p2m
     rec("R3", "Contributors may instead link to formalizations in mathlib, Palomar, prove2.me, or TauCeti.",
         "PASS" if ok else "FAIL",
-        "the formalization links in the Author-comments block point at the sanctioned hosts (Palomar permalink, prove2.me entry); GitHub and Zenodo appear only as the versioned archive and mirror, which is the venue's own deposit convention")
+        "the Author-comments block names the sanctioned hosts -- the Palomar registry, cited by its own public verification run because no registry permalink exists, and prove2.me, by the eleven theorem pages -- and GitHub and Zenodo appear only as the versioned archive and the mirror, which is the venue's own deposit convention")
     return ok
 
 
@@ -93,7 +93,7 @@ def r4_contributor():
     placeholder = "[CONTRIBUTOR NAME]" in tex
     rec("R4", "Works are linked to contributors through their ORCID iDs. ... Artificial-intelligence systems cannot be contributors.",
         "ACTION-REQUIRED" if placeholder else ("PASS" if has_orcid else "FAIL"),
-        "the paper's author block is a single human contributor with an ORCID field; the four contributor macros (name, affiliation, ORCID, e-mail) are still placeholders, and the venue will not accept an AI system as a contributor, so this must be filled by the account holder before upload")
+        "the paper's author block is a single human contributor with an ORCID field and no '[CONTRIBUTOR NAME]' placeholder: the four contributor macros (name, affiliation, ORCID, e-mail) are filled, and the venue's rule that AI systems cannot be contributors is satisfied because the only contributor is the human author")
     return not placeholder
 
 

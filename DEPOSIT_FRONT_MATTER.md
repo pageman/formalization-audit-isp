@@ -83,9 +83,10 @@ nothing about the truth of either audited theorem.
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25198446
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25208043
   (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
-  10.5281/zenodo.25176953)
+  10.5281/zenodo.25176953). The manuscript PDF deposited with this work is byte-identical to the one in
+  version 10.5281/zenodo.25198446, which is the version DOI the manuscript itself prints.
 Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
   Lean, and the paper's source):
   https://github.com/pageman/formalization-audit-isp
@@ -154,7 +155,7 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
 | "Acceptance of a work represents a decision to disseminate and preserve the work, and is not a judgment about its correctness, quality, or novelty." | PASS | nothing in the deposit depends on the venue judging the mathematics; the paper states twice that it claims nothing about the truth of either audited theorem |
 | "its contributor(s) must reasonably believe that the work is correct and of interest to the mathematical community, and have made a good faith effort to ensure that it accurately cites prior work that should be cited" | PASS | the classical literature (Enflo, Read, Lomonosov, Argyros–Haydon, Radjavi–Rosenthal, Chalendar–Partington) and the two artefacts' own papers are cited; the two historical attributions that could not be verified against primary sources are recorded as unverified in the referee report and in the paper's limitations |
 | "A new Hexagon account can submit one deposit per day, counted from 00:00 to 23:59 UTC." | INFO | the day's slot is unspent |
-| "A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB." | PASS | upload 1: 1.17 MiB zipped, 4.84 MiB expanded; upload 2: 0.09 MiB zipped, 0.24 MiB expanded |
+| "A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB." | PASS | upload 1: 1.17 MiB zipped, 4.85 MiB expanded; upload 2: 0.09 MiB zipped, 0.24 MiB expanded |
 | "the work, and every file in it, can lawfully be distributed, and any third-party material is properly licensed or otherwise permitted" | PASS | no copy of either audited paper or development is redistributed; the quotations inside the manifests and ledgers are the scholarly quotations the comparison rests on |
 | "We may authorize trusted account holders to submit on behalf of other people or organizations." | N/A | a single human contributor submits, so no third-party authorisation is needed |
 

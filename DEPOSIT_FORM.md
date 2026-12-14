@@ -71,7 +71,7 @@ The venue allows supplementary information about the use of AI. Ours:
 
 | upload | built file | contents | size (measured) |
 |---|---|---|---|
-| ZIP 1 — submission source (limit 100 MiB) | `venue/hexagon_upload_1_source.zip` | `method_paper.tex`, the two concordance manifests, the five shipped checkers, the 21 card statements, the four ledgers (A's probes, B's probes, the comparative audit, the priority record), the prior-art survey, the declaration index, the two manifest builders and the two serial-elaboration scripts | 1.17 MiB zipped, 4.84 MiB expanded |
+| ZIP 1 — submission source (limit 100 MiB) | `venue/hexagon_upload_1_source.zip` | `method_paper.tex`, the two concordance manifests, the five shipped checkers, the 21 card statements, the four ledgers (A's probes, B's probes, the comparative audit, the priority record), the prior-art survey, the declaration index, the two manifest builders and the two serial-elaboration scripts | 1.17 MiB zipped, 4.85 MiB expanded |
 | ZIP 2 — AI-usage supplementary | `venue/hexagon_upload_2_ai_use.zip` | the AI-use record (`venue/AI_USE.md`), the two referee reports with one Lean listing each replaced by prose, the session review, the two execution records and four logs | 0.09 MiB zipped, 0.24 MiB expanded |
 
 Both are built by `venue/build_deposit.py`, which refuses to write an upload that contains a Lean file, a code
@@ -117,13 +117,14 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25198446`
-   (https://doi.org/10.5281/zenodo.25198446), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
+1. **The Zenodo DOI — filled (2026-12-14).** The bundle is published: version DOI `10.5281/zenodo.25208043`
+   (https://doi.org/10.5281/zenodo.25208043), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
    Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
    preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
-   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.2`, and the mirror and the two
-   audited commits recorded as related identifiers. The first version of the same work, `10.5281/zenodo.25176953`
-   (`v1.0.0`), stays public with its own DOI.
+   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.3`, and the mirror and the two
+   audited commits recorded as related identifiers. The manuscript PDF in `v1.0.3` is byte-identical to the one in
+   `10.5281/zenodo.25198446`, which is the version DOI the manuscript itself prints; the earlier versions
+   `10.5281/zenodo.25176953` (`v1.0.0`) and `10.5281/zenodo.25197684` (`v1.0.1`) stay public with their own DOIs.
 2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the
    bundle, our own Lean, the prove2.me payload and the platform record.
 3. **The Palomar slot — filled with what exists, and there is no permalink.** The registry's own verification run
@@ -367,7 +368,7 @@ and the text was kept verbatim in `venue/hexagon_guidelines_live.txt`. The full 
    shell listings left the execution record. The uploads now carry 0 Lean files and 0 code listings across
    52 shipped files.
 2. **The uploads exist and are measured.** `venue/hexagon_upload_1_source.zip` (42 entries, 1.17 MiB zipped,
-   4.84 MiB expanded) and `venue/hexagon_upload_2_ai_use.zip` (10 entries, 0.09 / 0.24 MiB) are built by
+   4.85 MiB expanded) and `venue/hexagon_upload_2_ai_use.zip` (10 entries, 0.09 / 0.24 MiB) are built by
    `venue/build_deposit.py`, which refuses to write an upload containing a Lean file, a code listing in a
    document or a credential-shaped string. A clean-room build of the uploaded source compiles with pdfLaTeX:
    exit 0, no errors.

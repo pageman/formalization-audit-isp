@@ -44,7 +44,7 @@ Status key: **PASS** — satisfied and mechanically checked. **ACTION** — only
 | R10 | "Acceptance of a work represents a decision to disseminate and preserve the work, and is not a judgment about its correctness, quality, or novelty." | PASS | the front matter's compliance table | **changed**: the table now quotes the live sentence instead of the December note's wording |
 | R11 | "its contributor(s) must reasonably believe that the work is correct … and have made a good faith effort to ensure that it accurately cites prior work that should be cited" | PASS | both audited papers, Mathlib, Lean, Palomar, and the classical ISP literature (Enflo, Read, Lomonosov, Argyros–Haydon, Radjavi–Rosenthal, Chalendar–Partington) are cited; the two historical attributions we could not verify against primary sources are recorded as unverified | none needed |
 | R12 | "A new Hexagon account can submit one deposit per day, counted from 00:00 to 23:59 UTC." | INFO | the slot is unspent | none needed |
-| R13 | "A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB." | PASS | measured: upload 1 is 1.17 MiB zipped / 4.84 MiB expanded; upload 2 is 0.09 / 0.24 MiB | none needed |
+| R13 | "A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB." | PASS | measured: upload 1 is 1.17 MiB zipped / 4.85 MiB expanded; upload 2 is 0.09 / 0.24 MiB | none needed |
 | R14 | "the work, and every file in it, can lawfully be distributed, and any third-party material is properly licensed or otherwise permitted" | PASS | no copy of either audited paper or development is redistributed; the third-party text in the bundle is the short quotations the comparison rests on, inside our own ledgers and manifests | **changed**: the two referee reports are uploaded as copies with one Lean listing each replaced by prose, and the substitution is disclosed in the AI-use record rather than made silently |
 | R15 | "Representatives of AI labs and other organizations may email admin@hexagonmath.org to arrange a verified lab account." | N/A | a single human contributor submits | none needed |
 | R16 | "We may authorize trusted account holders to submit on behalf of other people or organizations." | N/A | no third-party submitter | none needed; were there one, the venue would require the named contributors' permission |
@@ -95,8 +95,8 @@ cited in the bibliography by commit, which is a citation of prior work, and neit
 
 | artefact | size | sha256 |
 |---|---|---|
-| `venue/hexagon_upload_1_source.zip` (42 entries: the paper's source, the manifests, the checkers, the cards, the ledgers, the declaration index) | 1.17 MiB zipped / 4.84 MiB expanded | `2ff00fd73a80fedd4884f97e36d754cbf2a2594d53be1c2d6d1f7b0fb21bd6a2` |
-| `venue/hexagon_upload_2_ai_use.zip` (10 entries: the AI-use record, the two referee reports, the session review, the execution records, the logs) | 0.09 MiB zipped / 0.24 MiB expanded | `8d3f4ac8b97e62ece51395650efe0684b7797aa90dacaa384afc10bb6f7dc3b2` |
+| `venue/hexagon_upload_1_source.zip` (42 entries: the paper's source, the manifests, the checkers, the cards, the ledgers, the declaration index) | 1.17 MiB zipped / 4.85 MiB expanded | `6d81e640eec43437bda20b21d7ad7a2dcf14667f22f7daf67c696d8f73d6bb2a` |
+| `venue/hexagon_upload_2_ai_use.zip` (10 entries: the AI-use record, the two referee reports, the session review, the execution records, the logs) | 0.09 MiB zipped / 0.24 MiB expanded | `373f35279f03b68c0874735dba2176258a8fe1c83312a3fd19d5afb9eba76e48` |
 | `method_paper.pdf` | 16 pages, 354 KB | rebuilt after every change above |
 
 The uploads are derived artefacts: their hashes change whenever the manuscript changes, so they are not
