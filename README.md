@@ -13,6 +13,14 @@ cited by commit, and their mathematics is theirs. It does not contain the ported
 modules — that lands here when the port is finished, with the original `LICENSE` and `NOTICE` intact. It contains
 no credentials and no raw session transcripts.
 
+## Citable identifier
+
+The bundle is archived and published on Zenodo: **version DOI `10.5281/zenodo.25176953`**
+(https://doi.org/10.5281/zenodo.25176953), concept DOI `10.5281/zenodo.25176952`. The record carries the manuscript's PDF as its
+preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree of this
+repository as one archive. The bundle content is pinned at commit
+`f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`, which is the commit every `file:line` anchor in the paper names.
+
 ## The two audited artefacts
 
 | | artefact A | artefact B |
@@ -49,6 +57,6 @@ a claim about the truth of either audited theorem.
 
 ## Licence
 
-Our own material is Apache-2.0. If the ported copy of the first artefact's modules is added later, it will carry
+Our own material is CC BY-SA 4.0. If the ported copy of the first artefact's modules is added later, it will carry
 that project's own `LICENSE` and `NOTICE` verbatim, including the credits for the Mathlib-derived proofs it
-tracks; it will not be relicensed. See `bundle/README.md` for the file-by-file listing.
+tracks; it keeps Apache-2.0 and is not relicensed. See `bundle/README.md` for the file-by-file listing.

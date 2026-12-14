@@ -6,8 +6,9 @@ accompanied by the curated record listed below.
 
 ## How the work was produced
 
-The analysis, the scripts, the checkers, the ledgers and the text of the paper were produced by an AI
-system working under human supervision. The human in the loop set the scope, decided what would count as
+The analysis, the scripts, the checkers, the ledgers and the text of the paper were produced by AI systems
+working under human supervision: **MiniMax (M3)**, the model that ran the session in which the work was done,
+and **Google's Gemini (Neon)**. The methods, the evidence standards and the final judgement were the human's. The human in the loop set the scope, decided what would count as
 evidence, reviewed every claim before it entered the paper, checked the anchors against the artefacts,
 and approved the deposit. The paper's own disclosure section states the labels: *Primarily AI-generated
 text*; human understanding: all parts of the mathematics and the technical claims.

@@ -75,12 +75,17 @@ credential-bearing file (`api_key.txt`, `api.sh`, `api2.sh`); raw session transc
 credential-shaped strings, which is why the deposit ships a curated AI-use record instead.
 
 **Metadata.** Title, description (what the bundle is, and that it claims nothing about the truth of either
-audited theorem), creators = the one ORCID-linked human, licence **Apache-2.0**, version `v1.0.0` tied to the
+audited theorem), creators = the one ORCID-linked human, licence **CC BY-SA 4.0**, version `v1.0.0` tied to the
 mirror's release tag, and the two audited commits recorded as related identifiers.
 
 **Two identifiers.** Zenodo mints a **concept DOI** (the work) and a **version DOI** (this deposit). The slot takes
 the **version DOI**; the concept DOI is the pointer for a later version and belongs in the paper's availability
 line.
+
+**Live as of 2026-12-14.** Version DOI `10.5281/zenodo.25176953` (https://doi.org/10.5281/zenodo.25176953), concept DOI
+`10.5281/zenodo.25176952`, record at https://zenodo.org/records/25176953. It was uploaded through the REST API rather
+than the GitHub-integration route, so the record carries the five files listed above directly; the mirror's
+`v1.0.0` release is the version marker on the GitHub side.
 
 ## Slot 2 — Palomar: a registry record for a machine-checked formalization
 

@@ -88,16 +88,24 @@ rule.
 
 ## Step 2 — The Zenodo DOI
 
-*What goes in the Zenodo deposit, what must stay out of it, and the two identifiers are
-written out in `LINK_SLOTS_SPEC.md` §"Slot 1"; this step is the mechanics.*
+**DONE (2026-12-14).** Published as version DOI **`10.5281/zenodo.25176953`**
+(https://doi.org/10.5281/zenodo.25176953), concept DOI **`10.5281/zenodo.25176952`** — the record is at
+https://zenodo.org/records/25176953 and answers anonymously.
 
-1. In Zenodo, use the GitHub integration under *New version* then *On GitHub*, and connect the mirror
-   repository.
-2. Pick the release you tagged. Fill the metadata: title, creators = the ORCID-linked human, licence
-   **Apache-2.0**, and the related identifiers.
-3. Zenodo mints two identifiers: a **concept DOI** (the work) and a **version DOI** (this deposit).
-   The venue's own listings cite the *versioned* release, so record the **version DOI**.
-4. Keep the concept DOI too — it is the stable pointer for the mirror as it evolves.
+*What went in the Zenodo deposit, what must stay out of it, and the two identifiers are
+written out in `LINK_SLOTS_SPEC.md` §"Slot 1"; this is what was done.*
+
+1. The bundle was uploaded directly through Zenodo's REST API rather than through the GitHub-integration
+   route: the paper's PDF as the preview, `method_paper.tex`, `hexagon_upload_1_source.zip`,
+   `hexagon_upload_2_ai_use.zip` (both exactly as deposited), and the bundle tree as one archive.
+2. Metadata: title *Auditing AI-generated Lean 4 formalizations: the audit bundle*, creator the
+   ORCID-linked human, licence **CC BY-SA 4.0**, version `v1.0.0`, access open, and three related
+   identifiers — this mirror (`isVersionOf`) and the two audited commits (`isDerivedFrom`).
+3. Zenodo minted the two identifiers; the **version DOI** is the one in the Author-comments block, and
+   the concept DOI is the stable pointer for a later version.
+4. The archived copy of the venue form inside the record still shows the DOI placeholder: the archive
+   was taken before this line was filled, which is why a later version of the record would differ by
+   that one line.
 
 ---
 
