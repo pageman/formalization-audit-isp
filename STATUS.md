@@ -1,0 +1,100 @@
+# STATUS.md — the dated state of this engagement
+
+**Date: 2026-12-14 (UTC).** This file is the current state of the work. Where it disagrees with an
+earlier note, this file is right.
+
+It exists because a status line from an earlier session was quoted as if it were current:
+
+> "The comparative rewrite (title, abstract, §3 as two artefacts, §4 as comparative findings) is the
+> next piece of work. Artefact B's layer-1 axiom audit is queued behind the Mathlib staging, which
+> is re-extracting now (8548 oleans). Nothing has been deposited."
+
+That line is **stale**: it is not in the bundle (the phrase "Nothing has been deposited" occurs
+nowhere in it), and its three claims resolve as follows.
+
+---
+
+## 1. The comparative rewrite — DONE
+
+* The paper is a comparative methodology paper: one instrument, two artefacts, one lineage.
+* `method_paper.tex`: §"The worked examples: two artefacts" (line 276) with §3.1–3.4, and
+  §"What the method found" (line 392) with §4.1–4.10, of which §"What the comparison adds"
+  (line 519).
+* `DEPOSIT_FORM.md` §9 describes the rewrite.
+* The PDF: 16 pages, 0 figures, 5 tables (Table 1 p.3, Table 2 p.4, Table 3 p.6, Table 4 p.10,
+  Table 5 p.11), running head "AUDITING TWO AI-GENERATED LEAN 4 ARTEFACTS".
+* The byline, ORCID, email, licence and the named AI systems are filled in
+  (Paul Pajo; 0000-0002-0044-3114 — **still to be confirmed by the author**).
+
+## 2. Artefact B's layer-1 axiom audit — DONE
+
+* `axiom_audit_lp2.log`: all eight audited theorems of `DaidipyaMathur/ISP-LP` depend on exactly
+  `propext`, `Classical.choice`, `Quot.sound` — clean.
+* The concordance: 13 rows, 13 anchors, 13 quotations, 6–6 controls, 13–13 load-bearing.
+* The claim scanner: 18 files scanned, 14 in the import closure, 1 `sorry` in the tree (the
+  Challenge's own placeholders), 0 in the closure, 0 axiom/opaque declarations; the planted-file
+  negative control fires.
+* The comparative ledger for artefact B is `DISPROOF_TARGETS_B.md` (nine probes, D7.1–D7.9; no
+  probe produced DISPROVED; D7.1 is the same interface gap as artefact A's D3.1, inherited).
+* "8548 oleans" now appears only as a dated fact, in `DISPROOF_TARGETS_execution.md` (line 57) and
+  `METHOD_PAPER_execution.md` (line 127). It is not a pending step.
+
+## 3. "Nothing has been deposited" — FALSE
+
+| what | where | state |
+|---|---|---|
+| the audit bundle | https://github.com/pageman/formalization-audit-isp @ `e66e71c128e8f0d77fec53c67d2d32c20e94aafa` | public |
+| the citable archive | Zenodo [10.5281/zenodo.25176953](https://doi.org/10.5281/zenodo.25176953) (concept `10.5281/zenodo.25176952`) | public, v1.0.0 |
+| the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
+| the Palomar package | https://github.com/pageman/isp-audit-palomar | public; **preflight not yet run** |
+| the hexagonmath.org deposit | — | **not submitted** |
+
+## 4. The Palomar package — BUILT, one step from the preflight
+
+Repository: **https://github.com/pageman/isp-audit-palomar** (public, created 2026-12-14).
+
+* A Challenge/Solution pair over **ten** propositions, both modules importing Mathlib only.
+* `comparator.json`, `formalization.yaml` (v0.4), `lakefile.toml`, `lean-toolchain`
+  (`leanprover/lean4:v4.37.0-rc2`, which is exactly the toolchain of the pinned Mathlib revision
+  `bcc06535f883616dc5bbe0d6717b96c876d316f6`), `lake-manifest.json` (Mathlib's own pinned
+  closure), `LICENSE` (CC BY-SA 4.0 legal code), `NOTICE`.
+* `check_package.py --self-test`: **11 negative controls fire** and the package passes.
+* The preflight workflow `.github/workflows/palomar-preflight.yml` calls Palomar's own reusable
+  workflow at `PalomarSubmission` commit `e54accd4d2753bddebc7a485cad6f6ca73ec6df5`.
+
+Two facts that shaped the package, both read out of the registry's own verifier rather than from
+prose:
+
+1. **The Challenge may not import project-local source.** The verifier computes the Challenge's
+   transitive source closure and requires every file in it to be Lean core, or a file of an
+   allow-listed canonical repository (mathlib4, Tau Ceti, CSLib) at the pinned revision; a file of
+   the submitted project is refused with `challenge.untrusted_imports`. So the statements had to be
+   rewritten in Mathlib's vocabulary, and the ten propositions of the audit bundle that name the
+   audited artifact's own definitions (`IspMinimal.Tower`, `IsBlock`, `Pw`, `Alg2`, `I1`,
+   `proj`, `C`) **cannot be in this submission**. They stay in the bundle, in the Zenodo record
+   and in the paper, and the README says so explicitly.
+2. **The compared declarations must carry the same fully-qualified name in both modules**, so both
+   files declare them under the namespace `IspAudit`.
+
+## 5. What is left
+
+| item | who | blocker |
+|---|---|---|
+| push `.github/workflows/palomar-preflight.yml` to the new repo | author or a PAT with the `workflow` scope | the connector App cannot write the `.github/workflows/` path (403) |
+| run the Palomar preflight, read `status: pass` | CI, then author reads the report | needs the workflow file present |
+| Palomar intake (5 steps, 6 calls) | author + a classic PAT with `repo` scope | the tag step must create `refs/tags/palomar-verify-…`; the App has no ref-creation tool and the stored PAT is dead (401) |
+| editorial review | Palomar | after intake |
+| registration (`POST /register`) | author, on instruction | permanent; only after the author reads the review |
+| hexagonmath.org deposit | author | needs the ORCID confirmed and the account `pageman` signed in with it |
+| Zenodo v1.1.0 with the Palomar package | — | optional |
+| the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags |
+| the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | unapproved; same token need |
+| the prove2.me mission | author | needs a prove2.me account and API key; nothing to link to yet |
+| rotate the pasted GitHub and Zenodo tokens | author | the GitHub token is already dead (401); the Zenodo token is still live |
+
+## 6. The credentials that were pasted
+
+They were pasted in the clear. The GitHub personal access token now returns
+`401 Bad credentials` (it has been revoked). The Zenodo token is still valid and should be
+rotated. Both live in the secret store and are referenced only as `${GITHUB_TOKEN}` and
+`${ZENODO_TOKEN}`; neither is printed anywhere in the bundle.
