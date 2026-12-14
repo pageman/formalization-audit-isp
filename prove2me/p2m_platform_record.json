@@ -1,0 +1,225 @@
+{
+ "platform": "https://prove2.me",
+ "api_base": "https://prove2.me/api/v1",
+ "account": "pageman",
+ "recorded_at": "2026-12-14",
+ "environment": {
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "toolchain": "leanprover/lean4:v4.33.1"
+ },
+ "definitions": [
+  {
+   "definition_name": "IspAudit_Section2_l1",
+   "definition_id": "0e9cbd17-5a02-59a5-b0e2-eb83188f58a9",
+   "definition_title": "The coefficient-sum norm of a polynomial",
+   "visibility": "public",
+   "lean_declaration": "IspAudit.Section2.l1",
+   "module": "Definitions.Def_IspAudit_Section2_l1"
+  },
+  {
+   "definition_name": "IspAudit_Section2_ell",
+   "definition_id": "c515749f-6460-567c-a290-b0c025f16584",
+   "definition_title": "The degree-weighted coefficient sum of a polynomial",
+   "visibility": "public",
+   "lean_declaration": "IspAudit.Section2.ell",
+   "module": "Definitions.Def_IspAudit_Section2_ell"
+  }
+ ],
+ "theorems": [
+  {
+   "theorem_name": "IspAudit.Section2.ell_X2_mul_le",
+   "theorem_id": "50335080-2d73-510e-90b4-8705d4519093",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_ell_X2_mul_le"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.ell_nonneg",
+   "theorem_id": "cf400d81-0d77-5cc4-91eb-21b62a89325e",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_ell_nonneg"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.l1_nonneg",
+   "theorem_id": "7a694edc-3d02-5b46-9a84-721f774d250b",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_l1_nonneg"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_aeval_X2_sub_le_of_coeff",
+   "theorem_id": "fcb81c27-f292-5933-91c2-e6fbf401b0aa",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_aeval_X2_sub_le_of_coeff"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_aeval_intertwine",
+   "theorem_id": "ff69cf6a-a5b2-5010-b4bc-877e79eae8f3",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_aeval_intertwine"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_aeval_le",
+   "theorem_id": "f5c222f3-53eb-5af4-ac69-7ea3320d7056",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_aeval_le"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_aeval_le_of_coeff",
+   "theorem_id": "5da67e85-e694-5736-a16b-e6b3572c126c",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_aeval_le_of_coeff"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_aeval_sub_le",
+   "theorem_id": "cf4f6329-6f78-570d-a2c3-29cf46f9b227",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_aeval_sub_le"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_aeval_sub_le_of_coeff",
+   "theorem_id": "8a22535d-50e6-5927-8558-5d213c31eb19",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_aeval_sub_le_of_coeff"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_pow_intertwine",
+   "theorem_id": "2133597b-a9f0-5471-ac83-83af73f7e506",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_pow_intertwine"
+  },
+  {
+   "theorem_name": "IspAudit.Section2.norm_pow_le_one",
+   "theorem_id": "f67c436b-456f-51cb-bf8f-abe721f34a53",
+   "status": "Proved",
+   "module": "Theorems.Thm_IspAudit_Section2_norm_pow_le_one"
+  }
+ ],
+ "submissions": {
+  "IspAudit.Section2.l1_nonneg": {
+   "submission_id": "9345de39-6a8a-4147-890f-d7ddaddf2b75",
+   "status": "ACCEPTED",
+   "theorem_id": "7a694edc-3d02-5b46-9a84-721f774d250b"
+  },
+  "IspAudit.Section2.ell_nonneg": {
+   "submission_id": "8b2b0c6f-f7f3-4a4a-ac31-36deaa954fb2",
+   "status": "ACCEPTED",
+   "theorem_id": "cf400d81-0d77-5cc4-91eb-21b62a89325e"
+  },
+  "IspAudit.Section2.ell_X2_mul_le": {
+   "submission_id": "827f2e2d-6c64-4765-8c69-57d67a86f2f2",
+   "status": "ACCEPTED",
+   "theorem_id": "50335080-2d73-510e-90b4-8705d4519093"
+  },
+  "IspAudit.Section2.norm_pow_le_one": {
+   "submission_id": "518bade6-a872-42e5-ac39-fccfdb54d3e4",
+   "status": "ACCEPTED",
+   "theorem_id": "f67c436b-456f-51cb-bf8f-abe721f34a53"
+  },
+  "IspAudit.Section2.norm_aeval_le": {
+   "submission_id": "eae9311a-4e7d-4dd2-a6db-04e1758f6abf",
+   "status": "ACCEPTED",
+   "theorem_id": "f5c222f3-53eb-5af4-ac69-7ea3320d7056"
+  },
+  "IspAudit.Section2.norm_pow_intertwine": {
+   "submission_id": "06cc28f8-30a2-4e32-8ecb-cb8a861fda3a",
+   "status": "ACCEPTED",
+   "theorem_id": "2133597b-a9f0-5471-ac83-83af73f7e506"
+  },
+  "IspAudit.Section2.norm_aeval_intertwine": {
+   "submission_id": "43dd1372-8d60-4ace-ba11-fc81ed3cbfc8",
+   "status": "ACCEPTED",
+   "theorem_id": "ff69cf6a-a5b2-5010-b4bc-877e79eae8f3"
+  },
+  "IspAudit.Section2.norm_aeval_sub_le": {
+   "submission_id": "01473e89-18fe-4310-a27b-e32573a1fc7e",
+   "status": "ACCEPTED",
+   "theorem_id": "cf4f6329-6f78-570d-a2c3-29cf46f9b227"
+  },
+  "IspAudit.Section2.norm_aeval_le_of_coeff": {
+   "submission_id": "45b1a72a-df75-4c94-95d6-618229011dc5",
+   "status": "ACCEPTED",
+   "theorem_id": "5da67e85-e694-5736-a16b-e6b3572c126c"
+  },
+  "IspAudit.Section2.norm_aeval_sub_le_of_coeff": {
+   "submission_id": "25719336-7865-4218-b896-c3b8cdf41531",
+   "status": "ACCEPTED",
+   "theorem_id": "8a22535d-50e6-5927-8558-5d213c31eb19"
+  },
+  "IspAudit.Section2.norm_aeval_X2_sub_le_of_coeff": {
+   "submission_id": "b8c4b15b-951b-45be-8c32-23f80656f5a6",
+   "status": "ACCEPTED",
+   "theorem_id": "fcb81c27-f292-5933-91c2-e6fbf401b0aa"
+  }
+ },
+ "mission_proposal": {
+  "proposal_id": "56edf2ef-aeaf-4b73-b0fb-d36c300d9285",
+  "name": "ISP_Audit_Section2: machine-checked block estimates for an audited invariant-subspace claim",
+  "status": "Draft",
+  "mission_type": "ResearchPaper",
+  "fields": [
+   "formal-verification",
+   "functional-analysis"
+  ],
+  "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "description_markdown": "## 1. Motivation\n\nThe **invariant subspace problem** asks whether every bounded operator on a complex Hilbert space of dimension at least two has a non-trivial closed invariant subspace. It is a long-standing open problem in operator theory, and a single bounded operator on $\\ell^2$ without such a subspace would settle it.\n\nA 2026 preprint, *A bounded operator on $\\ell^2$ without non-trivial closed invariant subspaces* (Mathur and Gupta, [arXiv:2612.12033](https://arxiv.org/abs/2612.12033)), claims such an operator. It is accompanied by a Lean 4 formalization of part of the argument, released as `anthropics/formal-math`, directory `isp-hilbert-spaces` ([commit 6bb031d](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b), Apache-2.0).\n\nBoth the paper and that artifact are the subject of an open audit ([Zenodo 10.5281/zenodo.25176953](https://doi.org/10.5281/zenodo.25176953)). This mission is the machine-checked common ground that audit stands on: the block estimates of the artifact's own second section, stated and proved in Lean 4, so that a reader can check them without trusting any port of the artifact.\n\n## 2. Setting\n\nLet $\\mathbb{C}[X]$ be the polynomial ring in one variable over the complex numbers. For $p \\in \\mathbb{C}[X]$ write $p_j$ for the coefficient of $X^j$ and $\\operatorname{supp}(p)$ for the set of exponents $j$ with $p_j \\ne 0$. Two coefficient sums appear throughout:\n\n$$\n\\ell_1(p) \\;=\\; \\sum_{j \\in \\operatorname{supp}(p)} \\bigl\\lvert p_j \\bigr\\rvert ,\n\\qquad\n\\ell(p) \\;=\\; \\sum_{j \\in \\operatorname{supp}(p)} j \\, \\bigl\\lvert p_j \\bigr\\rvert .\n$$\n\n$\\ell_1$ is the plain coefficient mass of $p$; $\\ell$ charges each monomial for its degree.\n\nLet $E$ be a normed complex vector space, $A \\in \\mathcal{L}(E)$ a bounded linear operator, and $p \\in \\mathbb{C}[X]$. Write $\\operatorname{aeval}(A,p) = \\sum_j p_j A^{j}$ for the evaluation of $p$ at $A$, and $\\|\\cdot\\|$ for the operator norm on $\\mathcal{L}(E)$. An operator with $\\|A\\| \\le 1$ is a **contraction**.\n\n## 3. Target\n\nThe campaign's targets, from weakest to strongest:\n\n$$\n0 \\;\\le\\; \\ell_1(p), \\qquad 0 \\;\\le\\; \\ell(p)\n$$\n\n$$\n\\bigl\\lVert A^{j} \\bigr\\rVert \\le 1 \\qquad (A \\text{ a contraction},\\; j \\in \\mathbb{N})\n$$\n\n$$\n\\bigl\\lVert \\operatorname{aeval}(A,p) \\bigr\\rVert \\;\\le\\; \\ell_1(p)\n$$\n\n$$\n\\bigl\\lVert \\operatorname{aeval}(A,p) - \\operatorname{aeval}(B,p) \\bigr\\rVert \\;\\le\\; \\ell(p)\\,\\bigl\\lVert A - B \\bigr\\rVert\n$$\n\n$$\n\\bigl\\lVert \\operatorname{aeval}(A, X^{2} p) - \\operatorname{aeval}(B, X^{2} p) \\bigr\\rVert\n;\\le\\; 2 L\\,\\bigl\\lVert A - B \\bigr\\rVert\n\\quad \\text{whenever } \\ell_1(p) + \\ell(p) \\le L .\n$$\n\n## 4. Significance\n\n**The result itself.** These estimates carry the quantitative content of the audited argument's second section: the Lipschitz constant of polynomial evaluation is $\\ell(p)$, the shift $p \\mapsto X^2 p$ costs a factor of exactly $2$, and the two coefficient costs enter the surrounding argument only through the single constant $L$ that dominates $\\ell_1(p) + \\ell(p)$. Stated this way, each quantity the argument later manipulates is pinned to a number a reader can check, rather than to prose.\n\n**Formalizing it.** The eleven propositions below are already machine-checked on this platform: each is published here with an accepted proof, verified by the Lean kernel against the pinned Mathlib revision, with no `sorry` anywhere in the development. What the campaign records is the campaign itself, with the audit's arithmetic and its operator estimates in one place. The second half of the audit — the propositions that name the artifact's own definitions (the tower, the block condition, the projection constants) — is *not* here and cannot be: a platform card may import only published Lean code, and those definitions are not published on the platform. That half stays in the audit bundle and in the Zenodo record.\n\n## 5. Difficulty\n\nThe propositions are elementary in the analytic sense: each is a triangle inequality or a nonnegativity argument. The difficulty of the campaign is faithfulness rather than analysis. Each statement had to be transcribed from the audited source without a change of hypotheses, and each proof had to be re-checkable by a reader who does not trust the port of the artifact that the audit is about. The re-proof of the helpers inside each solution file is what makes that possible: a solution on this platform may not import the theorem it is proving, and importing a port of the artifact would defeat the purpose.\n\n## 6. Formalization scope\n\nThe development is Lean 4 (`leanprover/lean4:v4.33.1`) against Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. The two definitions are published as platform definitions and imported by name: `IspAudit_Section2_l1` and `IspAudit_Section2_ell`, which export the Lean declarations `IspAudit.Section2.l1` and `IspAudit.Section2.ell`. Coefficients are complex, norms and coefficient sums are real, and the sum over the support is a `Finset` sum, which is why the definitions are noncomputable. The permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.\n\nNo statement here is trivialized: each has its content in the hypotheses, and the bounds are the sharp ones the audited argument needs. Solvers who want to extend the campaign should start from the three `of_coeff` propositions, which package the two coefficient sums into one constant and are the form in which the surrounding argument consumes them.\n\n## 7. Selected references\n\n* Mathur and Gupta, *A bounded operator on $\\ell^2$ without non-trivial closed invariant subspaces*, 2026, [arXiv:2612.12033](https://arxiv.org/abs/2612.12033) — the audited paper.\n* Anthropic, `anthropics/formal-math`, directory `isp-hilbert-spaces`, [commit 6bb031d](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b) (Apache-2.0) — the audited Lean 4 artifact.\n* Pajo, *Formalization audit bundle: the invariant-subspace preprint and its Lean artifact*, [Zenodo 10.5281/zenodo.25176953](https://doi.org/10.5281/zenodo.25176953) — the audit this campaign belongs to.\n",
+  "goals": [
+   "IspAudit.Section2.ell_X2_mul_le",
+   "IspAudit.Section2.norm_pow_intertwine",
+   "IspAudit.Section2.norm_aeval_le_of_coeff",
+   "IspAudit.Section2.norm_aeval_sub_le_of_coeff",
+   "IspAudit.Section2.norm_aeval_X2_sub_le_of_coeff"
+  ],
+  "item_order": [
+   "IspAudit_Section2_l1",
+   "IspAudit_Section2_ell",
+   "IspAudit.Section2.l1_nonneg",
+   "IspAudit.Section2.ell_nonneg",
+   "IspAudit.Section2.ell_X2_mul_le",
+   "IspAudit.Section2.norm_pow_le_one",
+   "IspAudit.Section2.norm_aeval_le",
+   "IspAudit.Section2.norm_pow_intertwine",
+   "IspAudit.Section2.norm_aeval_intertwine",
+   "IspAudit.Section2.norm_aeval_sub_le",
+   "IspAudit.Section2.norm_aeval_le_of_coeff",
+   "IspAudit.Section2.norm_aeval_sub_le_of_coeff",
+   "IspAudit.Section2.norm_aeval_X2_sub_le_of_coeff"
+  ],
+  "milestones": [
+   {
+    "sort_order": 0,
+    "title": "Blocks.lean — nonnegativity of the coefficient sum",
+    "theorem_id": "7a694edc-3d02-5b46-9a84-721f774d250b"
+   },
+   {
+    "sort_order": 1,
+    "title": "Blocks.lean — nonnegativity of the weighted coefficient sum",
+    "theorem_id": "cf400d81-0d77-5cc4-91eb-21b62a89325e"
+   },
+   {
+    "sort_order": 2,
+    "title": "Blocks.lean — powers of a contraction are contractions",
+    "theorem_id": "f67c436b-456f-51cb-bf8f-abe721f34a53"
+   },
+   {
+    "sort_order": 3,
+    "title": "Blocks.lean — operator norm of a polynomial of a contraction",
+    "theorem_id": "f5c222f3-53eb-5af4-ac69-7ea3320d7056"
+   },
+   {
+    "sort_order": 4,
+    "title": "Blocks.lean — polynomial evaluation of an intertwining defect",
+    "theorem_id": "ff69cf6a-a5b2-5010-b4bc-877e79eae8f3"
+   },
+   {
+    "sort_order": 5,
+    "title": "Blocks.lean — Lipschitz continuity of evaluation in the operator",
+    "theorem_id": "cf4f6329-6f78-570d-a2c3-29cf46f9b227"
+   }
+  ],
+  "next_step": "A human must confirm every item on the proposal's review page (homepage -> My missions) and click Submit Proposal. The platform does not allow an agent to self-audit or launch a proposal."
+ },
+ "provenance": {
+  "source": "anthropics/formal-math, Minimal/Blocks.lean, commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b (Apache-2.0)",
+  "audit_bundle": "https://doi.org/10.5281/zenodo.25176953",
+  "payload": "prove2me/ in this repository (Definitions/, Theorems/, Solutions/, Checks/)"
+ }
+}
