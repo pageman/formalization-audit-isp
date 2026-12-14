@@ -77,20 +77,23 @@ prose:
    files declare them under the namespace `IspAudit`.
 
 
-### A defect found and fixed on 2026-12-14: the package's module header
+### Two defects found and fixed on 2026-12-14, by building the package at its own pin
 
-Building the Palomar package locally **at its own pin** (Lean `v4.37.0-rc2`, Mathlib `bcc06535…`)
-found a defect that the package's static checker could not see: both Lean files carried the **named**
-module header, `module IspAudit.Challenge`, and Lean 4.37 rejects it.
+Building the Palomar package locally **at its own pin** (Lean `v4.37.0-rc2`, Mathlib `bcc06535...`)
+found two defects that the package's static checker could not see. Neither would have been visible
+without a real Lean build at the pinned toolchain.
+
+**Defect 1 - the named module header.** Both Lean files carried `module IspAudit.Challenge`, and Lean
+4.37 rejects it:
 
 ~~~
 error: IspAudit/Challenge.lean:21:7: unexpected identifier; expected command
-error: IspAudit/Challenge.lean:23:6: unexpected token 'import'; expected …
+error: IspAudit/Challenge.lean:23:6: unexpected token 'import'; expected ...
 error: IspAudit/Challenge.lean:23:7: invalid 'import' command, it must be used in the beginning of the file
 ~~~
 
 Lean 4.37's module system takes the module name from the file path and writes the header as the bare
-keyword — which is what every Mathlib file at that revision does:
+keyword - which is what every Mathlib file at that revision does:
 
 ~~~
 module
@@ -98,13 +101,24 @@ module
 public import Mathlib.Algebra.Group.Semigroup
 ~~~
 
-The fix is one line per file (`module IspAudit.Challenge` → `module`). The registry's own checker,
-`scripts/source_requirements.py::has_module_header`, accepts the keyword in either form — it only
-requires that the text start with `module` not followed by an identifier character — so the bare form
-is both the only form that compiles and a form the registry accepts. The package's own `check_package.py`
-was corrected to match the registry's rule, and its negative control ("a missing module header`) still
-fires. The correction is pushed to `pageman/isp-audit-palomar`.
+**Defect 2 - the declarations were not public.** With the header fixed, the files elaborated and the
+build succeeded, and the Comparator still failed, at the export:
 
+~~~
+PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48:
+Constant IspAudit.card_sqrt2_lt_three_halves not found in environment.
+~~~
+
+In this module system a module's declarations do not reach an importer unless they sit in a **public
+section**. Mathlib writes `@[expose] public section` in every file for exactly this reason. The
+failure is silent in the worst way: the file elaborates, the build passes, and the defect only appears
+when something else imports the module.
+
+Both fixes are pushed to `pageman/isp-audit-palomar`: the header is now the bare `module`, the
+content is wrapped in `@[expose] public section`, and the package's own `check_package.py` now checks
+both - each with its own negative control, twelve in all, all firing. The registry's own header rule,
+`scripts/source_requirements.py::has_module_header`, accepts the bare keyword, so the corrected
+package satisfies it as it stands.
 Two facts from the registry's verifier that shaped the package and are worth recording:
 
 * the verifier builds the **named modules**, not the package: `module_source_suffix` turns
