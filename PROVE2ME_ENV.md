@@ -74,6 +74,85 @@ Every one of the ten depends only on axioms inside Palomar's permitted set
 `{propext, Quot.sound, Classical.choice}`. Nine need all three; `card_lemma31_bound_in_paper_indexing`,
 proved by `omega`, needs only `propext` and `Quot.sound`.
 
+## The prove2.me payload (second pass, 2026-12-14)
+
+The environment above was built to *run* proofs. The payload is the artefact that can be *submitted*:
+`/workspace/make_prove2me_payload.py` reshapes the Lamport conversion into the platform's own module
+layout, so that a card can be published and a solution submitted against it.
+
+~~~
+Definitions/Def_IspAudit_Section2_l1.lean    the published definition l1
+Definitions/Def_IspAudit_Section2_ell.lean   the published definition ell
+Theorems/Thm_IspAudit_Section2_<name>.lean    the card: the statement, ending in 'by sorry'
+Solutions/Sol_<name>.lean                     the proof: a root-level 'theorem solution'
+Checks/Check_<name>.lean                      the local shadow instrument
+payload_manifest.json                         what was generated, machine-readable
+~~~
+
+Eleven cards: `l1_nonneg`, `ell_nonneg`, `ell_X2_mul_le`, `norm_pow_le_one`, `norm_aeval_le`,
+`norm_pow_intertwine`, `norm_aeval_intertwine`, `norm_aeval_sub_le`, `norm_aeval_le_of_coeff`,
+`norm_aeval_sub_le_of_coeff`, `norm_aeval_X2_sub_le_of_coeff`.
+
+Each solution is **self-contained**: every helper it uses, private or public, is re-proved inside its own
+namespace `IspAudit.Section2.Sol_<name>`, which is closed before the theorem, and every reference to a
+helper inside the proof body is qualified. A solution therefore imports no target, carries no `sorry`,
+and no proof term depends on one. The definitions are imported from `Definitions/`, because they are
+published modules of their own. This matters for the platform's own gate: a solution that leaned on another
+card's published theorem would import a card that must itself be *Proved* first, and the mission would have
+to land in waves.
+
+### The rules, and the instrument that checks them
+
+`/workspace/check_payload.py` audits the generated tree against ten rules, each of which must be able to
+fail; `--self-test` mutates copies of the payload and confirms that every rule fires.
+
+| rule | what it forbids | negative control |
+|---|---|---|
+| R1 | a card that does not end in `by sorry`, or declares more than one theorem | fires |
+| R2 | a card whose name is not `IspAudit.Section2.<name>` | fires |
+| R3 | a card or solution whose statement differs from the manifest's | fires |
+| R4 | a solution without exactly one root-level `theorem solution` | fires |
+| R5 | a solution that mentions `sorry` | fires |
+| R6 | a solution that imports a target module | fires |
+| R7 | a helper namespace left open around the theorem | fires |
+| R8 | a block comment in a solution (the platform allows one; zero is safer) | fires |
+| R9 | a proof body that is not the artefact's, transcribed | fires |
+| R10 | a helper reference left unqualified, or a helper not declared | fires |
+
+R9 is the fidelity check: every solution's proof body is compared, by an independent extraction from the
+artefact's `Blocks_lamport.lean`, with the artefact's own body, the only permitted difference being the
+qualified helper references. The audit reports *payload audit: 11 cards, all rules pass*, and the self-test
+reports *0 of 10 negative controls failed to fire*.
+
+### What the kernel said
+
+All 35 modules build at the pinned revision: **2136 jobs, exit 0, no errors**. Each
+`Checks/Check_<name>.lean` closes
+
+~~~
+theorem type_identity : @IspAudit.Section2.<name> = @solution := rfl
+~~~
+
+which can only be closed by `rfl` if the solution's statement and the card's statement elaborate to the
+same proposition, binder for binder, and then prints the axiom receipt:
+
+~~~
+'l1_nonneg'                     depends on axioms: [propext, Classical.choice, Quot.sound]
+'ell_nonneg'                    depends on axioms: [propext, Classical.choice, Quot.sound]
+'ell_X2_mul_le'                 depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_pow_le_one'               depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_aeval_le'                 depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_pow_intertwine'           depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_aeval_intertwine'         depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_aeval_sub_le'             depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_aeval_le_of_coeff'        depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_aeval_sub_le_of_coeff'    depends on axioms: [propext, Classical.choice, Quot.sound]
+'norm_aeval_X2_sub_le_of_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+~~~
+
+No `sorryAx`: every solution is a closed proof term over the three standard axioms, and the cards'
+`sorry` never enters a proof.
+
 ## What this does and does not establish
 
 * It establishes that the ten propositions and the Lamport conversion **elaborate and are accepted by the
