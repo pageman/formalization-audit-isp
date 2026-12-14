@@ -105,10 +105,13 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 | 10 | §4.9 what the census adds; §4.10 the tally; §5 what the method could not decide; §5.1 the mathematics itself (L4). **Table 4**, the ledger's twenty probes by outcome |
 | 11 | §5.1 closes; §5.2 artefact B: what the comparison has not decided; §5.3 the external-kernel claim; §5.4 the operator, and the extensions the manuscript needs; §5.5 the gap between the statement and the proof is recorded, not closed; §5.6 the item-by-item table is incomplete |
 | 12 | §5.7 the block-level split is discharged at the tower level; §5.8 two things nobody did for us |
-| 13 | §6 reproducibility; §7.1 disclosure; §7.2 what the method does not do |
-| 14 | §7.3 related work, and what is new here |
-| 15 | §7.4 priority; the references begin |
-| 16 | the references (29 entries) and the contributor address block |
+| 13 | §6 reproducibility: the checkers, the kernel-level checks, the integrity baseline, the port probe, the registry submission |
+| 14 | §6: what the registry said and why there is no registry entry; the platform copies; §7.1 disclosure |
+| 15 | **Table 5**, the public records; §7.2 what the method does not do |
+| 16 | §7.2 closes; §7.3 related work, and what is new here |
+| 17 | §7.3 closes; §7.4 priority |
+| 18 | the references begin |
+| 19 | the references (35 entries) and the contributor address block |
 
 ## 4. What is filled, and what cannot be
 
