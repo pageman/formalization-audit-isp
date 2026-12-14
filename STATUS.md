@@ -167,8 +167,8 @@ Two facts from the registry's verifier that shaped the package and are worth rec
 | Zenodo v1.1.0 with the Palomar package | — | optional |
 | the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags; the classic PAT in hand can |
 | the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | not yet approved by the author; the token need is now met |
-| the prove2.me mission | author | needs a prove2.me account and API key; the payload to submit is ready (eleven cards, see §7), but nothing can be published without it |
-| rotate the pasted GitHub and Zenodo tokens | author | the GitHub token is already dead (401); the Zenodo token is still live |
+| submit the prove2.me mission proposal | author | the proposal `56edf2ef…` is a `Draft`; the platform does not let an agent self-audit or launch a proposal, so a human must confirm each item and click **Submit Proposal** |
+| rotate the pasted GitHub and Zenodo tokens | author | the first GitHub token is dead (401); the replacement pasted on 2026-12-14 works and should be revoked once the intake is closed; the Zenodo token is still live |
 
 
 ## 7. The local Lean environments, and the prove2.me payload (2026-12-14, second pass)
@@ -226,12 +226,38 @@ same proposition, binder for binder — and then prints the axiom receipt: **eve
 solutions depends only on `[propext, Classical.choice, Quot.sound]`**, with no `sorryAx`.
 
 A build is a kernel check by Lean's own kernel. It is not a claim about the mathematics, it is not the
-Comparator's judgement, and it is not a platform verdict: prove2.me's verdict needs a submission, and
-the platform's environment is the one the pin reproduces.
+Comparator's judgement, and it is not a platform verdict: at that point prove2.me's verdict still needed a
+submission. The platform's own verdict came later, and is recorded below.
+
+### What the platform said (2026-12-14)
+
+The payload was published to prove2.me on the account `pageman`, against the platform's own default
+environment — Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, toolchain `leanprover/lean4:v4.33.1`,
+the same pin this bundle builds against.
+
+| step | outcome |
+|---|---|
+| two definitions published | `IspAudit_Section2_l1`, `IspAudit_Section2_ell` — `PUBLISHED` |
+| eleven cards published | `IspAudit.Section2.<name>` — all `PUBLISHED` |
+| eleven proofs submitted | all eleven `ACCEPTED`; every card now reads **`Proved`** |
+| mission proposal | `56edf2ef-aeaf-4b73-b0fb-d36c300d9285`, status `Draft`, 13 items, 5 goals, 6 milestones |
+
+The platform requires a definition name to be a plain Lean identifier, so the namespaced Lean declarations
+`IspAudit.Section2.l1` and `IspAudit.Section2.ell` are published under the underscored names
+`IspAudit_Section2_l1` and `IspAudit_Section2_ell`; the module names are unchanged, so the import lines in
+the payload are the ones the platform used, and the statements it compiled are the ones in `prove2me/`.
+
+The proposal stays a **`Draft`** until a human acts: the platform does not let an agent self-audit or launch
+a proposal. A human opens the proposal's review page (homepage → **My missions**), confirms each item, and
+clicks **Submit Proposal**. The machine-readable record — ids, statuses, goals, milestones, the mission
+description — is `prove2me/p2m_platform_record.json`.
 
 ## 6. The credentials that were pasted
 
-They were pasted in the clear. The GitHub personal access token now returns
-`401 Bad credentials` (it has been revoked). The Zenodo token is still valid and should be
-rotated. Both live in the secret store and are referenced only as `${GITHUB_TOKEN}` and
-`${ZENODO_TOKEN}`; neither is printed anywhere in the bundle.
+They were pasted in the clear. The first GitHub personal access token now returns
+`401 Bad credentials` (it has been revoked); a replacement with the `repo` and `workflow` scopes was
+pasted on 2026-12-14 and used for the Palomar intake, and it should be revoked once that work is
+closed. The Zenodo token is still valid and should be rotated. The prove2.me agent API key was pasted
+on 2026-12-14 and is stored encrypted as `${PROVE2ME_API_KEY}`; it is a 30-day credential.
+All of them live in the secret store and are referenced only as `${...}`; none is printed anywhere in
+the bundle.
