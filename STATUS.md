@@ -76,6 +76,45 @@ prose:
 2. **The compared declarations must carry the same fully-qualified name in both modules**, so both
    files declare them under the namespace `IspAudit`.
 
+
+### A defect found and fixed on 2026-12-14: the package's module header
+
+Building the Palomar package locally **at its own pin** (Lean `v4.37.0-rc2`, Mathlib `bcc06535…`)
+found a defect that the package's static checker could not see: both Lean files carried the **named**
+module header, `module IspAudit.Challenge`, and Lean 4.37 rejects it.
+
+~~~
+error: IspAudit/Challenge.lean:21:7: unexpected identifier; expected command
+error: IspAudit/Challenge.lean:23:6: unexpected token 'import'; expected …
+error: IspAudit/Challenge.lean:23:7: invalid 'import' command, it must be used in the beginning of the file
+~~~
+
+Lean 4.37's module system takes the module name from the file path and writes the header as the bare
+keyword — which is what every Mathlib file at that revision does:
+
+~~~
+module
+
+public import Mathlib.Algebra.Group.Semigroup
+~~~
+
+The fix is one line per file (`module IspAudit.Challenge` → `module`). The registry's own checker,
+`scripts/source_requirements.py::has_module_header`, accepts the keyword in either form — it only
+requires that the text start with `module` not followed by an identifier character — so the bare form
+is both the only form that compiles and a form the registry accepts. The package's own `check_package.py`
+was corrected to match the registry's rule, and its negative control ("a missing module header`) still
+fires. The correction is pushed to `pageman/isp-audit-palomar`.
+
+Two facts from the registry's verifier that shaped the package and are worth recording:
+
+* the verifier builds the **named modules**, not the package: `module_source_suffix` turns
+  `IspAudit.Challenge` into `IspAudit/Challenge.lean` and builds that target. The package therefore
+  has no library root module, and `lake build` with no target fails by design — a root that imported
+  both modules would couple the Challenge to the Solution;
+* `COMPARATOR_ALLOWED_KEYS` is exactly `{challenge_module, solution_module, theorem_names,
+  permitted_axioms, definition_names, enable_nanoda}`, and `comparator.json` in the package carries
+  precisely those six keys.
+
 ## 5. What is left
 
 | item | who | blocker |
