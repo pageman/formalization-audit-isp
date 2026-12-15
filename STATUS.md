@@ -283,3 +283,48 @@ rotated. Both live in the secret store and are referenced only as `${GITHUB_TOKE
   v1.0.6 and the five earlier versions stay public with their own DOIs.
 * What is still the author's: the ORCID sign-in and the upload itself; the prove2.me mission proposal (one
   click); the Palomar decision; the mirror's release tag; the token rotation.
+
+---
+
+## 9. The Hexagon deposit and the third registry package (15 December 2026)
+
+**The deposit is made.** `hexagon:2612.02338`, version `2612.02338v1`, received by the venue
+at 2026-12-15 10:25:06 UTC through the submission API, with the ORCID-bound bearer token.
+The draft was `1c8418a4-21a5-4a5e-ba3a-8220915ab98a`; the receipt's source-tree digest is
+`897ba41698289eb3b851b65cf02877f0c3ec448bc9f9246aa02ad248a9abfdfe`. The venue's own screen
+job and its compile job both completed with no error; the compile produced a 32-page PDF
+(pdfLaTeX, 0 LaTeX errors). The deposit's status at the time of writing is `under_review`
+(a human moderator reads it; the venue's target is 48 hours, Monday to Friday), with
+`rejectionReasonCode: null`. The public page was not yet reachable when this was written:
+a deposit under review is not public.
+
+**What was deposited, and what the bundle now says.** The deposited abstract is the paper's
+own abstract, the `abstract` environment of `method_paper.tex` rendered as plain text (369
+words), extracted mechanically. The deposited author comments are the 1,989-character
+condensed block, printed in full in both of them, because the venue caps that field at 2,000
+characters; the bundle's front matter and deposit form now carry that same block and say
+its length, instead of presenting a 3,608-character link block to be pasted into a field
+that cannot hold it. The front matter's caption no longer claims that its 355-word
+condensation is the paper's abstract. The literal `<40-char SHA>` placeholder in the
+comments is replaced by the two real commits: `6bb031d7ecd6f25331359cd20e5d4333f389da9b`
+(artefact A) and `8412216e82c9f065ce9e0a5c9c1fd1cf2d9f6d03` (artefact B).
+`_published_files.txt` is regenerated from the baseline's own paths, so that its "the
+baseline covers exactly these files" is true of the 116 files the baseline covers.
+
+**The third registry package.** `pageman/isp-audit-construction-2`, namespace `IspAudit3`,
+eleven propositions: the Fibers group's global bound and fixed-vector identity derived from
+the construction's level-wise hypotheses; the Reach bound supplied by the construction's own
+multipliers hypothesis, which excludes the failing case the second package exhibited; the
+Limit step's convergence derived from the tower's geometric envelope; and the paper's
+operator identified with the construction's limit operator under the artefact's actual
+interface hypotheses. The Challenge compiles with one `sorry` per proposition and the
+Solution with no `sorry` at all; the static checker passes and all twelve of its negative
+controls fire. The submitted commit is
+`c61a7c93f0e58d425188653ea16ead5ac0768d4c`; Palomar's own preflight workflow passed on it
+(run 49562526799). At the time of writing the registry's intake was answering
+"submission intake is temporarily unavailable", so the intake had not been made; the package
+is pushed and ready, and the review will follow the intake.
+
+**The D7.1 interface observation** was filed on the third party's own tracker on 15 December
+2026 at 10:28 UTC, as `DaidipyaMathur/ISP-LP` issue 1, after the deposit: it is an
+observation about the artefact's interface, nothing more.

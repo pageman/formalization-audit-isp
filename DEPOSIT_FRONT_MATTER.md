@@ -19,7 +19,7 @@ the invariant subspace problem**
 *Short alternative, if a shorter title is preferred:* **Auditing two AI-generated Lean 4 artefacts: one
 instrument, two claimed counterexamples**.
 
-## Abstract (366 words — paste into the form)
+## Abstract (the paper's own text, 369 words — paste into the form)
 
 Machine-checked mathematics produced by language models is now public in quantity, each artefact claiming that
 a kernel accepted a proof. That claim is not the statement's being right, and the difference is not visible
@@ -40,9 +40,9 @@ papers state, and finds in the second artefact a statement gap inherited from th
 shared by both, and a third gap that has migrated from the code into the paper. We claim nothing about the
 truth of either audited theorem.
 
-*This is the paper's abstract rendered as plain text (`method_paper.tex`, the `abstract` environment; the source writes the spaces as `$\ell^2$` and `$L^p$`).*
+*This is the paper's own abstract: the `abstract` environment of `method_paper.tex`, rendered as plain text (369 words; the source writes `$\ell^2$` and `$L^p$`, which the rendering sets as μ² and L^p). It is the text that was deposited. The 355-word block above it is a condensation kept for a reader who wants the substance in shorter form; it is not the paper's abstract.*
 
-### Fallback abstract (243 words — use only if the form caps the field)
+### Fallback abstract (225 words — a further condensation, kept only as a fallback; the venue's abstract field did not cap the length, and the paper's own abstract was deposited)
 
 Machine-checked mathematics produced by language models is now public in quantity, each artefact claiming that
 a kernel accepted a proof. We describe a method for auditing such a formalization against the paper it
@@ -81,54 +81,31 @@ the paper. We claim nothing about the truth of either audited theorem.
 | disclosure labels | "Primarily AI-generated text" + "Human understanding: all parts". Note: the live guidelines page describes the AI-use *supplementary upload* ("such as prompts and transcripts of model responses") rather than a disclosure label; the labels are what the deposit form carries |
 | supplementary (AI-use slot) | upload 2: the AI-use record, the two referee reports (one Lean listing each replaced by prose, because the repository does not accept code such as Lean formalizations as part of a submission), the session review, the execution records and the logs |
 
-## Author comments (the link block)
+## Author comments (the block that was deposited, 1989 characters; the venue caps the field at 2,000)
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25225409
-  (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
-  10.5281/zenodo.25176953). The manuscript PDF deposited with this work is byte-identical in
-  version 10.5281/zenodo.25225409 and in version 10.5281/zenodo.25217583 (SHA-256
-  ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617), and the version DOI the
-  manuscript itself prints is the one of the record that carries that PDF.
-Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
-  Lean, and the paper's source):
-  https://github.com/pageman/formalization-audit-isp
-Registry package (our own audit propositions, not the audited theorem), at the submitted commit
-  96aacc76a6d683534762c29065c3b1885152d540:
-  https://github.com/pageman/isp-audit-palomar
-Registry verification run -- the registry's own public run over that package (Comparator, Lean's kernel,
-  a second independent checker, an advisory kernel): conclusion success, no error, no warning:
-  https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554
-  There is no registry entry for this package: the registry's editorial review identified blocking
-  problems, the registry does not register such a review, and we did not register it. We cite the run,
-  not a permalink.
-Second registry package (seventeen propositions about the audited construction itself), submitted to the
-  registry on 15 December 2026 at the commit 9488ea75bd112817be5f36e969bd4654bfa392b2:
-  https://github.com/pageman/isp-audit-construction
-Registry verification run over that package -- the registry's own public run: conclusion success, no error,
-  no warning:
-  https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773
-  Its editorial review arrived on 15 December 2026 at 04:59:19Z and rejected the package on
-  research-interest grounds; the registry does not register a review that identifies blocking problems,
-  and we did not register it, so it is not a registry entry either. We cite the run, not a permalink.
-Proof-checking service entries (eleven block estimates, each proved by the service in its own
-  environment; all eleven are listed in the paper's Table 5. A card page is addressed by the
-  platform's identifier for it, not by the name of the declaration):
-  https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
-
+Citable identifier and bundle: https://doi.org/10.5281/zenodo.25225409 (concept DOI
+https://doi.org/10.5281/zenodo.25176952); the PDF deposited here is byte-identical in versions
+10.5281/zenodo.25225409 and 10.5281/zenodo.25217583 (SHA-256
+ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617). Mirror (checkers, manifests, ledgers,
+logs, our own Lean, the paper's source): https://github.com/pageman/formalization-audit-isp
+Registry packages (our own propositions, not the audited theorem):
+https://github.com/pageman/isp-audit-palomar at commit 96aacc76a6d683534762c29065c3b1885152d540, and
+https://github.com/pageman/isp-audit-construction at commit 9488ea75bd112817be5f36e969bd4654bfa392b2.
+Neither is a registry entry: the editorial reviews found blocking problems, such reviews are not registered,
+and we did not register them. The registry's own public runs over both packages concluded success, with no
+error and no warning: https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 and
+https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773
+Proof-checking service copy (eleven block estimates, each proved in the service's own environment; the
+paper's Table 5 lists the records):
+https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
 Manuscript-to-proof map: every converted step is anchored to a declaration name and a file:line in the
-audited artefact at commit <40-char SHA>; the anchors are verified by the accompanying checker, which needs
-no proof assistant. The checker requires the cited line to declare the symbol, requires each paper reference
-to be a literal quotation lying inside the claimed section of the paper, runs six negative controls (each of
-which must fire) and a subset sweep (every row load-bearing).
-
-Priority. This deposit reports on a method and on two worked examples: a public formalization published by
-Anthropic, and a second that extends it. It asserts nothing about the truth of either audited theorem; the
-priority of those results belongs to their authors, whose own announcements are separate from this note.
-Priority in this field attaches to the checkable record rather than to the announcement, and this deposit is
-meant to sit on the checkable side of that line: every claim it makes ships with a checker that can fail, with
-negative controls that must fire, so that a reader can reach its conclusions without trusting the authors.
-```
+audited artefact, at commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b (Anthropic's formalization) or
+8412216e82c9f065ce9e0a5c9c1fd1cf2d9f6d03 (Mathur-Gupta's extension); the accompanying checker needs no proof
+assistant, requires the cited line to declare the symbol and each paper reference to be a literal quotation,
+runs six negative controls that must fire, and sweeps the table so that every row is load-bearing.
+This deposit reports a method and two worked examples; it asserts nothing about the truth of either audited
+theorem, and their priority belongs to their authors.```
 
 *The four lines above are the four roles the venue's rules distinguish: the formalization links point at the
 sanctioned hosts (Palomar, prove2.me); the GitHub and Zenodo lines are the versioned archive and mirror of

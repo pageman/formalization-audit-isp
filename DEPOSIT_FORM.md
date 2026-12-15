@@ -9,7 +9,7 @@ directory; the PDF is `method_paper.pdf` (32 pages, pdfLaTeX, exit 0, zero error
 | field | value |
 |---|---|
 | **Title** | *Auditing AI-generated Lean 4 formalizations: a layered method, applied to two claimed counterexamples to the invariant subspace problem* (superseded values are kept in `DEPOSIT_FRONT_MATTER.md` §1) |
-| **Abstract** | the abstract of `method_paper.tex`, verbatim (293 words; a 197-word fallback is in `DEPOSIT_FRONT_MATTER.md`) |
+| **Abstract** | the abstract of `method_paper.tex`, rendered as plain text (369 words; a 355-word condensation and a 225-word fallback are in `DEPOSIT_FRONT_MATTER.md`) |
 | **Subject classification** | primary `math.FA` (functional analysis, operator theory); secondary `cs.LO` (formal verification), `math.LO` |
 | **Keywords** | formalization audit; Lean 4; AI-generated mathematics; verification methodology; concordance checking; Lamport conversion; invariant subspace problem; operator theory |
 | **Contributors** | **Paul Pajo** — sole author, *Independent Researcher*, ORCID `0000-0002-0044-3114`,
@@ -18,46 +18,36 @@ directory; the PDF is `method_paper.pdf` (32 pages, pdfLaTeX, exit 0, zero error
   linked to `0000-0002-0044-3114` — the same iD the paper prints |
 | **Licence** | CC BY-SA 4.0 (our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact) |
 | **TeX source** | `method_paper.tex` — the two-artefact method paper (32 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes); no `.sty`, no `.aux`, no `.log` and no `.pdf` in the upload |
-| **Author comments** | the link block below |
+| **Author comments** | the block below, which is what was deposited |
 | **Disclosure labels** | "Primarily AI-generated text" + "Human understanding: all parts" |
 
-### Author comments (the link block)
+### Author comments (the block that was deposited, 1989 characters; the venue caps the field at 2,000)
 
 The venue's own deposits put DOIs, repository links and a manuscript-to-proof map in this field; ours:
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25198446
-  (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
-  10.5281/zenodo.25176953)
-Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
-  Lean, and the paper's source):
-  https://github.com/pageman/formalization-audit-isp
-Registry package (our own audit propositions, not the audited theorem), at the submitted commit
-  96aacc76a6d683534762c29065c3b1885152d540:
-  https://github.com/pageman/isp-audit-palomar
-Registry verification run -- the registry's own public run over that package (Comparator, Lean's kernel,
-  a second independent checker, an advisory kernel): conclusion success, no error, no warning:
-  https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554
-  There is no registry entry for this package: the registry's editorial review identified blocking
-  problems, the registry does not register such a review, and we did not register it. We cite the run,
-  not a permalink.
-Proof-checking service entries (eleven block estimates, each proved by the service in its own
-  environment; all eleven are listed in the paper's Table 5. A card page is addressed by the
-  platform's identifier for it, not by the name of the declaration):
-  https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
-
-Manuscript-to-proof map (Table 1 of the PDF): every converted step is anchored to a declaration
-name and a file:line in the audited artefact at commit <40-char SHA>; the anchors are verified by
-the accompanying checker, which needs no proof assistant. The hardened checker requires the
-cited line to *declare* the symbol, requires each paper reference to be a literal quote lying
-inside the claimed section of paper.tex, runs six negative controls (each of which must fire)
-and a subset sweep (every row load-bearing). The first pilot checker's paper test was vacuous —
-it searched for bare digits — so its "82 checks, 0 failures" certified the anchors and citations
-only; the corrected table and checker are the ones deposited.
-
-This deposit is a verification note on a public artefact. It asserts nothing about the truth of
-the audited theorem; the priority of that result belongs to its authors.
-```
+Citable identifier and bundle: https://doi.org/10.5281/zenodo.25225409 (concept DOI
+https://doi.org/10.5281/zenodo.25176952); the PDF deposited here is byte-identical in versions
+10.5281/zenodo.25225409 and 10.5281/zenodo.25217583 (SHA-256
+ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617). Mirror (checkers, manifests, ledgers,
+logs, our own Lean, the paper's source): https://github.com/pageman/formalization-audit-isp
+Registry packages (our own propositions, not the audited theorem):
+https://github.com/pageman/isp-audit-palomar at commit 96aacc76a6d683534762c29065c3b1885152d540, and
+https://github.com/pageman/isp-audit-construction at commit 9488ea75bd112817be5f36e969bd4654bfa392b2.
+Neither is a registry entry: the editorial reviews found blocking problems, such reviews are not registered,
+and we did not register them. The registry's own public runs over both packages concluded success, with no
+error and no warning: https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 and
+https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773
+Proof-checking service copy (eleven block estimates, each proved in the service's own environment; the
+paper's Table 5 lists the records):
+https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
+Manuscript-to-proof map: every converted step is anchored to a declaration name and a file:line in the
+audited artefact, at commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b (Anthropic's formalization) or
+8412216e82c9f065ce9e0a5c9c1fd1cf2d9f6d03 (Mathur-Gupta's extension); the accompanying checker needs no proof
+assistant, requires the cited line to declare the symbol and each paper reference to be a literal quotation,
+runs six negative controls that must fire, and sweeps the table so that every row is load-bearing.
+This deposit reports a method and two worked examples; it asserts nothing about the truth of either audited
+theorem, and their priority belongs to their authors.```
 
 ### Supplementary material (the AI-use slot)
 
