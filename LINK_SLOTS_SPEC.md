@@ -149,9 +149,11 @@ must not cite one.** The remedy was a strengthened package and a fresh submissio
 `https://github.com/pageman/isp-audit-construction`, states seventeen propositions about the audited construction
 itself, in four groups, and was submitted on 15 December 2026 (submission `jlqe28bfvio4`) at the commit
 `9488ea75bd112817be5f36e969bd4654bfa392b2`, after its own preflight passed. The registry's own verification run
-**49435376773** completed with conclusion `success`, and the submission is at the stage the registry calls
-`awaiting-review`. Its editorial review is private until a submission is registered, and registration is the
-submitter's decision, so no permalink exists for it either and the paper cites its run.
+**49435376773** completed with conclusion `success`. Its editorial review arrived on 15 December 2026 at
+04:59:19Z and **rejected the package on research-interest grounds**: the checked estimates leave the
+construction-specific questions open, and the review names what a stronger package would have to derive. The
+registry does not register a review that identifies blocking problems, and we have not registered it, so no
+permalink exists for it either and the paper cites its run.
 
 What the corrected `formalization.yaml` now says — it was changed in a commit *after* the submitted one,
 so the verified artefact is untouched — is that the ten propositions are the audit's own cards, that they are not

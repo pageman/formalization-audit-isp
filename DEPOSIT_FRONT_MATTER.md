@@ -84,11 +84,12 @@ the paper. We claim nothing about the truth of either audited theorem.
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25217583
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25225409
   (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
-  10.5281/zenodo.25176953). The manuscript PDF deposited with this work is the one in version
-  10.5281/zenodo.25217583, and the version DOI the manuscript itself prints is the one of the
-  record that carries that PDF.
+  10.5281/zenodo.25176953). The manuscript PDF deposited with this work is byte-identical in
+  version 10.5281/zenodo.25225409 and in version 10.5281/zenodo.25217583 (SHA-256
+  ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617), and the version DOI the
+  manuscript itself prints is the one of the record that carries that PDF.
 Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
   Lean, and the paper's source):
   https://github.com/pageman/formalization-audit-isp
@@ -107,8 +108,9 @@ Second registry package (seventeen propositions about the audited construction i
 Registry verification run over that package -- the registry's own public run: conclusion success, no error,
   no warning:
   https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773
-  It is not a registry entry either: registration is the submitter's decision, and we did not register it.
-  We cite the run, not a permalink.
+  Its editorial review arrived on 15 December 2026 at 04:59:19Z and rejected the package on
+  research-interest grounds; the registry does not register a review that identifies blocking problems,
+  and we did not register it, so it is not a registry entry either. We cite the run, not a permalink.
 Proof-checking service entries (eleven block estimates, each proved by the service in its own
   environment; all eleven are listed in the paper's Table 5. A card page is addressed by the
   platform's identifier for it, not by the name of the declaration):

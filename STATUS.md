@@ -44,11 +44,11 @@ nowhere in it), and its three claims resolve as follows.
 | what | where | state |
 |---|---|---|
 | the audit bundle | https://github.com/pageman/formalization-audit-isp | public; the mirror grows, the audited artefacts' commits do not move |
-| the citable archive | Zenodo [10.5281/zenodo.25217583](https://doi.org/10.5281/zenodo.25217583) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684`, `10.5281/zenodo.25198446`, `10.5281/zenodo.25208043`, `10.5281/zenodo.25210364`, `10.5281/zenodo.25211435` and `10.5281/zenodo.25213525`) | public, v1.0.7 |
+| the citable archive | Zenodo [10.5281/zenodo.25225409](https://doi.org/10.5281/zenodo.25225409) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684`, `10.5281/zenodo.25198446`, `10.5281/zenodo.25208043`, `10.5281/zenodo.25210364`, `10.5281/zenodo.25211435`, `10.5281/zenodo.25213525` and `10.5281/zenodo.25217583`) | public, v1.0.8 |
 | the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
 | the Palomar package | https://github.com/pageman/isp-audit-palomar, submitted commit `96aacc76a6d683534762c29065c3b1885152d540` | public; **verified, reviewed, not registered** |
 | the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | public; conclusion `success`, no error, no warning |
-| the second Palomar package | https://github.com/pageman/isp-audit-construction, submitted commit `9488ea75bd112817be5f36e969bd4654bfa392b2` | public; **submitted 15 December 2026, verified, awaiting the editorial review, not registered** |
+| the second Palomar package | https://github.com/pageman/isp-audit-construction, submitted commit `9488ea75bd112817be5f36e969bd4654bfa392b2` | public; **submitted 15 December 2026, verified, reviewed the same day and rejected on research-interest grounds, not registered** |
 | the registry's run over the second package | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773 | public; conclusion `success`, no error, no warning |
 | the prove2.me cards | https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b, and ten sibling pages | public; all eleven carry the status `Proved`; a page is addressed by the card's identifier, not by the name of the declaration |
 | the hexagonmath.org deposit | — | **not submitted** — needs the ORCID sign-in and the author's upload |
@@ -151,7 +151,7 @@ The registry **does not register** a review that identifies blocking problems, a
 was therefore not registered: there is no entry, no permalink and no badge. What is public is the verification run,
 and what the paper reports is the review's substance, including the comment that went against us.
 
-## 4a. The second package — SUBMITTED 15 DECEMBER 2026, VERIFIED, AWAITING THE EDITORIAL REVIEW
+## 4a. The second package — SUBMITTED 15 DECEMBER 2026, VERIFIED, REVIEWED AND REJECTED ON RESEARCH-INTEREST GROUNDS
 
 Repository: **https://github.com/pageman/isp-audit-construction** (public, created 2026-12-15).
 
@@ -160,8 +160,15 @@ Repository: **https://github.com/pageman/isp-audit-construction** (public, creat
   audited paper's operator and the audited construction's operator. Both modules import Mathlib only.
 * Submitted with @B@authorization_relationship: maintainer@B@ (submission @B@jlqe28bfvio4@B@) at the commit
   @B@9488ea75bd112817be5f36e969bd4654bfa392b2@B@; the registry's own verification run **49435376773**
-  completed with conclusion @B@success@B@, and the submission is at the stage the registry calls
-  @B@awaiting-review@B@.
+  completed with conclusion @B@success@B@.
+* Its editorial review arrived on 15 December 2026 at 04:59:19Z --- the renderability check passed at 04:57:53Z,
+  the review ran from 04:57:54Z to 04:59:24Z --- and **rejected the package on research-interest grounds**: the
+  review reports that the checked estimates leave the construction-specific questions open, and each of its four
+  comments names what a stronger package would have to derive rather than assume --- the composed square-sum
+  bound for the Fibers step, the availability of the stronger dimension bound for the Reach step, the
+  convergence of the limit sequence, and the identification of the limit operator. The verdict rests on the
+  research-interest check, so the metadata, statement-alignment, definition-fidelity and proof-account checks
+  were not run.
 * Its preflight --- Palomar's own reusable workflow, @B@mode: full@B@ --- passed at the same commit, run
   **49434424757**, but only after the metadata was corrected. The registry's verifier requires exactly
   one declared origin: an original result needs an @B@original-proof@B@ source with every relationship
@@ -171,8 +178,10 @@ Repository: **https://github.com/pageman/isp-audit-construction** (public, creat
   adapts, or independently-proves relationship@B@. The corrected file records the seventeen propositions
   themselves as an @B@original-proof@B@ source and moves the first package into
   @B@related_formalizations@B@.
-* The editorial review is private until a submission is registered, and registration is the submitter's
-  decision: **we have not registered it**, so there is no permalink and the paper cites the run.
+* The registry does not register a review that identifies blocking problems, and there is no route of appeal:
+  **we have not registered it**, and this one is not registrable, so there is no permalink and the paper cites
+  the run. The review's substance is not public either; the paper's §9 reports what the first review said, and
+  this one is recorded here and in the human runbook.
 
 ---
 

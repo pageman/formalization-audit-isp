@@ -139,8 +139,9 @@ commits (`isDerivedFrom`).
    `9488ea75bd112817be5f36e969bd4654bfa392b2` of `pageman/isp-audit-construction`. Its own preflight
    (Palomar's reusable workflow, `mode: full`) passed first, after the metadata was corrected to declare an
    original result; the registry's own verification run **49435376773** then completed with conclusion
-   `success`. The submission is at the stage the registry calls `awaiting-review`; the editorial review
-   is private until a submission is registered, and registration is the submitter's decision. We have not
+   `success`. Its editorial review arrived on 15 December 2026 at 04:59:19Z and **rejected the package on
+   research-interest grounds**, naming four specific things a stronger package would have to derive rather
+   than assume. The registry does not register a review that identifies blocking problems, and we have not
    registered it, so the second package is cited by its repository and its run, not by a permalink.
 
 **There is no permalink, no badge and no registry entry for either package, and the paper does not cite one.**
@@ -291,7 +292,7 @@ covered by the approval you gave for the Anthropic one, so it waits for you.
 | the preflight workflow | `.github/workflows/palomar-preflight.yml` | DONE (pushed with a classic PAT) |
 | the mechanical preflight | Palomar's reusable workflow at `e54accd4d2753bddebc7a485cad6df5` | DONE — `status: pass`, no errors, no warnings |
 | the intake | five steps, six calls | DONE — submission `k7mx6ujf6tr7`; the temporary tag and the secret gist are both deleted |
-| the editorial review | private to the access token | DONE — **rejected**, five comments, `blocking_problems_identified: true` |
+| the editorial review | private to the access token | DONE — **rejected**, five comments, `blocking_problems_identified: true` || the second package's editorial review | private to the access token | DONE — **rejected** on research-interest grounds, four comments, 2026-12-15T04:59:19Z; not registrable |
 | the registration | `POST /register` | **REFUSED** — the registry does not register a review that identifies blocking problems |
 
 What is public is the verification run

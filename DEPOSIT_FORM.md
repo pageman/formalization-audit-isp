@@ -131,19 +131,23 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25217583`
-   (https://doi.org/10.5281/zenodo.25217583), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
+1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25225409`
+   (https://doi.org/10.5281/zenodo.25225409), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
    Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
    preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
-   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.7`, and the mirror and the two
-   audited commits recorded as related identifiers. The manuscript in `v1.0.7` is the manuscript of `v1.0.6` with a third section added: the audited construction
+   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.8`, and the mirror and the two
+   audited commits recorded as related identifiers. The manuscript PDF is byte-identical in `v1.0.8` and in
+   `v1.0.7` (SHA-256 `ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617`): `v1.0.8` differs
+   from `v1.0.7` only in the bundle's own documents, which recorded the second registry package as awaiting its
+   editorial review after that review had already arrived and rejected the package. The manuscript itself is
+   the one of `v1.0.7` --- the manuscript of `v1.0.6` with a third section added: the audited construction
    modelled --- its sign-string family, its fibre retraction, its dimension recursion and its limit sequence ---
    and the seventeen consequences that model yields, in four groups, each stated as a proposition with a
    Lamport-style proof and each linked to its formal proof in the second registry package. The earlier versions
    `10.5281/zenodo.25176953` (`v1.0.0`), `10.5281/zenodo.25197684` (`v1.0.1`),
    `10.5281/zenodo.25198446` (`v1.0.2`), `10.5281/zenodo.25208043` (`v1.0.3`),
-   `10.5281/zenodo.25210364` (`v1.0.4`), `10.5281/zenodo.25211435` (`v1.0.5`) and
-   `10.5281/zenodo.25213525` (`v1.0.6`) stay public with their own DOIs.
+   `10.5281/zenodo.25210364` (`v1.0.4`), `10.5281/zenodo.25211435` (`v1.0.5`),
+   `10.5281/zenodo.25213525` (`v1.0.6`) and `10.5281/zenodo.25217583` (`v1.0.7`) stay public with their own DOIs.
 2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the
    bundle, our own Lean, the prove2.me payload and the platform record.
 3. **The Palomar slot — filled with what exists, and there is no permalink.** The registry's own verification run
@@ -158,8 +162,11 @@ Every link slot now carries something that exists. One thing cannot exist, and t
    `https://github.com/pageman/isp-audit-construction` at the commit
    `9488ea75bd112817be5f36e969bd4654bfa392b2`, and it was submitted to the registry on 15 December 2026
    (submission `jlqe28bfvio4`); the registry's own verification run over that commit is public (run
-   `49435376773`, conclusion `success`). It is not a registry entry either: registration is the submitter's
-   decision, and we have not registered it, so there is no permalink to cite. The first package is left exactly as
+   `49435376773`, conclusion `success`). Its editorial review arrived the same day, at 04:59:19Z, and
+   **rejected it on research-interest grounds** --- the checked estimates leave the construction-specific
+   questions open, and each of the review's four comments names what a stronger package would have to
+   derive rather than assume. The registry does not register a review that identifies blocking problems,
+   and we have not registered it, so there is no permalink to cite. The first package is left exactly as
    the registry judged it.
 4. **The prove2.me slot — filled.** Eleven theorem pages, each carrying the platform's status `Proved`, verified at
    the platform's API rather than by their page status (that site returns HTTP 200 for every URL, including slugs

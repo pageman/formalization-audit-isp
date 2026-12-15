@@ -44,7 +44,7 @@ it does not certify.
 | the citable archive | https://doi.org/10.5281/zenodo.25217583 | the frozen copy of the bundle, with the manuscript's source and PDF |
 | the registry package | https://github.com/pageman/isp-audit-palomar | the Challenge/Solution pair of ten of our own propositions, the Comparator configuration and the self-report |
 | the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | the registry's own public run over that package: conclusion `success`, no error, no warning |
-| the second registry package | https://github.com/pageman/isp-audit-construction | the Challenge/Solution pair of seventeen construction-level propositions, the Comparator configuration and the self-report; submitted to the registry on 15 December 2026 |
+| the second registry package | https://github.com/pageman/isp-audit-construction | the Challenge/Solution pair of seventeen construction-level propositions, the Comparator configuration and the self-report; submitted to the registry on 15 December 2026 and reviewed the same day --- **rejected** on research-interest grounds |
 | the registry's run over the second package | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773 | the registry's own public run over that package: conclusion `success`, no error, no warning |
 | the platform copies | https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b and ten sibling pages | eleven machine-checked block estimates, each carrying the status `Proved` |
 
@@ -53,9 +53,12 @@ blocking problems, the registry does not register a review that does, and there 
 permalink and no badge, and the paper cites the verification run instead. The review's substance is reported in the
 paper's section 6, including the one comment that found an error in our own metadata, which was corrected in a
 commit after the submitted one. The second package --- seventeen propositions about the audited construction
-itself, written to answer that review --- was submitted on 15 December 2026 and verified by the registry's own run;
-it sits at the stage the registry calls `awaiting-review`, and since registration is the submitter's decision
-and we have not registered it, it too is cited by its run and not by a permalink.
+itself, written to answer that review --- was submitted on 15 December 2026 and verified by the registry's own run.
+Its editorial review arrived the same day, at 04:59:19Z, and **rejected it on research-interest grounds**: the
+checked estimates leave the construction-specific questions open, and each of the review's four comments names
+what a stronger package would have to derive rather than assume. The registry does not register a review that
+identifies blocking problems, and we have not registered it, so this package too is cited by its run and not by
+a permalink.
 
 ## The two audited artefacts
 
