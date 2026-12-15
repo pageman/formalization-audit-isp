@@ -96,6 +96,9 @@ a claim about the truth of either audited theorem.
 
 ## Licence
 
-Our own material is CC BY-SA 4.0. If the ported copy of the first artefact's modules is added later, it will carry
+Our own material is CC BY-SA 4.0 where the Hexagon deposit distributes it and CC BY-NC-SA 4.0 in the citable bundle
+published at Zenodo: the repository's licence list offers no non-commercial share-alike option, so the deposit
+keeps CC BY-SA 4.0, and the bundle at Zenodo carries the non-commercial share-alike licence. Where the two
+differ, the more restrictive terms apply to material taken from the bundle. If the ported copy of the first artefact's modules is added later, it will carry
 that project's own `LICENSE` and `NOTICE` verbatim, including the credits for the Mathlib-derived proofs it
 tracks; it keeps Apache-2.0 and is not relicensed. See `venue/README.md` for the file-by-file listing.

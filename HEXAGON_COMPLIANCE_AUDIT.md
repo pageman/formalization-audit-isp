@@ -95,9 +95,9 @@ cited in the bibliography by commit, which is a citation of prior work, and neit
 
 | artefact | size | sha256 |
 |---|---|---|
-| `venue/hexagon_upload_1_source.zip` (3 entries: the paper's source, the deposit readme, the licence and attribution notice) | 0.03 MiB zipped / 0.10 MiB expanded | `583f3aa6dfd4355ff3787e9968a5738ee902ad48184deffd98b0c5ae6b0e6c51` |
-| `venue/hexagon_upload_2_ai_use.zip` (10 entries: the AI-use record, the two referee reports, the session review, the execution records, the logs) | 0.09 MiB zipped / 0.24 MiB expanded | `7ba32849c486aa7d0b294a56869f2c3de76f89dabf6ae6983736f9da498a612b` |
-| `method_paper.pdf` | 32 pages, 517500 bytes | rebuilt after every change above |
+| `venue/hexagon_upload_1_source.zip` (3 entries: the paper's source, the deposit readme, the licence and attribution notice) | 0.03 MiB zipped / 0.10 MiB expanded | `6372e0da56e00c280b5394512e582ce1ff4fbc0c8c9cb0df587ec29ca4408545` |
+| `venue/hexagon_upload_2_ai_use.zip` (10 entries: the AI-use record, the two referee reports, the session review, the execution records, the logs) | 0.09 MiB zipped / 0.24 MiB expanded | `94f27cc5dcca1dbf882548e8df6773acc14a174aece941e34c07bf810e0fb6e5` |
+| `method_paper.pdf` | 32 pages, 519643 bytes, sha256 `7176ab70c56381d065e21cf0848d96aceab1eade5548056ee6ed533e96603f0e` | rebuilt after every change above |
 
 The uploads are derived artefacts: their hashes change whenever the manuscript changes, so they are not
 carried in the SHA-256 integrity baseline; the baseline covers the sources they are built from, and the

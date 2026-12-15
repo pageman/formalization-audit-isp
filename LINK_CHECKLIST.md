@@ -208,7 +208,7 @@ Checklist before the call:
 | pdfLaTeX sources only | yes — `method_paper.tex` compiles with plain `pdflatex` |
 | **no Lean source in the submission** | the PDF contains declaration *names* and `file:line` pointers only; the Lean stays in the mirror (steps 1–2) |
 | ORCID-linked human contributor | step 0 |
-| AI-disclosure labels | the front matter sets *Primarily AI-generated text* plus *Human understanding: all parts*; keep them |
+| AI-disclosure labels | the front matter sets *Primarily AI-generated text* plus *Human understanding: some parts*; keep them |
 | acceptance is not a judgment of correctness | nothing in the deposit depends on the venue judging the mathematics |
 
 Then paste the Author-comments block (step 5) into the venue's form and submit.

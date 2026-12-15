@@ -9,9 +9,9 @@ accompanied by the curated record listed below.
 The analysis, the scripts, the checkers, the ledgers and the text of the paper were produced by AI systems
 working under human supervision: **MiniMax (M3)**, the model that ran the session in which the work was done,
 and **Google's Gemini (Neon)**. The human in the loop set the scope, decided what would count as
-evidence, reviewed every claim before it entered the paper, checked the anchors against the artefacts,
+evidence, reviewed the claims before they entered the paper, checked the anchors against the artefacts,
 and approved the deposit. The paper's own disclosure section states the labels: *Primarily AI-generated
-text*; human understanding: all parts of the mathematics and the technical claims.
+text*; human understanding: some parts of the mathematics and the technical claims.
 
 What the AI system did, in the order the work was done:
 

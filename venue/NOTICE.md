@@ -3,8 +3,11 @@
 ## This work
 
 Copyright (c) 2026 Paul Pajo. Distributed under the Creative Commons Attribution-ShareAlike 4.0
-International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ . The
-repository keeps copyright; the licence chosen at deposit is this one.
+International licence for this deposit (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ .
+The repository keeps copyright; the licence chosen at deposit is this one. The same material in the citable
+bundle published at Zenodo is distributed under CC BY-NC-SA 4.0
+(https://creativecommons.org/licenses/by-nc-sa/4.0/), because the repository offers no non-commercial
+share-alike option; where the two differ, the more restrictive terms apply to material taken from the bundle.
 
 ## Third-party material
 

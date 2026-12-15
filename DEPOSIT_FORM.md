@@ -16,38 +16,21 @@ directory; the PDF is `method_paper.pdf` (32 pages, pdfLaTeX, exit 0, zero error
   `paulamerigo.pajojr@benilde.edu.ph`. One human contributor, ORCID-linked; *AI systems cannot be contributors* |
 | **Hexagon account** | `pageman`. The venue takes the ORCID from the ORCID sign-in, so the account must be
   linked to `0000-0002-0044-3114` — the same iD the paper prints |
-| **Licence** | CC BY-SA 4.0 (our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact) |
+| **Licence** | CC BY-SA 4.0 for this deposit: the venue's licence list offers no non-commercial share-alike option, so the deposit keeps CC BY-SA 4.0. The citable bundle published at Zenodo carries CC BY-NC-SA 4.0 for our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact |
 | **TeX source** | `method_paper.tex` — the two-artefact method paper (32 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes); no `.sty`, no `.aux`, no `.log` and no `.pdf` in the upload |
 | **Author comments** | the block below, which is what was deposited |
-| **Disclosure labels** | "Primarily AI-generated text" + "Human understanding: all parts" |
+| **Disclosure labels** | "Primarily AI-generated text" + "Human understanding: some parts" — the first version of this deposit carried "all parts"; the revision changes the label |
 
-### Author comments (the block that was deposited, 1989 characters; the venue caps the field at 2,000)
+### Author comments (the block for the revision, 1993 characters; the venue caps the field at 2,000)
 
 The venue's own deposits put DOIs, repository links and a manuscript-to-proof map in this field; ours:
 
 ```
-Citable identifier and bundle: https://doi.org/10.5281/zenodo.25225409 (concept DOI
-https://doi.org/10.5281/zenodo.25176952); the PDF deposited here is byte-identical in versions
-10.5281/zenodo.25225409 and 10.5281/zenodo.25217583 (SHA-256
-ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617). Mirror (checkers, manifests, ledgers,
-logs, our own Lean, the paper's source): https://github.com/pageman/formalization-audit-isp
-Registry packages (our own propositions, not the audited theorem):
-https://github.com/pageman/isp-audit-palomar at commit 96aacc76a6d683534762c29065c3b1885152d540, and
-https://github.com/pageman/isp-audit-construction at commit 9488ea75bd112817be5f36e969bd4654bfa392b2.
-Neither is a registry entry: the editorial reviews found blocking problems, such reviews are not registered,
-and we did not register them. The registry's own public runs over both packages concluded success, with no
-error and no warning: https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 and
-https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773
-Proof-checking service copy (eleven block estimates, each proved in the service's own environment; the
-paper's Table 5 lists the records):
-https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
-Manuscript-to-proof map: every converted step is anchored to a declaration name and a file:line in the
-audited artefact, at commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b (Anthropic's formalization) or
-8412216e82c9f065ce9e0a5c9c1fd1cf2d9f6d03 (Mathur-Gupta's extension); the accompanying checker needs no proof
-assistant, requires the cited line to declare the symbol and each paper reference to be a literal quotation,
-runs six negative controls that must fire, and sweeps the table so that every row is load-bearing.
-This deposit reports a method and two worked examples; it asserts nothing about the truth of either audited
-theorem, and their priority belongs to their authors.```
+Citable identifier and bundle: https://doi.org/10.5281/zenodo.25176952 (concept DOI; the bundle version carrying this PDF is identified by its SHA-256). PDF deposited here: SHA-256 7176ab70c56381d065e21cf0848d96aceab1eade5548056ee6ed533e96603f0e. The earlier bundle version 10.5281/zenodo.25243355 carries the previous PDF (SHA-256 ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617); they differ in one sentence: the human-understanding disclosure, all parts then, some parts now. Mirror (checkers, manifests, ledgers, logs, our Lean, the paper's source): https://github.com/pageman/formalization-audit-isp
+Registry packages (our own propositions, not the audited theorem): pageman/isp-audit-palomar at 96aacc76a6d683534762c29065c3b1885152d540, pageman/isp-audit-construction at 9488ea75bd112817be5f36e969bd4654bfa392b2. Neither is a registry entry: the editorial reviews found blocking problems, such reviews are not registered, and we did not register them. The registry's own runs over both concluded success, no error, no warning: 49241657554 and 49435376773 of github.com/PalomarRegistry/PalomarSubmission. Third package under editorial review: pageman/isp-audit-construction-2 at c61a7c93f0e58d425188653ea16ead5ac0768d4c, run 49571709435 (success, no error, no warning); not a registry entry.
+Proof-checking service copy (eleven block estimates, each proved in the service; Table 5 lists them): https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b
+Manuscript-to-proof map: every converted step is anchored to a declaration name and a file:line in the audited artefact, at commit 6bb031d7ecd6f25331359cd20e5d4333f389da9b (Anthropic's formalization) or 8412216e82c9f065ce9e0a5c9c1fd1cf2d9f6d03 (Mathur-Gupta's extension); the checker needs no proof assistant and runs six negative controls that must fire.
+This deposit reports a method and two worked examples; it asserts nothing about the truth of either audited theorem; their priority belongs to their authors.```
 
 ### Supplementary material (the AI-use slot)
 
@@ -137,7 +120,16 @@ Every link slot now carries something that exists. One thing cannot exist, and t
    `10.5281/zenodo.25176953` (`v1.0.0`), `10.5281/zenodo.25197684` (`v1.0.1`),
    `10.5281/zenodo.25198446` (`v1.0.2`), `10.5281/zenodo.25208043` (`v1.0.3`),
    `10.5281/zenodo.25210364` (`v1.0.4`), `10.5281/zenodo.25211435` (`v1.0.5`),
-   `10.5281/zenodo.25213525` (`v1.0.6`) and `10.5281/zenodo.25217583` (`v1.0.7`) stay public with their own DOIs.
+   `10.5281/zenodo.25213525` (`v1.0.6`), `10.5281/zenodo.25217583` (`v1.0.7`),
+   `10.5281/zenodo.25225409` (`v1.0.8`) and `10.5281/zenodo.25243355` (`v1.0.9`) stay public with
+   their own DOIs.
+
+**Revised (2026-12-16).** The bundle version that carries the PDF deposited with the revision
+is identified by that PDF's SHA-256, `7176ab70c56381d065e21cf0848d96aceab1eade5548056ee6ed533e96603f0e`.
+It is published under **CC BY-NC-SA 4.0** for our own material, while the 15 December version
+`10.5281/zenodo.25243355` stays published under CC BY-SA 4.0 with the previous PDF
+(`ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617`); the deposit itself remains
+CC BY-SA 4.0, because the venue's licence list has no non-commercial share-alike option.
 2. **The public mirror — filled.** `https://github.com/pageman/formalization-audit-isp`, public, carrying the
    bundle, our own Lean, the prove2.me payload and the platform record.
 3. **The Palomar slot — filled with what exists, and there is no permalink.** The registry's own verification run

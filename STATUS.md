@@ -293,18 +293,20 @@ at 2026-12-15 10:25:06 UTC through the submission API, with the ORCID-bound bear
 The draft was `1c8418a4-21a5-4a5e-ba3a-8220915ab98a`; the receipt's source-tree digest is
 `897ba41698289eb3b851b65cf02877f0c3ec448bc9f9246aa02ad248a9abfdfe`. The venue's own screen
 job and its compile job both completed with no error; the compile produced a 32-page PDF
-(pdfLaTeX, 0 LaTeX errors). The deposit's status at the time of writing is `under_review`
-(a human moderator reads it; the venue's target is 48 hours, Monday to Friday), with
-`rejectionReasonCode: null`. The public page was not yet reachable when this was written:
-a deposit under review is not public.
+(pdfLaTeX, 0 LaTeX errors). The deposit's status is `published` (checked on 15 December 2026 at 12:01 UTC and
+after): the moderator cleared it, `rejectionReasonCode` is `null`, and the public page is live at
+<https://hexagonmath.org/2612.02338> - HTTP 200, with the title, the PDF and source links, the
+AI-use disclosure and the human-understanding tag. (When this paragraph was first written the
+deposit was under review and the public page was not yet reachable: a deposit under review is
+not public.)
 
 **What was deposited, and what the bundle now says.** The deposited abstract is the paper's
 own abstract, the `abstract` environment of `method_paper.tex` rendered as plain text (369
 words), extracted mechanically. The deposited author comments are the 1,989-character
-condensed block, printed in full in both of them, because the venue caps that field at 2,000
-characters; the bundle's front matter and deposit form now carry that same block and say
-its length, instead of presenting a 3,608-character link block to be pasted into a field
-that cannot hold it. The front matter's caption no longer claims that its 355-word
+condensed block (the revision's block is 1,993 characters), printed in full in both of them,
+because the venue caps that field at 2,000 characters; the bundle's front matter and deposit form
+carry that block and say its length, instead of presenting a 3,608-character link block to be
+pasted into a field that cannot hold it. The front matter's caption no longer claims that its 355-word
 condensation is the paper's abstract. The literal `<40-char SHA>` placeholder in the
 comments is replaced by the two real commits: `6bb031d7ecd6f25331359cd20e5d4333f389da9b`
 (artefact A) and `8412216e82c9f065ce9e0a5c9c1fd1cf2d9f6d03` (artefact B).
@@ -321,10 +323,58 @@ interface hypotheses. The Challenge compiles with one `sorry` per proposition an
 Solution with no `sorry` at all; the static checker passes and all twelve of its negative
 controls fire. The submitted commit is
 `c61a7c93f0e58d425188653ea16ead5ac0768d4c`; Palomar's own preflight workflow passed on it
-(run 49562526799). At the time of writing the registry's intake was answering
-"submission intake is temporarily unavailable", so the intake had not been made; the package
-is pushed and ready, and the review will follow the intake.
+(run 49562526799). The intake was made on 15 December 2026 at
+15:07 UTC, once the registry's intake endpoint came back: submission **p664t75ap7wq**, with
+the registry's own verification run 49571709435 over the package, and the submission in the
+`verifying` state at the time of writing. The package is not registered, and will not be
+registered unless a review comes back with no blocking problem and the author says so.
 
 **The D7.1 interface observation** was filed on the third party's own tracker on 15 December
 2026 at 10:28 UTC, as `DaidipyaMathur/ISP-LP` issue 1, after the deposit: it is an
 observation about the artefact's interface, nothing more.
+
+
+---
+
+## 10. The revision of the Hexagon deposit (15-16 December 2026)
+
+**Why it was not done in place.** The venue freezes a published version's metadata.
+PATCH /api/v1/submissions/{draftId} on the published draft answers **409**
+Draft metadata can no longer be changed; PUT answers 405; and the venue's own API
+documentation says *other API surfaces remain read-only* - the only post-publication write
+endpoints it documents are for the arXiv identifier, the formalization links and the catalog
+tags. The human-understanding attestation is not one of them. The venue's licence vocabulary is
+six values: HEX 1.0, HEX NOAI 1.0, CC BY 4.0, CC BY-SA 4.0, CC BY-NC-ND 4.0, CC0 1.0.
+There is no non-commercial share-alike option - the API rejects CC BY-NC-SA 4.0 with *Choose
+one of the available licenses* - so the deposit keeps **CC BY-SA 4.0**, and the non-commercial
+share-alike licence goes on the citable bundle at Zenodo, which does offer cc-by-nc-sa-4.0.
+That is the author's decision of 15 December 2026.
+
+**How the revision is made.** The venue documents
+POST /api/v1/submissions/{draftId}/revise - *create or resume a correction draft or a new
+published revision*. Called on the published draft it returned the revision draft
+b17cc08c-062e-49e1-977c-3d488bae8efc, carrying the work identifier 2612.02338 and every one
+of v1's files. In that draft the attestation was set to some (the venue's own vocabulary is
+all / some / none), the provenance sentence was aligned with it, the author-comments block
+was rewritten (1,993 characters, under the venue's 2,000 cap) and the source archive was
+re-expanded with method_paper.tex as the entry point. Nothing is committed: **v1 is untouched
+and stays public under its own attestation**, and the revision is a second version, not a rewrite.
+
+**What changed in the paper.** One sentence. The disclosure in section 8 now reads *human
+understanding: some parts of the mathematics and the technical claims* instead of *all parts*.
+The manuscript was recompiled with pdfLaTeX (3 passes; 32 pages; 0 errors, 0 undefined
+references, 0 overfull boxes). The PDF's SHA-256 is
+7176ab70c56381d065e21cf0848d96aceab1eade5548056ee6ed533e96603f0e; the earlier PDF's was
+ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617. The two differ in exactly
+that sentence.
+
+**The licence, in one place.** The deposit at the venue is under CC BY-SA 4.0; the citable
+bundle published at Zenodo is under CC BY-NC-SA 4.0 for our own material; the vendored Anthropic
+port keeps Apache-2.0 with its NOTICE intact. Where the deposit and the bundle differ, the
+more restrictive terms apply to material taken from the bundle. README.md, venue/NOTICE.md,
+DEPOSIT_FORM.md and DEPOSIT_FRONT_MATTER.md all say this, so that no document claims a
+licence for a copy it does not carry.
+
+**Status.** The revision draft is staged and uncommitted. The bundle's new version is published
+at Zenodo with the revised PDF; the revision is committed after 00:00 UTC on 16 December 2026,
+when the account's one-deposit-per-UTC-day allowance resets.
