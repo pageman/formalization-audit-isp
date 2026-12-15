@@ -17,7 +17,7 @@ it is a line inside the free-text Author comments, and it is the line everything
 
 **It is live.** `https://github.com/pageman/formalization-audit-isp`, created and filled on 2026-12-13
 through the GitHub connector, publicly readable without authentication. The bundle is pinned at
-`f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`, the posted issue body at `621294dae4168a3c5006b51706eb1db9471d6468`;
+The bundle was frozen at `f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`, the posted issue body at `621294dae4168a3c5006b51706eb1db9471d6468`;
 the mirror may grow, those two commits do not move. It holds the bundle and our
 own Lean (27 `.lean` files); the ported copy of artefact A's modules is deliberately not there yet and lands with
 their `LICENSE` and `NOTICE` when the port is finished.
@@ -82,15 +82,18 @@ mirror's release tag, and the two audited commits recorded as related identifier
 the **version DOI**; the concept DOI is the pointer for a later version and belongs in the paper's availability
 line.
 
-**Live as of 2026-12-15, 04:2x UTC.** **Version DOI `10.5281/zenodo.25213525`** (https://doi.org/10.5281/zenodo.25213525),
-concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25213525. Six earlier versions of the
+**Live as of 2026-12-15, 04:2x UTC.** **Version DOI `10.5281/zenodo.25217583`** (https://doi.org/10.5281/zenodo.25217583),
+concept DOI `10.5281/zenodo.25176952`, record at https://zenodo.org/records/25217583. Seven earlier versions of the
 same work stay public with their own DOIs: `10.5281/zenodo.25176953` (`v1.0.0`), which holds the manuscript before the
 public-record layer was added; `10.5281/zenodo.25197684` (`v1.0.1`), which carries the link layer but whose bundled
 integrity baseline was one edit behind two of its own files; `10.5281/zenodo.25198446` (`v1.0.2`); `10.5281/zenodo.25208043` (`v1.0.3`), whose manuscript carried the by-name
-card addresses; and `10.5281/zenodo.25210364` (`v1.0.4`), which corrected them to the identifiers the platform
-actually serves. Version `v1.0.6` is the one deposited: the manuscript of `v1.0.5` with a second section added --- the ten audit
-propositions of the audit's own cards, stated as propositions and lemmas with Lamport-style proofs, each linked
-to its formal proof in the bundle and in the registry package --- with a bundle archive whose own baseline verifies
+card addresses; `10.5281/zenodo.25210364` (`v1.0.4`), which corrected them to the identifiers the platform
+actually serves; `10.5281/zenodo.25211435` (`v1.0.5`), which added the eleven block estimates as propositions
+and lemmas; and `10.5281/zenodo.25213525` (`v1.0.6`), which added the ten audit propositions as a second section.
+Version `v1.0.7` is the one deposited: the manuscript of `v1.0.6` with a third section added --- the audited
+construction modelled, and the seventeen consequences that model yields, in four groups, each stated as a
+proposition with a Lamport-style proof and each linked to its formal proof in the second registry package --- with a
+bundle archive whose own baseline verifies
 against every file it carries, and with the source upload reduced to the manuscript's source, its readme and its
 licence notice. All were
 uploaded through the REST API rather than the GitHub-integration
@@ -142,7 +145,13 @@ research note, and the metadata check found that our own source note called all 
 of them restates the audited artefact's own numerical bound and another restates the audited paper's own leaf.
 The registry **refuses to register** a review that identifies blocking problems, and there is no appeal route, so
 the submission was not registered. **There is no registry entry, no permalink and no badge for it, and the paper
-must not cite one.** The remedy is a strengthened package and a fresh submission; that is the author's decision.
+must not cite one.** The remedy was a strengthened package and a fresh submission, and it has been carried out: the second package,
+`https://github.com/pageman/isp-audit-construction`, states seventeen propositions about the audited construction
+itself, in four groups, and was submitted on 15 December 2026 (submission `jlqe28bfvio4`) at the commit
+`9488ea75bd112817be5f36e969bd4654bfa392b2`, after its own preflight passed. The registry's own verification run
+**49435376773** completed with conclusion `success`, and the submission is at the stage the registry calls
+`awaiting-review`. Its editorial review is private until a submission is registered, and registration is the
+submitter's decision, so no permalink exists for it either and the paper cites its run.
 
 What the corrected `formalization.yaml` now says — it was changed in a commit *after* the submitted one,
 so the verified artefact is untouched — is that the ten propositions are the audit's own cards, that they are not
@@ -298,7 +307,7 @@ Proof-checking service entries (eleven block estimates, each Proved by the servi
 ```
 
 Every line is now filled with something that exists. The Zenodo version DOI is
-`10.5281/zenodo.25213525`; the mirror is live; the Palomar package and the registry's own verification run are
+`10.5281/zenodo.25217583`; the mirror is live; the Palomar package and the registry's own verification run are
 public; and the prove2.me slot points at eleven theorem pages that the platform reports as `Proved`. **What is
 missing is the registry permalink, and it is missing because the registry refused to register the review**, not
 because nobody filled in a placeholder. The venue says contributors *may* link to formalizations, so nothing here

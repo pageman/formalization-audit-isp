@@ -29,10 +29,12 @@ environment, no package beyond the standard ones is required, and no font beyond
 
 | record | address | what it holds |
 |---|---|---|
-| the citable archive of this work | https://doi.org/10.5281/zenodo.25213525 | the frozen copy of the bundle: the checkers, the manifests, the cards, the ledgers, the logs, the manuscript's source and PDF, and the two upload archives as deposited |
+| the citable archive of this work | https://doi.org/10.5281/zenodo.25217583 | the frozen copy of the bundle: the checkers, the manifests, the cards, the ledgers, the logs, the manuscript's source and PDF, and the two upload archives as deposited |
 | the public mirror | https://github.com/pageman/formalization-audit-isp | the mutable home of the same files |
 | the eleven machine-checked cards | https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b and ten sibling pages | the eleven block estimates of the manuscript's section 4, each carrying the status PROVED, reached by the identifier the service assigns to the card |
 | the registry package | https://github.com/pageman/isp-audit-palomar | the audit's own ten propositions, stated in the library's own vocabulary, with their proofs |
+| the second registry package | https://github.com/pageman/isp-audit-construction | seventeen propositions about the audited construction itself, in four groups, with their proofs; submitted to the registry on 15 December 2026 |
+| the registry's run over the second package | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773 | the registry's own public run over that package: the Comparator, Lean's kernel, a second independent checker and an advisory kernel; the conclusion was success |
 | the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | the registry's own public run over that package: the Comparator, Lean's kernel, a second independent checker and an advisory kernel; the conclusion was success |
 | the artefact's own tracker | https://github.com/anthropics/formal-math/issues/80 | our statement-level observation on the audited development, posted under our own names |
 

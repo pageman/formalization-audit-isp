@@ -20,7 +20,8 @@
 \newcommand{\justcls}[1]{\textsc{#1}}
 \newcommand{\fpcard}[2]{\par\noindent{\small\emph{Formal proof (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
 \newcommand{\deffcard}[2]{\par\noindent{\small\emph{Published definition (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
-\newcommand{\acard}[2]{\par\noindent{\small\emph{Formal proof:} \texttt{#1}\par\noindent{\small audit bundle: \url{https://doi.org/10.5281/zenodo.25213525}, file \texttt{#2}; registry package: \url{https://github.com/pageman/isp-audit-palomar}\par}}}
+\newcommand{\acard}[2]{\par\noindent{\small\emph{Formal proof:} \texttt{#1}\par\noindent{\small audit bundle: \url{https://doi.org/10.5281/zenodo.25217583}, file \texttt{#2}; registry package: \url{https://github.com/pageman/isp-audit-palomar}\par}}}
+\newcommand{\cproof}[2]{\par\noindent{\small\emph{Formal proof:} \texttt{#1}\par\noindent{\small construction package: {\urlstyle{same}\url{https://github.com/pageman/isp-audit-construction}}\newline file \texttt{#2}\par}}}
 
 \title[Auditing two AI-generated Lean~4 artefacts]{Auditing AI-generated Lean~4 formalizations: a layered method,
 applied to two claimed counterexamples to the invariant subspace problem}
@@ -63,7 +64,10 @@ the code, whose output for the audited artefact's second section is printed here
 propositions and lemmas with Lamport-style proofs, each linked to the machine-checked proof of the same
 statement on an independent proof-checking service; and a disproof-target ledger states what a falsification probe would have to show for every
 load-bearing step. The same checker and the same claim scanner were run unchanged over both artefacts, with
-the controls firing on both. The method separates what the kernel certifies from what the papers state, and
+the controls firing on both. A second registry package, written after the first one's editorial review, models the
+audited construction itself --- the sign-string operators, the block-dimension bookkeeping and the limit
+sequence --- and draws seventeen consequences from its hypotheses, in four groups. The method separates what the
+kernel certifies from what the papers state, and
 finds in the second artefact a statement gap inherited from the first, a wording gap shared by both, and a
 third gap that has migrated from the code into the paper. We claim nothing about the truth of either audited
 theorem.
@@ -985,6 +989,265 @@ each one, and the registry package holds the same proofs in the form the registr
 own public run verifies them mechanically; the review that followed rejected the package, and
 Section~\ref{sec:repro} says what that means for what may be cited.
 
+
+\section{The audited construction, modelled, and four groups of consequences}
+\label{sec:construction}
+
+The registry's editorial review of the package of Section~\ref{sec:auditprops} did not accept it, and one of
+its comments was about what the package was about. The ten compared declarations establish scalar bounds and
+generic counterexamples; the review held, but did not establish a consequence for the audited construction
+substantial enough for a research note; and the witness the declarations instantiate, the reviewer observed,
+does not model the audited artefact's Lemma~3.2 in full and does not occur at the point of the audited proof
+where the bound is used. Section~\ref{sec:repro} records the verdict in full and what it means for what may be
+cited. This section is the answer we could give to that comment, and the answer is a second package: a model of
+the audited construction itself, hypothesis by hypothesis, and seventeen statements about what follows from those
+hypotheses. Nothing here is new mathematics; what is new is that the statements are about the construction.
+
+\subsection{The model}
+
+We model the construction, not the artefact's proof of it. Three objects carry the Fibers step, and they are the
+paper's own: the top level $E = K_N$, where $v$ lives; the middle level $F = K_n$, where the sign-string
+operators land and where $a$ lives; and the inclusion $\mathit{lift} : F \to^{L[\mathbb{C}]} E$ through which
+the paper applies the sign-string operators to $a$. The family $V : \mathrm{Fin}(2^k) \to (E
+\to^{L[\mathbb{C}]} F)$ is the family of sign-string operators $V^s$ of the paper,
+$V^s = V_{n+1}^{s_{n+1}} \cdots V_N^{s_N}$. Two hypotheses carry the step itself: the paper's inequality (3)
+applied level by level, $\sum_s \lVert V^s u \rVert^2 \le 2^k \lVert u \rVert^2$ for every $u \in E$; and
+the fixed-point property $V^s a = a$, which is what lets the step measure deviation from $a$ rather than from
+the origin. The fibre retraction $V^- : F \to^{L[\mathbb{C}]} F$ is the paper's $V^-_n$, read as an endomorphism
+of $K_n$ through the identification the paper makes; it has norm at most $\sqrt{2}$ and fixes $a$.
+
+The Reach step is modelled as bookkeeping rather than as linear algebra. The dimension $q\,n$ of the block at
+level $n$ is taken as data, together with the recursion the artefact's Lemma~3.2 concludes,
+$q\,(n+1) = q\,n \cdot (d\,n + 1)$, where $d\,n$ is the dimension the step consumes, and the base level
+has dimension one. We do not re-prove the artefact's correspondence between a block's rank and its dimension.
+The propositions below are about the recursion and about the inequalities the audited proof performs on it; the
+correspondence is recorded in the package's own fidelity table as a dependency the package takes rather than one
+it discharges, and saying so is part of what the package claims.
+
+The Limit step is modelled as a sequence $\delta\,N$ and one constant. The audited paper proves
+$\mu/4 \le \delta\,N$; the audited artefact's formalisation proves the weaker $\mu/4 \le 2\,\delta\,N$.
+The difference is one factor of two, and the question the Limit step asks is whether the weaker bound still
+contradicts a sequence $\delta\,N$ that tends to zero.
+
+The transfer between the two operators is modelled at the level of operators on a normed space $H$: the audited
+paper's operator $T_{\mathrm{paper}}$, the stage operators $T_{\mathrm{stage}}\,N$, the dense union $D$ of the
+levels, the interface estimate $\lVert T_{\mathrm{paper}} v - T_{\mathrm{stage}} v \rVert \le 2\tau
+\lVert v \rVert$ on $D$, and the vanishing of the interface error $\lVert T_{\mathrm{paper}} -
+T_{\mathrm{stage}}\,N \rVert$ as $N$ tends to infinity. Stage compatibility --- that consecutive stage
+operators agree --- is the hypothesis that makes the stages a sequence of approximations rather than unrelated
+operators.
+
+\subsection{The Fibers step: the operator estimate}
+
+\begin{proposition}[The mean-square deviation of the sign-string family]\label{prop:conmean}
+Let $E, F$ be normed complex spaces, let $V : \mathrm{Fin}(2^k) \to (E \to^{L[\mathbb{C}]} F)$, let
+$\mathit{lift} : F \to^{L[\mathbb{C}]} E$, let $a \in F$ and $v \in E$. Suppose that
+$\sum_s \lVert V^s u \rVert^2 \le 2^k \lVert u \rVert^2$ for every $u \in E$, and that $V^s
+\mathit{lift}(a) = a$ for every sign string $s$. Then
+$\sum_s \lVert V^s v - a \rVert^2 \le 2^k \lVert v - \mathit{lift}(a) \rVert^2$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{hyp})} Take $u = v - \mathit{lift}(a)$ in the hypothesis.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Linearity and the fixed-point property give
+$V^s(v - \mathit{lift}(a)) = V^s v - V^s \mathit{lift}(a) = V^s v - a$ for every $s$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Taking squared norms and summing, the left-hand side of the
+hypothesis is $\sum_s \lVert V^s v - a \rVert^2$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} The hypothesis bounds that sum by
+$2^k \lVert v - \mathit{lift}(a) \rVert^2$, which is the conclusion.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{fibers\_mean\_sq}}
+
+\begin{proposition}[The count of bad sign strings]\label{prop:concheb}
+Under the hypotheses of Proposition~\ref{prop:conmean}, and with $\lVert v - \mathit{lift}(a) \rVert \le
+\delta$ and $\varepsilon > 0$, at most $2^k (\delta/\varepsilon)^2$ of the sign strings satisfy
+$\varepsilon \le \lVert V^s v - a \rVert$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{hyp})} The bad sign strings are those with
+$\varepsilon \le \lVert V^s v - a \rVert$; each of them contributes at least $\varepsilon^2$ to the sum in
+Proposition~\ref{prop:conmean}.
+
+\textbf{L2} \textnormal{(\justcls{arith})} The sum over the bad sign strings is therefore at least
+$\#\mathrm{bad} \cdot \varepsilon^2$, and at most the total sum, which by
+Proposition~\ref{prop:conmean} and $\lVert v - \mathit{lift}(a) \rVert \le \delta$ is at most
+$2^k \delta^2$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Hence $\#\mathrm{bad} \cdot \varepsilon^2 \le 2^k \delta^2$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} Dividing by $\varepsilon^2 > 0$ gives the count.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{fibers\_chebyshev}}
+
+\begin{proposition}[The estimate at the paper's own constants]\label{prop:conpaperstep}
+Under the hypotheses of Proposition~\ref{prop:conmean}, let $V^- : F \to^{L[\mathbb{C}]} F$ satisfy
+$\lVert V^- x \rVert \le \sqrt{2} \lVert x \rVert$ and $V^- a = a$. If
+$\tfrac{7}{8} \le \lVert a \rVert \le 1$ and $\lVert V^s v - a \rVert < \tfrac{1}{4}$, then
+$\tfrac{1}{2} < \lVert V^- (V^s v) \rVert$ and $\lVert V^s v \rVert \le \tfrac{5}{4}$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} The retraction gives
+$\lVert V^- (V^s v) \rVert \ge \lVert a \rVert - \sqrt{2} \lVert V^s v - a \rVert$, because
+$V^- a = a$ and the triangle inequality in the reverse direction.
+
+\textbf{L2} \textnormal{(\justcls{arith})} With $\lVert V^s v - a \rVert < \tfrac{1}{4}$ and
+$\sqrt{2} < \tfrac{3}{2}$, the right-hand side exceeds
+$\tfrac{7}{8} - \tfrac{3}{8} = \tfrac{1}{2}$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} The second inequality follows from
+$\lVert V^s v \rVert \le \lVert a \rVert + \lVert V^s v - a \rVert < 1 + \tfrac{1}{4} = \tfrac{5}{4}$.
+The upper bound $\lVert a \rVert \le 1$ is the audited paper's own: $a$ is the projection of a unit
+vector, taken within $1/8$ of it.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{fibers\_paper\_step}}
+
+\subsection{The Reach step: the bound where the proof uses it}
+
+\begin{proposition}[The dimension inequality the Reach argument needs]\label{prop:conreach}
+Let $q, d \in \mathbb{R}$ with $q > 0$. Then $q(d+1) - q^2 \ge q^2 + q$ if and only if $2q \le d$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} The two sides are equivalent, after expansion, to
+$q d \ge 2q^2$ and to $2q \le d$ respectively.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Because $q > 0$, the inequality $q d \ge 2q^2$ holds exactly when
+$d \ge 2q$: multiplying by the positive $q$ preserves the direction of the inequality.
+
+\textbf{L3} \textnormal{(\justcls{arith})} This is the equivalence.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{reach\_dim\_needed}}
+
+\begin{proposition}[The announced bound and the consumed bound]\label{prop:conreachgap}
+Let $q, d : \mathbb{N} \to \mathbb{N}$ with $q\,0 = 1$ and $q\,(n+1) = q\,n \cdot (d\,n+1)$, read as
+$q\,(n+1) = q\,n \cdot (d\,n + 1)$. If $2 \le d\,n$ for every $n$ --- the bound the artefact's lemma
+announces --- then $3^n \le q\,n$ for every $n$, so $q\,n \ge 3$ at every level $n \ge 1$, and the bound the
+Reach argument consumes, $2 q\,n \le d\,n$, fails at every such level at which $d\,n = 2$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{hyp})} The recursion and $2 \le d\,n$ give
+$q\,(n+1) \ge 3 q\,n$, so the dimensions at least triple from the base level, where $q\,0 = 1$.
+
+\textbf{L2} \textnormal{(\justcls{arith})} By induction $3^n \le q\,n$ for every $n$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} For $n \ge 1$ this gives $q\,n \ge 3$, hence
+$2 q\,n \ge 6 > 2$, so the consumed bound $2 q\,n \le d\,n$ cannot hold when $d\,n = 2$.
+
+\textbf{L4} \textnormal{(\justcls{arith})} The announced bound is therefore consistent with, and does not
+entail, the bound the proof consumes.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{reach\_announcement\_permits\_failure}}
+
+\begin{proposition}[The counterpart: the consumed bound still grows]\label{prop:conreachgrow}
+Under the recursion of Proposition~\ref{prop:conreachgap}, if the consumed bound $2 q\,n \le d\,n$ holds at
+every level, then $3^n \le q\,n$ for every $n$ and $q\,n < q\,(n+1)$: the construction still grows.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} The consumed bound and $q\,n \ge 1$ give $d\,n \ge 2$, so the
+same induction as in Proposition~\ref{prop:conreachgap} applies.
+
+\textbf{L2} \textnormal{(\justcls{arith})} Moreover $q\,(n+1) = q\,n (d\,n + 1) \ge 2 q\,n > q\,n$ for
+$q\,n \ge 1$.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{reach\_requirement\_sustains\_growth}}
+
+\subsection{The Limit step: the sequence}
+
+\begin{proposition}[The weaker constant still contradicts a vanishing sequence]\label{prop:conlimit}
+Let $\mu > 0$ and let $\delta : \mathbb{N} \to \mathbb{R}$ satisfy $\delta\,N \to 0$. There is no such
+sequence satisfying $\mu/4 \le 2\,\delta\,N$ at every level, and none satisfying $\mu/4 \le \delta\,N$ at
+every level. The thresholds are $\delta\,N < \mu/8$ and $\delta\,N < \mu/4$ respectively.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} The artefact's bound $\mu/4 \le 2\,\delta\,N$ forces
+$\delta\,N \ge \mu/8$, and the paper's bound $\mu/4 \le \delta\,N$ forces $\delta\,N \ge \mu/4$.
+
+\textbf{L2} \textnormal{(\justcls{hyp})} A sequence that tends to zero is eventually below any positive
+threshold, so for all sufficiently large $N$ we have both $\delta\,N < \mu/8$ and
+$\delta\,N < \mu/4$.
+
+\textbf{L3} \textnormal{(\justcls{arith})} Each of the two lower bounds is then contradicted. The factor two
+costs a factor two in the threshold and nothing else.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{limit\_artefact\_contradiction},
+\texttt{limit\_paper\_contradiction}, \texttt{limit\_contradiction\_thresholds}}
+
+\subsection{The transfer: the dense union and the vanishing error}
+
+\begin{proposition}[The interface estimate extends off the dense union]\label{prop:coninterface}
+Let $D$ be dense in a normed complex space $H$, let $T_{\mathrm{paper}}, T_{\mathrm{stage}} :
+H \to^{L[\mathbb{C}]} H$, and let $\tau \ge 0$. If
+$\lVert T_{\mathrm{paper}} v - T_{\mathrm{stage}} v \rVert \le 2\tau \lVert v \rVert$ for every $v \in D$,
+then it holds for every $v \in H$.
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} The set of $x$ satisfying the inequality is closed, because both
+sides of the inequality are continuous functions of $x$.
+
+\textbf{L2} \textnormal{(\justcls{hyp})} It contains $D$, by hypothesis.
+
+\textbf{L3} \textnormal{(\justcls{arith})} A closed set containing $D$ contains its closure, and the closure
+of a dense set is the whole space. Hence the inequality holds everywhere.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{transfer\_interface\_extends}}
+
+\begin{proposition}[What the transfer needs, and what it does not]\label{prop:contransfer}
+Let $D$ be dense in a normed complex space $H$ and let $T_{\mathrm{paper}}, T_{\mathrm{stage}} :
+H \to^{L[\mathbb{C}]} H$. Then:
+\begin{enumerate}
+\item If $T_{\mathrm{paper}}$ and $T_{\mathrm{stage}}$ agree exactly on $D$, they agree everywhere.
+\item If $\lVert T_{\mathrm{paper}} - T_{\mathrm{stage}}\,N \rVert \to 0$ and
+$\lVert T_{\mathrm{stage}}\,N - T \rVert \to 0$ as $N \to \infty$, then
+$T_{\mathrm{paper}} = T$.
+\item There are operators $T_{\mathrm{paper}}$, a sequence of stages, and a dense $D$ such that the
+interface estimate holds on $D$ and the stages are pairwise compatible, and yet
+$T_{\mathrm{paper}} \ne T_{\mathrm{stage}}\,0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textbf{L1} \textnormal{(\justcls{arith})} For (1): the difference is continuous and vanishes on a dense
+set, so it vanishes everywhere.
+
+\textbf{L2} \textnormal{(\justcls{arith})} For (2): the triangle inequality gives
+$\lVert T_{\mathrm{paper}} - T \rVert \le \lVert T_{\mathrm{paper}} - T_{\mathrm{stage}}\,N \rVert +
+\lVert T_{\mathrm{stage}}\,N - T \rVert$, and the right-hand side tends to zero, so the left-hand side does
+too; a continuous operator with norm zero is the zero operator.
+
+\textbf{L3} \textnormal{(\justcls{arith})} For (3): take $T_{\mathrm{paper}}$ to be the identity on
+$\mathbb{C}$, every stage to be zero, $\tau = \tfrac{1}{2}$ and $D = \mathbb{C}$. The estimate
+$\lVert v \rVert \le 2 \cdot \tfrac{1}{2} \lVert v \rVert$ holds on $D$, the stages are compatible, and
+the two operators differ. What is missing is the vanishing error of (2): it is the estimate alone that does not
+suffice.
+\end{proof}
+\noindent\cproof{IspAudit2/Solution.lean}{IspAudit2/Solution.lean, \texttt{transfer\_exact\_on\_dense\_union},
+\texttt{transfer\_vanishing\_error\_suffices}, \texttt{transfer\_error\_alone\_does\_not\_suffice}}
+
+\subsection{What the model establishes, and what it does not}
+
+The seventeen statements of the package fall into the four groups above --- the Fibers step (four), the Reach
+step (five), the Limit step (four) and the transfer (four) --- and each of them takes the audited construction's
+hypotheses as explicit hypotheses, so that the consequence can be checked without taking the audited development
+on trust. That explicitness is the point of the package, and it is also the honest description of its reach: the
+package establishes what follows from the construction's hypotheses, and it does not re-establish the hypotheses.
+Where a hypothesis is the artefact's own statement --- the recursion of Lemma~3.2, the norm bound on the fibre
+retraction, the inequality (3) applied level by level --- the package takes it and says so; the package's fidelity
+table names, for each of the seventeen statements, the place in the audited paper and the place in the audited
+artefact it comes from.
+
+Three things the package does not do, and we state them in the same place the package states them. It does not
+assert or deny either audited theorem. It does not claim that the model is the artefact's development: the model
+is a separate, Mathlib-only development that spells out the construction's hypotheses, and the artefact's own
+proof of those hypotheses is not in it. And it does not claim novelty for its statements: the propositions are
+consequences of the construction, recorded in the construction's own terms, and where one of them restates
+something the audited paper or the audited artefact already had, the package's metadata says which.
+
+The package is public \cite{ConstructionPackage}. Its Challenge file imports Mathlib and nothing else, and so
+does its Solution; the two files state the same seventeen propositions with the same types, the Challenge with one
+\texttt{sorry} each and the Solution with none. Section~\ref{sec:repro} records the comparator configuration,
+the permitted axioms and the command sequence, and states what the package is worth: that these seventeen
+statements hold, with Lean's kernel inside them, under the construction's hypotheses.
+
 \section{What the method found}
 \label{sec:findings}
 
@@ -1374,6 +1637,32 @@ it says nothing about the audited theorem, which the package neither asserts nor
 the package under its own pin, Lean~4.37.0-rc2 with the library at
 \texttt{bcc06535f883616dc5bbe0d6717b96c876d316f6}, which is not the pin this paper's other kernel checks use.
 
+\paragraph{The second package: the construction, modelled.} The review's objection to the first package was not about its
+proofs, which the registry verified, but about its subject: ten declarations that establish scalar bounds and
+generic counterexamples do not establish a consequence for the audited construction. We therefore wrote a second
+package, and Section~\ref{sec:construction} is what it contains. It is a Mathlib-only model of the audited
+construction --- the sign-string family, the fibre retraction, the block-dimension recursion and the limit
+sequence, with the construction's hypotheses written out inside the statements --- and seventeen consequences in
+four groups: the Fibers step's operator estimate, the Reach step's dimension bookkeeping at the point where the
+audited proof uses the bound, the Limit step's sequence argument, and the transfer between the audited paper's
+operator and the audited construction's operator. The Challenge imports Mathlib and nothing else, and so does
+the Solution; the two files state the same seventeen propositions with the same types, which a checker verifies
+byte for byte. The package's metadata says, for each statement, the place in the audited paper and in the
+audited artefact it comes from, and which statements are consequences rather than restatements. The package is public
+\cite{ConstructionPackage}. It was submitted to the registry on 15 December 2026, at the commit
+\texttt{9488ea75bd112817be5f36e969bd4654bfa392b2}, and the registry's own verification run over that commit is public \cite{ConstructionRun}.
+We did not register it: registration is the submitter's decision, and the registry's editorial review is private
+unless it is registered, so there is no registry entry for it either.
+
+\paragraph{The second package's own checks.} The second package carries a checker of its own,
+\texttt{check\_package.py}, which checks the module headers, the public sections, the Challenge's import closure,
+the Comparator configuration, the theorem sets on the two sides, the byte-identity of the statements, the counts of
+\texttt{sorry} on the two sides, the Challenge's size against the registry's limits, and the presence of the project
+files. Every check is paired with a negative control --- a deliberately broken copy of the package that the check
+must reject --- and the controls are run by the checker's own \texttt{-{}-self-test} mode, so a checker that has
+stopped looking cannot report success. The package is built under the same pin the registry judged the first
+package under: Lean~4.37.0-rc2 with the library at \texttt{bcc06535f883616dc5bbe0d6717b96c876d316f6}.
+
 \paragraph{What the registry said, and why there is no registry entry.} The registry's editorial stage then
 reviewed the package, and its verdict was that the submission had blocking problems. The compared declarations
 establish scalar bounds and generic counterexamples, the review held, but do not establish a consequence for
@@ -1390,7 +1679,10 @@ not register a review that identifies blocking problems and offers no route of a
 it. There is therefore no registry entry, no permalink and no badge for this submission, and this paper does
 not cite one. What is public is the verification run; what we report here is the substance of the review,
 because a record that cannot be linked is still a record, and a reader is entitled to know that it went against
-us.
+us. The comment about the construction is the one we could answer: Section~\ref{sec:construction} and the second
+package it describes are that answer, and they are a new package rather than an edit of the first, so that the
+ten declarations the registry judged --- three of which are statements that a certain inference must fail --- stay
+exactly as they were judged.
 
 \paragraph{The platform copies.} Eleven of the block estimates that the audited development's second section
 uses --- the nonnegativity of the two coefficient sums, the norm bound for a power of a contraction, the
@@ -1424,7 +1716,7 @@ Bundle mirror \cite{AuditMirror} &
   ledgers, the logs, our own Lean, and the source of this paper. It is the mutable home of the files; the
   anchors in this paper are \texttt{file:line} pairs in the audited artefacts, not in the mirror. \\
 Citable archive \cite{ZenodoBundle} &
-  \url{https://doi.org/10.5281/zenodo.25213525}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
+  \url{https://doi.org/10.5281/zenodo.25217583}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
   the frozen copy of the bundle, with this paper's source and its compiled form, and the two deposit archives
   as deposited. Preservation rather than verification: the archive is ours, and its contents we checked
   ourselves. \\
@@ -1432,11 +1724,21 @@ Registry package \cite{PalomarPackage} &
   \url{https://github.com/pageman/isp-audit-palomar}: the Challenge and Solution of the ten propositions
   above, the Comparator configuration, the self-report, and the licences. It is not a registry entry: the
   registry's editorial review found blocking problems and was not registered. \\
+Construction package \cite{ConstructionPackage} &
+  \url{https://github.com/pageman/isp-audit-construction}: the Challenge and Solution of the seventeen
+  construction-level propositions of Section~\ref{sec:construction}, the Comparator configuration, the metadata,
+  and the generators that keep the two files' statements identical. It was submitted to the registry on
+  15 December 2026, and the registry's own run over it is public; it is not a registry entry, because we did
+  not register it. \\
 Verification run \cite{PalomarRun} &
   \url{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554}: the registry's own
   public run over that package --- the Comparator, Lean's kernel, a second independent checker, and an
   advisory kernel --- which completed with the conclusion \emph{success}. It certifies the proofs; it does not
   certify the editorial judgement, which was not registered. \\
+Construction run \cite{ConstructionRun} &
+  \url{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773}: the registry's own public run over the second package --- the Comparator, Lean's kernel, a
+  second independent checker, and an advisory kernel --- which completed with the conclusion \emph{success}.
+  It certifies the proofs; it does not certify the editorial judgement, which was not registered. \\
 Platform copies \cite{Prove2Me} &
   \url{https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b} and ten sibling pages: the eleven block
   estimates of the paragraph above, each \emph{Proved} in the service's own environment. They are the
@@ -1680,7 +1982,7 @@ repository \url{https://github.com/pageman/formalization-audit-isp}, public, 202
 concordance manifests, the ledgers, the logs, our own Lean, and the source of this paper.
 
 \bibitem{ZenodoBundle} Pajo, P., \emph{Auditing AI-generated Lean 4 formalizations: the audit bundle}, Zenodo
-record \url{https://doi.org/10.5281/zenodo.25213525} (version DOI), concept DOI
+record \url{https://doi.org/10.5281/zenodo.25217583} (version DOI), concept DOI
 \url{https://doi.org/10.5281/zenodo.25176952}, 2026. The frozen copy of the bundle, of this paper's source, and
 of its compiled form.
 
@@ -1691,9 +1993,17 @@ the Challenge/Solution package submitted to the Palomar registry, repository
 The registry's editorial review of this package identified blocking problems and was not registered, so the
 package is not a registry entry.
 
+\bibitem{ConstructionPackage} Pajo, P., \emph{A model of the audited construction, and four groups of
+consequences}: the Challenge/Solution package of seventeen construction-level propositions, repository
+\url{https://github.com/pageman/isp-audit-construction}, at the commit
+\texttt{9488ea75bd112817be5f36e969bd4654bfa392b2}, 2026; submitted to the registry on 15 December 2026.
 \bibitem{PalomarRun} Palomar registry, \emph{verification run for submission \texttt{k7mx6ujf6tr7}}, GitHub
 Actions run \url{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554}, 14 December
 2026. Conclusion: success; no error and no warning reported.
+
+\bibitem{ConstructionRun} Palomar registry, \emph{verification run for the second package}, GitHub
+Actions run \url{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773}, 15 December 2026. Conclusion: success; no error and no warning
+reported.
 
 \bibitem{Prove2Me} The eleven block-estimate propositions of this paper as published and proved on the
 proof-checking service prove2.me, at \url{https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b} and ten

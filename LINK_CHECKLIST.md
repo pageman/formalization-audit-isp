@@ -62,7 +62,7 @@ rule.
 1. **DONE (2026-12-13, through the GitHub connector).** The public repository
    **`https://github.com/pageman/formalization-audit-isp`** carries the bundle, our own Lean (27 `.lean` files)
    and the posted issue body, and no credential. Two immutable pins: the **bundle** at
-   **`f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`** — the commit every anchor and every citation names — and the
+   **`f7e79f99c4ebd8bb3c9589c522440ce8e6b5d439`** — the commit at which the bundle was first frozen, and which every anchor and every citation names — and the
    **posted issue body** at **`621294dae4168a3c5006b51706eb1db9471d6468`** (
    `issue/ISSUE_D3_1_body_posted.md`). The mirror may grow; those two commits do not move. The ported copy
    of the first artefact's modules is deliberately **not** there yet, and lands with their `LICENSE` and
@@ -88,20 +88,21 @@ rule.
 
 ## Step 2 — The Zenodo DOI
 
-**DONE (2026-12-15).** The bundle is published. Version DOI **`10.5281/zenodo.25213525`**
-(https://doi.org/10.5281/zenodo.25213525), concept DOI `10.5281/zenodo.25176952`, record at
-https://zenodo.org/records/25213525, version `v1.0.6`, licence CC BY-SA 4.0, creator the ORCID-linked human.
+**DONE (2026-12-15).** The bundle is published. Version DOI **`10.5281/zenodo.25217583`**
+(https://doi.org/10.5281/zenodo.25217583), concept DOI `10.5281/zenodo.25176952`, record at
+https://zenodo.org/records/25217583, version `v1.0.7`, licence CC BY-SA 4.0, creator the ORCID-linked human.
 
-Six earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953`
+Seven earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953`
 (`v1.0.0`), published before the public-record layer was added; `10.5281/zenodo.25197684` (`v1.0.1`), which carries
 the link layer but whose bundled integrity baseline was one edit behind two of its own files;
 `10.5281/zenodo.25198446` (`v1.0.2`); `10.5281/zenodo.25208043` (`v1.0.3`), whose manuscript carried the by-name
 card addresses; `10.5281/zenodo.25210364` (`v1.0.4`), which corrected them to the identifiers the platform
-actually serves; and `10.5281/zenodo.25211435` (`v1.0.5`), which added the eleven block estimates as propositions
-and lemmas. `v1.0.6` is the version deposited: that manuscript with a second section added --- the ten audit
-propositions, stated as propositions and lemmas with Lamport-style proofs, each linked to its formal proof in the
-bundle and in the registry package --- and a bundle archive whose own integrity baseline verifies against every
-file it carries.
+actually serves; `10.5281/zenodo.25211435` (`v1.0.5`), which added the eleven block estimates as propositions
+and lemmas; and `10.5281/zenodo.25213525` (`v1.0.6`), which added the ten audit propositions as a second
+section. `v1.0.7` is the version deposited: that manuscript with a third section added --- the audited
+construction modelled, and the seventeen consequences that model yields, in four groups, each stated as a
+proposition with a Lamport-style proof and each linked to its formal proof in the second registry package --- and a
+bundle archive whose own integrity baseline verifies against every file it carries.
 
 *How it was uploaded.* Through Zenodo's REST API rather than the GitHub-integration route, so the record carries
 the files directly: the paper's PDF as the preview, `method_paper.tex`, `hexagon_upload_1_source.zip`,
@@ -110,7 +111,7 @@ the files directly: the paper's PDF as the preview, `method_paper.tex`, `hexagon
 **CC BY-SA 4.0**, access open, and three related identifiers — this mirror (`isVersionOf`) and the two audited
 commits (`isDerivedFrom`).
 
-## Step 3 — The Palomar entry (submitted, verified, reviewed, **not registered**)
+## Step 3 — The Palomar entry (twice submitted, both verified, **neither registered**)
 
 *Full specification, including the exact permalink shapes and the registration sequence, in
 `LINK_SLOTS_SPEC.md` §"Slot 2".*
@@ -132,7 +133,17 @@ commits (`isDerivedFrom`).
    `blocking_problems_identified: true`. The registry refuses to register a review that identifies blocking
    problems and offers no appeal, so the submission was not registered.
 
-**There is no permalink, no badge and no registry entry for this package, and the paper does not cite one.**
+5. The second package — seventeen propositions about the audited construction itself, in four groups — was
+   written to answer exactly that comment, and was submitted on 15 December 2026 (`POST /api/submit`,
+   submission `jlqe28bfvio4`) at the commit
+   `9488ea75bd112817be5f36e969bd4654bfa392b2` of `pageman/isp-audit-construction`. Its own preflight
+   (Palomar's reusable workflow, `mode: full`) passed first, after the metadata was corrected to declare an
+   original result; the registry's own verification run **49435376773** then completed with conclusion
+   `success`. The submission is at the stage the registry calls `awaiting-review`; the editorial review
+   is private until a submission is registered, and registration is the submitter's decision. We have not
+   registered it, so the second package is cited by its repository and its run, not by a permalink.
+
+**There is no permalink, no badge and no registry entry for either package, and the paper does not cite one.**
 What it cites instead is the registry's own public verification run, plus a paragraph in §6 that reports the
 review's substance — including the one comment that found an error in our own metadata, which was corrected in
 a commit *after* the submitted one, so the verified artefact is untouched.
@@ -175,7 +186,7 @@ Two files carry them, and they must agree:
 
 | slot | value | where it was checked |
 |---|---|---|
-| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25213525` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
+| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25217583` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
 | `<GITHUB owner/repository>` | `https://github.com/pageman/formalization-audit-isp` | the repository is public |
 | `<PALOMAR-PERMALINK>` | **none exists.** The slot carries the package at the submitted commit `96aacc76…` and the registry's own verification run `49241657554`, and one line saying that no entry was registered | the run's API reports `conclusion: success`; the registry refused the registration |
 | `<PROVE2ME-URL>` | the eleven theorem pages, e.g. `https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b` | the platform's API reports each as `Proved`, and each page renders `PROVED` in a headless browser; page status is worthless there, and so is a URL built from the declaration's name |

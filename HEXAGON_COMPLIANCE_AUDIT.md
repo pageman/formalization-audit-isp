@@ -97,7 +97,7 @@ cited in the bibliography by commit, which is a citation of prior work, and neit
 |---|---|---|
 | `venue/hexagon_upload_1_source.zip` (3 entries: the paper's source, the deposit readme, the licence and attribution notice) | 0.03 MiB zipped / 0.10 MiB expanded | `583f3aa6dfd4355ff3787e9968a5738ee902ad48184deffd98b0c5ae6b0e6c51` |
 | `venue/hexagon_upload_2_ai_use.zip` (10 entries: the AI-use record, the two referee reports, the session review, the execution records, the logs) | 0.09 MiB zipped / 0.24 MiB expanded | `7ba32849c486aa7d0b294a56869f2c3de76f89dabf6ae6983736f9da498a612b` |
-| `method_paper.pdf` | 27 pages, 475740 bytes | rebuilt after every change above |
+| `method_paper.pdf` | 32 pages, 517500 bytes | rebuilt after every change above |
 
 The uploads are derived artefacts: their hashes change whenever the manuscript changes, so they are not
 carried in the SHA-256 integrity baseline; the baseline covers the sources they are built from, and the

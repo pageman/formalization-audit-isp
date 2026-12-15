@@ -19,7 +19,7 @@ the invariant subspace problem**
 *Short alternative, if a shorter title is preferred:* **Auditing two AI-generated Lean 4 artefacts: one
 instrument, two claimed counterexamples**.
 
-## Abstract (293 words — paste into the form)
+## Abstract (366 words — paste into the form)
 
 Machine-checked mathematics produced by language models is now public in quantity, each artefact claiming that
 a kernel accepted a proof. That claim is not the statement's being right, and the difference is not visible
@@ -35,27 +35,28 @@ inside the claimed section, runs six negative controls that must fire, and sweep
 rows; a Lamport-style conversion turns a formalization into numbered steps, each doubly anchored to a
 declaration in the code; and a disproof-target ledger states what a falsification probe would have to show
 for every load-bearing step. The same checker and the same claim scanner were run unchanged over both
-artefacts, with the controls firing on both. The method separates what the kernel certifies from what the
+artefacts, with the controls firing on both. A second registry package, written after the first one’s editorial review, models the audited construction itself — the sign-string operators, the block-dimension bookkeeping and the limit sequence — and draws seventeen consequences from its hypotheses, in four groups. The method separates what the kernel certifies from what the
 papers state, and finds in the second artefact a statement gap inherited from the first, a wording gap
 shared by both, and a third gap that has migrated from the code into the paper. We claim nothing about the
 truth of either audited theorem.
 
 *This is the paper's abstract rendered as plain text (`method_paper.tex`, the `abstract` environment; the source writes the spaces as `$\ell^2$` and `$L^p$`).*
 
-### Fallback abstract (197 words — use only if the form caps the field)
+### Fallback abstract (243 words — use only if the form caps the field)
 
 Machine-checked mathematics produced by language models is now public in quantity, each artefact claiming that
 a kernel accepted a proof. We describe a method for auditing such a formalization against the paper it
 accompanies, separating four layers — formal derivability, statement-to-paper fidelity, correspondence of the
 proof route, and mathematical correctness — and reporting only what each layer can support. We apply the method
-to two artefacts: Anthropic's Lean 4 formalization of a claimed counterexample to the invariant subspace problem
-on ℓ², and Mathur and Gupta's extension of it to all reflexive Lebesgue spaces, which is built on the first.
+to two artefacts: Anthropic’s Lean 4 formalization of a claimed counterexample to the invariant subspace problem
+on ℓ², and Mathur and Gupta’s extension of it to all reflexive Lebesgue spaces, which is built on the first.
 The method instruments every step with a checker that can fail (negative controls that must fire, a redundancy
 sweep), converts the formalizations into Lamport-style numbered steps doubly anchored to declarations in the
 code, and keeps a ledger of falsification probes. The same checker and the same claim scanner were run over
-both artefacts, with the controls firing on both. The comparison finds a statement gap inherited from the first
-artefact, a wording gap shared by both, and a third that has migrated from the code into the paper. We claim
-nothing about the truth of either audited theorem.
+both artefacts, with the controls firing on both. A second registry package models the audited construction
+itself and draws seventeen consequences from its hypotheses, in four groups. The comparison finds a statement gap
+inherited from the first artefact, a wording gap shared by both, and a third that has migrated from the code into
+the paper. We claim nothing about the truth of either audited theorem.
 
 ## Subject classification
 
@@ -76,17 +77,17 @@ nothing about the truth of either audited theorem.
 | contributors | **Paul Pajo** — sole author, *Independent Researcher*, ORCID `0000-0002-0044-3114`, `paulamerigo.pajojr@benilde.edu.ph`. One human contributor, ORCID-linked. The venue's rule: *artificial-intelligence systems cannot be contributors* |
 | Hexagon account | `pageman`, signed in with ORCID `0000-0002-0044-3114` — the same iD the paper prints, since the venue reads the ORCID from the sign-in |
 | licence | CC BY-SA 4.0 (chosen at deposit; Hexagon keeps copyright, and the deposit is distributed under it. our own material; the audited artefact and any fragment of it we vendor keep Apache-2.0 with their `NOTICE` intact) |
-| TeX source | `method_paper.tex` — the seven-section method paper — compiled with pdfLaTeX to `method_paper.pdf` (19 pages, 0 errors, 0 undefined references, 0 overfull boxes). The clean-room check: the uploaded ZIP is extracted to an empty directory and compiled with `pdflatex`; exit status 0, no errors, PDF produced |
+| TeX source | `method_paper.tex` — the ten-section method paper — compiled with pdfLaTeX to `method_paper.pdf` (32 pages, 0 errors, 0 undefined references, 0 overfull boxes). The clean-room check: the uploaded ZIP is extracted to an empty directory and compiled with `pdflatex`; exit status 0, no errors, PDF produced |
 | disclosure labels | "Primarily AI-generated text" + "Human understanding: all parts". Note: the live guidelines page describes the AI-use *supplementary upload* ("such as prompts and transcripts of model responses") rather than a disclosure label; the labels are what the deposit form carries |
 | supplementary (AI-use slot) | upload 2: the AI-use record, the two referee reports (one Lean listing each replaced by prose, because the repository does not accept code such as Lean formalizations as part of a submission), the session review, the execution records and the logs |
 
 ## Author comments (the link block)
 
 ```
-Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25213525
+Verification bundle, mirror and citable identifier: https://doi.org/10.5281/zenodo.25217583
   (concept DOI https://doi.org/10.5281/zenodo.25176952; the first version of this record is
   10.5281/zenodo.25176953). The manuscript PDF deposited with this work is the one in version
-  10.5281/zenodo.25213525, and the version DOI the manuscript itself prints is the one of the
+  10.5281/zenodo.25217583, and the version DOI the manuscript itself prints is the one of the
   record that carries that PDF.
 Public mirror (the bundle's mutable home: the checkers, the manifests, the ledgers, the logs, our own
   Lean, and the paper's source):
@@ -100,6 +101,14 @@ Registry verification run -- the registry's own public run over that package (Co
   There is no registry entry for this package: the registry's editorial review identified blocking
   problems, the registry does not register such a review, and we did not register it. We cite the run,
   not a permalink.
+Second registry package (seventeen propositions about the audited construction itself), submitted to the
+  registry on 15 December 2026 at the commit 9488ea75bd112817be5f36e969bd4654bfa392b2:
+  https://github.com/pageman/isp-audit-construction
+Registry verification run over that package -- the registry's own public run: conclusion success, no error,
+  no warning:
+  https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773
+  It is not a registry entry either: registration is the submitter's decision, and we did not register it.
+  We cite the run, not a permalink.
 Proof-checking service entries (eleven block estimates, each proved by the service in its own
   environment; all eleven are listed in the paper's Table 5. A card page is addressed by the
   platform's identifier for it, not by the name of the declaration):
@@ -167,12 +176,13 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
    (2 December 2026, verified live on 2026-12-13); the README's 'link to appear' placeholder was simply never
    updated. The one-deposit-per-UTC-day slot can be spent whenever. What remains open is a *scope* decision, not a
    timing one — see `PRIOR_ART.md`.
-2. **The manuscript body — written, and the contributor fields are filled.** `method_paper.tex` (27 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) implements §2–§7 of
+2. **The manuscript body — written, and the contributor fields are filled.** `method_paper.tex` (32 pages, pdfLaTeX, 0 errors, 0 undefined references, 0 overfull boxes) implements §2–§7 of
    `DEPOSIT_METHODOLOGY_PLAN.md` and carries this front matter unchanged. The four contributor macros were filled
    on 2026-12-14 (*Paul Pajo*, Independent Researcher, ORCID `0000-0002-0044-3114`,
    `paulamerigo.pajojr@benilde.edu.ph`) and the PDF was recompiled: the byline on the title page, the address
    block on the last page and the PDF metadata now all carry the same name.
-3. **The link slots** — the Zenodo DOI is filled (`10.5281/zenodo.25213525`, concept DOI `10.5281/zenodo.25176952`); the Palomar
-   permalink and the prove2.me entry remain account-holder steps.
+3. **The link slots** — the Zenodo DOI is filled (`10.5281/zenodo.25217583`, concept DOI `10.5281/zenodo.25176952`); the two registry
+   permalinks and the prove2.me entry remain account-holder steps, and the two registry verification runs are
+   cited instead.
 4. **The uploads are built and checked** — `venue/hexagon_upload_1_source.zip` and
    `venue/hexagon_upload_2_ai_use.zip`, with the gate's report alongside them.

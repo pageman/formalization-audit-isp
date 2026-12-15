@@ -21,8 +21,8 @@ nowhere in it), and its three claims resolve as follows.
   §"What the method found" (line 988) with §6.1–6.10, of which §"What the comparison adds"
   (line 890).
 * `DEPOSIT_FORM.md` §9 describes the rewrite.
-* The PDF: 27 pages, 0 figures, 5 tables (Table 1 p.3, Table 2 p.4, Table 3 p.6, Table 4 p.18,
-  Table 5 p.23), running head "AUDITING TWO AI-GENERATED LEAN 4 ARTEFACTS".
+* The PDF: 32 pages, 0 figures, 5 tables (Table 1 p.3, Table 2 p.4, Table 3 p.6, Table 4 p.22,
+  Table 5 p.28), running head "AUDITING TWO AI-GENERATED LEAN 4 ARTEFACTS".
 * The byline, ORCID, email, licence and the named AI systems are filled in
   (Paul Pajo; 0000-0002-0044-3114 — **still to be confirmed by the author**).
 
@@ -44,10 +44,12 @@ nowhere in it), and its three claims resolve as follows.
 | what | where | state |
 |---|---|---|
 | the audit bundle | https://github.com/pageman/formalization-audit-isp | public; the mirror grows, the audited artefacts' commits do not move |
-| the citable archive | Zenodo [10.5281/zenodo.25213525](https://doi.org/10.5281/zenodo.25213525) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684`, `10.5281/zenodo.25198446` and `10.5281/zenodo.25208043`) | public, v1.0.6 |
+| the citable archive | Zenodo [10.5281/zenodo.25217583](https://doi.org/10.5281/zenodo.25217583) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684`, `10.5281/zenodo.25198446`, `10.5281/zenodo.25208043`, `10.5281/zenodo.25210364`, `10.5281/zenodo.25211435` and `10.5281/zenodo.25213525`) | public, v1.0.7 |
 | the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
 | the Palomar package | https://github.com/pageman/isp-audit-palomar, submitted commit `96aacc76a6d683534762c29065c3b1885152d540` | public; **verified, reviewed, not registered** |
 | the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | public; conclusion `success`, no error, no warning |
+| the second Palomar package | https://github.com/pageman/isp-audit-construction, submitted commit `9488ea75bd112817be5f36e969bd4654bfa392b2` | public; **submitted 15 December 2026, verified, awaiting the editorial review, not registered** |
+| the registry's run over the second package | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49435376773 | public; conclusion `success`, no error, no warning |
 | the prove2.me cards | https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b, and ten sibling pages | public; all eleven carry the status `Proved`; a page is addressed by the card's identifier, not by the name of the declaration |
 | the hexagonmath.org deposit | — | **not submitted** — needs the ORCID sign-in and the author's upload |
 
@@ -149,6 +151,31 @@ The registry **does not register** a review that identifies blocking problems, a
 was therefore not registered: there is no entry, no permalink and no badge. What is public is the verification run,
 and what the paper reports is the review's substance, including the comment that went against us.
 
+## 4a. The second package — SUBMITTED 15 DECEMBER 2026, VERIFIED, AWAITING THE EDITORIAL REVIEW
+
+Repository: **https://github.com/pageman/isp-audit-construction** (public, created 2026-12-15).
+
+* A Challenge/Solution pair over **seventeen** propositions about the audited construction itself, in
+  four groups --- the Fibers step, the Reach step, the Limit step, and the transfer between the
+  audited paper's operator and the audited construction's operator. Both modules import Mathlib only.
+* Submitted with @B@authorization_relationship: maintainer@B@ (submission @B@jlqe28bfvio4@B@) at the commit
+  @B@9488ea75bd112817be5f36e969bd4654bfa392b2@B@; the registry's own verification run **49435376773**
+  completed with conclusion @B@success@B@, and the submission is at the stage the registry calls
+  @B@awaiting-review@B@.
+* Its preflight --- Palomar's own reusable workflow, @B@mode: full@B@ --- passed at the same commit, run
+  **49434424757**, but only after the metadata was corrected. The registry's verifier requires exactly
+  one declared origin: an original result needs an @B@original-proof@B@ source with every relationship
+  @B@background@B@ or @B@other@B@, and a source-based result needs a @B@formalizes@B@, @B@adapts@B@ or
+  @B@independently-proves@B@ relationship. The first version of the file declared neither, so the
+  verifier stopped with @B@formalization.yaml sources for a source-based result must include a formalizes,
+  adapts, or independently-proves relationship@B@. The corrected file records the seventeen propositions
+  themselves as an @B@original-proof@B@ source and moves the first package into
+  @B@related_formalizations@B@.
+* The editorial review is private until a submission is registered, and registration is the submitter's
+  decision: **we have not registered it**, so there is no permalink and the paper cites the run.
+
+---
+
 ## 5. What is left
 
 | item | who | blocker |
@@ -158,7 +185,7 @@ and what the paper reports is the review's substance, including the comment that
 | Palomar: strengthen and resubmit | author | a decision rather than a blocker. The registry's review found blocking problems and refuses to register this one, so no permalink exists. A strengthened package and a fresh submission would carry a permalink this deposit does not have |
 | the mirror's `v1.0.0` release | author | the connector App cannot create releases or tags; a classic PAT can |
 | the D7.1 issue on `DaidipyaMathur/ISP-LP` | author | unapproved; same token need |
-| rotate the pasted GitHub and Zenodo tokens | author | the Zenodo token is live and was used for `v1.0.6`; the GitHub PAT should be revoked once the pushes are done |
+| rotate the pasted GitHub and Zenodo tokens | author | the Zenodo token is live and was used for `v1.0.7`; the GitHub PAT should be revoked once the pushes are done |
 
 ## 7. The local Lean environments, and the prove2.me payload (2026-12-14, second pass)
 
@@ -243,7 +270,7 @@ rotated. Both live in the secret store and are referenced only as `${GITHUB_TOKE
 * The **source upload is now TeX-only**: `method_paper.tex`, the deposit readme and the licence and attribution
   notice - three entries. The checkers, manifests, cards and ledgers travel with the published bundle and are
   linked, not uploaded; the venue does not accept code such as Lean formalizations as part of a submission.
-* Zenodo **v1.0.6** (`10.5281/zenodo.25213525`) carries this manuscript, the two uploads and the bundle archive;
-  v1.0.5 and the five earlier versions stay public with their own DOIs.
+* Zenodo **v1.0.7** (`10.5281/zenodo.25217583`) carries this manuscript, the two uploads and the bundle archive;
+  v1.0.6 and the five earlier versions stay public with their own DOIs.
 * What is still the author's: the ORCID sign-in and the upload itself; the prove2.me mission proposal (one
   click); the Palomar decision; the mirror's release tag; the token rotation.

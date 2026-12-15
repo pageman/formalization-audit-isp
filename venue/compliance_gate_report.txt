@@ -25,10 +25,10 @@ Hexagon compliance gate -- live guidelines fetched 2026-12-13
                the front matter quotes the venue's sentence verbatim and the deposit depends on nothing the venue might judge; the earlier wording 'does not perform peer review' was dropped because the live page does not say it
 
 [R9 PASS      ] A ZIP upload may be at most 100 MiB. After expansion, the ZIP and its extracted files together may total at most 250 MiB.
-               hexagon_upload_1_source.zip: 0.04 MiB zipped, 0.11 MiB expanded; hexagon_upload_2_ai_use.zip: 0.09 MiB zipped, 0.24 MiB expanded -- both far inside the limits
+               hexagon_upload_1_source.zip: 0.04 MiB zipped, 0.13 MiB expanded; hexagon_upload_2_ai_use.zip: 0.09 MiB zipped, 0.24 MiB expanded -- both far inside the limits
 
 [R10 PASS     ] its contributor(s) must reasonably believe that the work is correct and of interest to the mathematical community, and have made a good faith effort to ensure that it accurately cites prior work that should be cited
-               35 bibliography entries, every one of them cited in the text; the set includes both audited artefacts, Mathlib, Lean, Palomar, the classical invariant-subspace literature (Enflo, Read, Lomonosov, Argyros-Haydon) and the December 2026 episode
+               37 bibliography entries, every one of them cited in the text; the set includes both audited artefacts, Mathlib, Lean, Palomar, the classical invariant-subspace literature (Enflo, Read, Lomonosov, Argyros-Haydon) and the December 2026 episode
 
 [R11 PASS     ] the work, and every file in it, can lawfully be distributed, and any third-party material is properly licensed or otherwise permitted
                no copy of either audited paper or development is redistributed: the deposits carry our own source, our own record of how the work was made, and short quotations from the audited papers inside our own ledgers and manifests -- which are published with the bundle rather than uploaded -- are the scholarly quotations the comparison rests on
