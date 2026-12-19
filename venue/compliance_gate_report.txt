@@ -51,5 +51,8 @@ Hexagon compliance gate -- live guidelines fetched 2026-12-13
 [NC PASS      ] (negative control) a check that cannot fail is worse than no check
                NC2: a code listing in a shipped document is caught -- the check fired
 
-checks: 17   FAIL: 0   ACTION-REQUIRED: 0   (INFO/N-A: 17)
+[R16 PASS     ] every version and every DOI the bundle names must agree with the bundle's state file, venue/bundle_state.json; the citable-identifier blocks are generated from it and may not be hand-edited
+               the state file venue/bundle_state.json pins the release v1.0.11 (version DOI not yet minted) under the concept record 10.5281/zenodo.25176952; 190 files scanned, 11 generated citable-identifier blocks re-rendered from that file and compared byte-for-byte, 0 disagreements found; the built-in negative control fed the detector a stale claim (v1.0.7 with 10.5281/zenodo.25217583 as the current release) and it fired
+
+checks: 18   PASS: 14   FAIL: 0   ACTION-REQUIRED: 0   (INFO/N-A: 4)
 VERDICT: COMPLIANT, pending the account-holder steps

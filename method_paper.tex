@@ -20,7 +20,7 @@
 \newcommand{\justcls}[1]{\textsc{#1}}
 \newcommand{\fpcard}[2]{\par\noindent{\small\emph{Formal proof (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
 \newcommand{\deffcard}[2]{\par\noindent{\small\emph{Published definition (independent service):} \texttt{#1}\par\noindent{\small\url{https://prove2.me/theorems/#2}}\par}}
-\newcommand{\acard}[2]{\par\noindent{\small\emph{Formal proof:} \texttt{#1}\par\noindent{\small audit bundle: \url{https://doi.org/10.5281/zenodo.25217583}, file \texttt{#2}; registry package: \url{https://github.com/pageman/isp-audit-palomar}\par}}}
+\newcommand{\acard}[2]{\par\noindent{\small\emph{Formal proof:} \texttt{#1}\par\noindent{\small audit bundle: \url{https://doi.org/10.5281/zenodo.25245650} (release v1.0.10, the latest published release as of 17 December 2026; concept DOI \url{https://doi.org/10.5281/zenodo.25176952}), file \texttt{#2}; registry package: \url{https://github.com/pageman/isp-audit-palomar}\par}}}
 \newcommand{\cproof}[2]{\par\noindent{\small\emph{Formal proof:} \texttt{#1}\par\noindent{\small construction package: {\urlstyle{same}\url{https://github.com/pageman/isp-audit-construction}}\newline file \texttt{#2}\par}}}
 
 \title[Auditing two AI-generated Lean~4 artefacts]{Auditing AI-generated Lean~4 formalizations: a layered method,
@@ -1716,9 +1716,11 @@ Bundle mirror \cite{AuditMirror} &
   ledgers, the logs, our own Lean, and the source of this paper. It is the mutable home of the files; the
   anchors in this paper are \texttt{file:line} pairs in the audited artefacts, not in the mirror. \\
 Citable archive \cite{ZenodoBundle} &
-  \url{https://doi.org/10.5281/zenodo.25217583}, concept DOI \url{https://doi.org/10.5281/zenodo.25176952}:
-  the frozen copy of the bundle, with this paper's source and its compiled form, and the two deposit archives
-  as deposited. Preservation rather than verification: the archive is ours, and its contents we checked
+  concept DOI \url{https://doi.org/10.5281/zenodo.25176952}: the record every version of this work is
+  published under; the latest published release as of 17 December 2026 is v1.0.10,
+  \url{https://doi.org/10.5281/zenodo.25245650}. Each published release carries its own frozen copy of
+  the bundle and of this paper's source, and the deposit record identifies the compiled form it carries
+  by its SHA-256. Preservation rather than verification: the archive is ours, and its contents we checked
   ourselves. \\
 Registry package \cite{PalomarPackage} &
   \url{https://github.com/pageman/isp-audit-palomar}: the Challenge and Solution of the ten propositions
@@ -1982,9 +1984,10 @@ repository \url{https://github.com/pageman/formalization-audit-isp}, public, 202
 concordance manifests, the ledgers, the logs, our own Lean, and the source of this paper.
 
 \bibitem{ZenodoBundle} Pajo, P., \emph{Auditing AI-generated Lean 4 formalizations: the audit bundle}, Zenodo
-record \url{https://doi.org/10.5281/zenodo.25217583} (version DOI), concept DOI
-\url{https://doi.org/10.5281/zenodo.25176952}, 2026. The frozen copy of the bundle, of this paper's source, and
-of its compiled form.
+concept record \url{https://doi.org/10.5281/zenodo.25176952}; the latest published release as of
+17 December 2026 is v1.0.10, version DOI \url{https://doi.org/10.5281/zenodo.25245650}. Each published
+release carries its own frozen copy of the bundle and of this paper's source, and the deposit record
+identifies the compiled form it carries by its SHA-256.
 
 \bibitem{PalomarPackage} Pajo, P., \emph{Quantitative certificates for an audited invariant-subspace paper}:
 the Challenge/Solution package submitted to the Palomar registry, repository

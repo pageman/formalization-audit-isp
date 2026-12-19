@@ -143,8 +143,14 @@ check is `venue/compliance_gate.py`; its report is `venue/compliance_gate_report
    on 2026-12-14 (*Paul Pajo*, Independent Researcher, ORCID `0000-0002-0044-3114`,
    `paulamerigo.pajojr@benilde.edu.ph`) and the PDF was recompiled: the byline on the title page, the address
    block on the last page and the PDF metadata now all carry the same name.
-3. **The link slots** — the Zenodo DOI is filled (`10.5281/zenodo.25217583`, concept DOI `10.5281/zenodo.25176952`); the two registry
-   permalinks and the prove2.me entry remain account-holder steps, and the two registry verification runs are
-   cited instead.
+<!-- CITABLE-BLOCK deposit_front_link_slots BEGIN -->
+3. **The link slots** --- the Zenodo DOI is filled (concept `10.5281/zenodo.25176952`; the latest published
+   version is `v1.0.10`, `10.5281/zenodo.25245650`, and this tree is `v1.0.11`); the two registry
+   permalinks and the prove2.me entry remain account-holder steps, and the two registry verification runs
+   are cited instead.
+<!-- CITABLE-BLOCK deposit_front_link_slots END -->
+
+
+
 4. **The uploads are built and checked** — `venue/hexagon_upload_1_source.zip` and
    `venue/hexagon_upload_2_ai_use.zip`, with the gate's report alongside them.

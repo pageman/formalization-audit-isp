@@ -52,9 +52,20 @@ Status key: **PASS** — satisfied and mechanically checked. **ACTION** — only
 | R18 | "If you withdraw a paper, its record, citation details, and version history remain public with a withdrawal notice." | INFO | a withdrawal of an audited artefact would leave this deposit standing as a record of what was checked at a named commit | none needed |
 | R19 | "We plan in the near future to add DOIs to each record." | INFO | the deposit needs no DOI of its own | none needed |
 
-**Gate result:** 17 checks, 0 failures, 1 action required (R4), 16 informational or not applicable.
-The two negative controls of the gate — a Lean file planted in an upload, and a code listing planted in a
-shipped document — both fire, so the gate is not a check that cannot fail.
+**Gate result:** 18 checks, 0 failures, 0 actions required, 14 passing, 3 informational, 1 not
+applicable. The two negative controls of the gate — a Lean file planted in an upload, and a code listing
+planted in a shipped document — both fire, so the gate is not a check that cannot fail.
+
+**The eighteenth check — the stale-version check.** The bundle's release identity lives in one place,
+`venue/bundle_state.json`: the release version, the version DOI once Zenodo has minted one, the concept
+DOI, and the table of published releases with their notes. Every citable-identifier block in the bundle's
+documents is *generated* from that file by `venue/citable_blocks.py`, and the gate's eighteenth check
+re-renders each of them and compares them byte-for-byte. It fails if any document in the bundle names a
+version or a DOI the state file does not record, if it names the current release as something else, or if
+a block has been hand-edited away from the rendering. The check carries its own negative control: the
+detector is fed a stale claim — `v1.0.7` with `10.5281/zenodo.25217583` presented as the current release —
+and the check fails if that claim is not caught. This is the check that would have caught the drift this
+release fixed, where the bundle's README still named `v1.0.7` while the bundle had moved on.
 
 ## 3. The judgement calls, and why
 

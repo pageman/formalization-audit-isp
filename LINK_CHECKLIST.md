@@ -88,21 +88,25 @@ rule.
 
 ## Step 2 — The Zenodo DOI
 
-**DONE (2026-12-15).** The bundle is published. Version DOI **`10.5281/zenodo.25217583`**
-(https://doi.org/10.5281/zenodo.25217583), concept DOI `10.5281/zenodo.25176952`, record at
-https://zenodo.org/records/25217583, version `v1.0.7`, licence CC BY-SA 4.0, creator the ORCID-linked human.
+<!-- CITABLE-BLOCK link_checklist_step2 BEGIN -->
+**DONE (2026-12-15).** The bundle is published: the concept record is `10.5281/zenodo.25176952`
+(https://doi.org/10.5281/zenodo.25176952), and this tree is version `v1.0.11` --- the release prepared for the
+next deposit under that concept record, whose version DOI Zenodo mints when the deposit is
+published. The latest published version is `v1.0.10`, version DOI `10.5281/zenodo.25245650`
+(https://doi.org/10.5281/zenodo.25245650), record at https://zenodo.org/records/25245650, licence CC BY-NC-SA
+4.0 for our own material, creator the ORCID-linked human.
 
-Seven earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953`
-(`v1.0.0`), published before the public-record layer was added; `10.5281/zenodo.25197684` (`v1.0.1`), which carries
-the link layer but whose bundled integrity baseline was one edit behind two of its own files;
-`10.5281/zenodo.25198446` (`v1.0.2`); `10.5281/zenodo.25208043` (`v1.0.3`), whose manuscript carried the by-name
-card addresses; `10.5281/zenodo.25210364` (`v1.0.4`), which corrected them to the identifiers the platform
-actually serves; `10.5281/zenodo.25211435` (`v1.0.5`), which added the eleven block estimates as propositions
-and lemmas; and `10.5281/zenodo.25213525` (`v1.0.6`), which added the ten audit propositions as a second
-section. `v1.0.7` is the version deposited: that manuscript with a third section added --- the audited
-construction modelled, and the seventeen consequences that model yields, in four groups, each stated as a
-proposition with a Lamport-style proof and each linked to its formal proof in the second registry package --- and a
-bundle archive whose own integrity baseline verifies against every file it carries.
+Earlier versions of the same work stay public with their own DOIs: `10.5281/zenodo.25176953` (`v1.0.0`, before the public-record layer was added), `10.5281/zenodo.25197684` (`v1.0.1`, which carries the link layer, but whose bundled integrity baseline was one edit behind two of its own files), `10.5281/zenodo.25198446` (`v1.0.2`, whose manuscript PDF is byte-identical to the one in v1.0.3), `10.5281/zenodo.25208043` (`v1.0.3`, whose manuscript carried the by-name card addresses), `10.5281/zenodo.25210364` (`v1.0.4`, which corrected them to the identifiers the platform serves), `10.5281/zenodo.25211435` (`v1.0.5`, which added the eleven block estimates as propositions and lemmas), `10.5281/zenodo.25213525` (`v1.0.6`, which added the ten audit propositions as a second section), `10.5281/zenodo.25217583` (`v1.0.7`, the manuscript with a third section added --- the audited construction modelled, and the seventeen consequences it yields; the manuscript's PDF and source are the ones deposited at the venue), `10.5281/zenodo.25225409` (`v1.0.8`, which differs from v1.0.7 only in the bundle's own documents: they recorded the second registry package as awaiting its editorial review after that review had already arrived and rejected it), `10.5281/zenodo.25243355` (`v1.0.9`, whose manuscript PDF is byte-identical to the one in v1.0.7; the record's isVersionOf identifier names the v1.0.8 tree) and `10.5281/zenodo.25245650` (`v1.0.10`, the first version whose manuscript PDF differs from the earlier ones: the human-understanding disclosure reads *some parts*, and the bundle carries CC BY-NC-SA 4.0 for our own material). The manuscript of
+`v1.0.7` --- the manuscript of `v1.0.6` with a third section added: the audited construction
+modelled, and the seventeen consequences that model yields, in four groups, each stated as a
+proposition with a Lamport-style proof and each linked to its formal proof in the second registry
+package --- is the one the venue's first deposit carries, and every published version's archive
+carries the integrity baseline that lists the files it carries.
+
+<!-- CITABLE-BLOCK link_checklist_step2 END -->
+
+
+
 
 *How it was uploaded.* Through Zenodo's REST API rather than the GitHub-integration route, so the record carries
 the files directly: the paper's PDF as the preview, `method_paper.tex`, `hexagon_upload_1_source.zip`,
@@ -187,7 +191,12 @@ Two files carry them, and they must agree:
 
 | slot | value | where it was checked |
 |---|---|---|
-| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25217583` (concept `https://doi.org/10.5281/zenodo.25176952`) | the record's own API |
+<!-- CITABLE-BLOCK link_checklist_slot_row BEGIN -->
+| `<ZENODO-DOI>` | `https://doi.org/10.5281/zenodo.25245650` (`v1.0.10`, the latest published version; the concept record is `https://doi.org/10.5281/zenodo.25176952`; this tree is `v1.0.11`) | the record's own API |
+<!-- CITABLE-BLOCK link_checklist_slot_row END -->
+
+
+
 | `<GITHUB owner/repository>` | `https://github.com/pageman/formalization-audit-isp` | the repository is public |
 | `<PALOMAR-PERMALINK>` | **none exists.** The slot carries the package at the submitted commit `96aacc76…` and the registry's own verification run `49241657554`, and one line saying that no entry was registered | the run's API reports `conclusion: success`; the registry refused the registration |
 | `<PROVE2ME-URL>` | the eleven theorem pages, e.g. `https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b` | the platform's API reports each as `Proved`, and each page renders `PROVED` in a headless browser; page status is worthless there, and so is a URL built from the declaration's name |

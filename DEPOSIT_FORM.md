@@ -104,25 +104,26 @@ Read off the compiled PDF, with the heading pages extracted from the document it
 
 Every link slot now carries something that exists. One thing cannot exist, and that is the registry permalink.
 
-1. **The Zenodo DOI — filled (2026-12-15).** The bundle is published: version DOI `10.5281/zenodo.25225409`
-   (https://doi.org/10.5281/zenodo.25225409), concept DOI `10.5281/zenodo.25176952`. It was uploaded directly through
-   Zenodo's REST API rather than through the GitHub-integration route: the record carries the paper's PDF as its
-   preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree as one
-   archive; licence CC BY-SA 4.0, creator the ORCID-linked human, version `v1.0.8`, and the mirror and the two
-   audited commits recorded as related identifiers. The manuscript PDF is byte-identical in `v1.0.8` and in
-   `v1.0.7` (SHA-256 `ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617`): `v1.0.8` differs
-   from `v1.0.7` only in the bundle's own documents, which recorded the second registry package as awaiting its
-   editorial review after that review had already arrived and rejected the package. The manuscript itself is
-   the one of `v1.0.7` --- the manuscript of `v1.0.6` with a third section added: the audited construction
-   modelled --- its sign-string family, its fibre retraction, its dimension recursion and its limit sequence ---
-   and the seventeen consequences that model yields, in four groups, each stated as a proposition with a
-   Lamport-style proof and each linked to its formal proof in the second registry package. The earlier versions
-   `10.5281/zenodo.25176953` (`v1.0.0`), `10.5281/zenodo.25197684` (`v1.0.1`),
-   `10.5281/zenodo.25198446` (`v1.0.2`), `10.5281/zenodo.25208043` (`v1.0.3`),
-   `10.5281/zenodo.25210364` (`v1.0.4`), `10.5281/zenodo.25211435` (`v1.0.5`),
-   `10.5281/zenodo.25213525` (`v1.0.6`), `10.5281/zenodo.25217583` (`v1.0.7`),
-   `10.5281/zenodo.25225409` (`v1.0.8`) and `10.5281/zenodo.25243355` (`v1.0.9`) stay public with
-   their own DOIs.
+<!-- CITABLE-BLOCK deposit_form_zenodo BEGIN -->
+1. **The Zenodo DOI --- filled (2026-12-15).** The bundle is published: the concept record is
+   `10.5281/zenodo.25176952` (https://doi.org/10.5281/zenodo.25176952), and this tree is version `v1.0.11` --- the release
+   prepared for the next deposit under that concept record, whose version DOI Zenodo mints when the
+   deposit is published. The latest published version is `v1.0.10`, version DOI
+   `10.5281/zenodo.25245650` (https://doi.org/10.5281/zenodo.25245650), record at
+   https://zenodo.org/records/25245650; it was uploaded directly through Zenodo's REST API
+   rather than through the GitHub-integration route: the record carries the paper's PDF as its
+   preview, the TeX source, the two Hexagon upload archives exactly as deposited, and the bundle tree
+   as one archive; licence CC BY-NC-SA 4.0 for our own material, creator the ORCID-linked human, and
+   the mirror and the two audited commits recorded as related identifiers. The manuscript deposited
+   with the venue's revision has SHA-256
+   `7176ab70c56381d065e21cf0848d96aceab1eade5548056ee6ed533e96603f0e`; the earlier PDF,
+   byte-identical in `v1.0.9`, `v1.0.8` and `v1.0.7`, has SHA-256
+   `ada74372d2385a1ada07167f64f40d0be274668d246dda4b6a9f56751a18c617`. The earlier versions
+   stay public with their own DOIs: `10.5281/zenodo.25176953` (`v1.0.0`, before the public-record layer was added), `10.5281/zenodo.25197684` (`v1.0.1`, which carries the link layer, but whose bundled integrity baseline was one edit behind two of its own files), `10.5281/zenodo.25198446` (`v1.0.2`, whose manuscript PDF is byte-identical to the one in v1.0.3), `10.5281/zenodo.25208043` (`v1.0.3`, whose manuscript carried the by-name card addresses), `10.5281/zenodo.25210364` (`v1.0.4`, which corrected them to the identifiers the platform serves), `10.5281/zenodo.25211435` (`v1.0.5`, which added the eleven block estimates as propositions and lemmas), `10.5281/zenodo.25213525` (`v1.0.6`, which added the ten audit propositions as a second section), `10.5281/zenodo.25217583` (`v1.0.7`, the manuscript with a third section added --- the audited construction modelled, and the seventeen consequences it yields; the manuscript's PDF and source are the ones deposited at the venue), `10.5281/zenodo.25225409` (`v1.0.8`, which differs from v1.0.7 only in the bundle's own documents: they recorded the second registry package as awaiting its editorial review after that review had already arrived and rejected it), `10.5281/zenodo.25243355` (`v1.0.9`, whose manuscript PDF is byte-identical to the one in v1.0.7; the record's isVersionOf identifier names the v1.0.8 tree) and `10.5281/zenodo.25245650` (`v1.0.10`, the first version whose manuscript PDF differs from the earlier ones: the human-understanding disclosure reads *some parts*, and the bundle carries CC BY-NC-SA 4.0 for our own material).
+<!-- CITABLE-BLOCK deposit_form_zenodo END -->
+
+
+
 
 **Revised (2026-12-16).** The bundle version that carries the PDF deposited with the revision
 is identified by that PDF's SHA-256, `7176ab70c56381d065e21cf0848d96aceab1eade5548056ee6ed533e96603f0e`.

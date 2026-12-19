@@ -1,11 +1,14 @@
+# CITABLE-BLOCK cff_message BEGIN
 cff-version: 1.2.0
-title: Auditing AI-generated Lean 4 formalizations — the audit bundle
+title: Auditing AI-generated Lean 4 formalizations --- the audit bundle
 message: >-
   The instrument behind the paper "Auditing AI-generated Lean 4 formalizations: a layered method,
   applied to two claimed counterexamples to the invariant subspace problem": checkers with negative
   controls, concordance manifests, falsification-probe ledgers and kernel logs. The citable identifier
-  for this bundle is the Zenodo record 10.5281/zenodo.25176953 (concept DOI 10.5281/zenodo.25176952), which archives the
-  bundle tree, the manuscript source and PDF, and the two Hexagon upload archives as deposited.
+  for this bundle is the Zenodo concept record 10.5281/zenodo.25176952, which every version of this work shares;
+  this tree is version v1.0.11, and the latest published version is v1.0.10, version DOI
+  10.5281/zenodo.25245650. The record archives the bundle tree, the manuscript source and PDF, and the two
+  Hexagon upload archives as deposited.
 type: dataset
 authors:
   - family-names: Pajo
@@ -22,3 +25,7 @@ keywords:
   - verification methodology
   - concordance checking
   - invariant subspace problem
+# CITABLE-BLOCK cff_message END
+
+
+

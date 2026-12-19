@@ -1,0 +1,146 @@
+{
+  "_about": "Single source of truth for the bundle's release identity. venue/citable_blocks.py renders every citable-identifier block from this file, and the compliance gate's eighteenth check fails if any file in the bundle names a version or a DOI that disagrees with it. Edit here, then re-run: python3 venue/citable_blocks.py --apply",
+  "release": "v1.0.11",
+  "release_doi": null,
+  "release_note": "the version DOI of this release is minted by Zenodo when the deposit is published; until then the concept DOI below is the citable identifier of the work",
+  "concept_doi": "10.5281/zenodo.25176952",
+  "concept_record": "25176952",
+  "latest_published": {
+    "release": "v1.0.10",
+    "doi": "10.5281/zenodo.25245650",
+    "record": "25245650"
+  },
+  "releases": [
+    {
+      "release": "v1.0.0",
+      "doi": "10.5281/zenodo.25176953",
+      "note": "before the public-record layer was added"
+    },
+    {
+      "release": "v1.0.1",
+      "doi": "10.5281/zenodo.25197684",
+      "note": "which carries the link layer, but whose bundled integrity baseline was one edit behind two of its own files"
+    },
+    {
+      "release": "v1.0.2",
+      "doi": "10.5281/zenodo.25198446",
+      "note": "whose manuscript PDF is byte-identical to the one in v1.0.3"
+    },
+    {
+      "release": "v1.0.3",
+      "doi": "10.5281/zenodo.25208043",
+      "note": "whose manuscript carried the by-name card addresses"
+    },
+    {
+      "release": "v1.0.4",
+      "doi": "10.5281/zenodo.25210364",
+      "note": "which corrected them to the identifiers the platform serves"
+    },
+    {
+      "release": "v1.0.5",
+      "doi": "10.5281/zenodo.25211435",
+      "note": "which added the eleven block estimates as propositions and lemmas"
+    },
+    {
+      "release": "v1.0.6",
+      "doi": "10.5281/zenodo.25213525",
+      "note": "which added the ten audit propositions as a second section"
+    },
+    {
+      "release": "v1.0.7",
+      "doi": "10.5281/zenodo.25217583",
+      "note": "the manuscript with a third section added --- the audited construction modelled, and the seventeen consequences it yields; the manuscript's PDF and source are the ones deposited at the venue"
+    },
+    {
+      "release": "v1.0.8",
+      "doi": "10.5281/zenodo.25225409",
+      "note": "which differs from v1.0.7 only in the bundle's own documents: they recorded the second registry package as awaiting its editorial review after that review had already arrived and rejected it"
+    },
+    {
+      "release": "v1.0.9",
+      "doi": "10.5281/zenodo.25243355",
+      "note": "whose manuscript PDF is byte-identical to the one in v1.0.7; the record's isVersionOf identifier names the v1.0.8 tree"
+    },
+    {
+      "release": "v1.0.10",
+      "doi": "10.5281/zenodo.25245650",
+      "note": "the first version whose manuscript PDF differs from the earlier ones: the human-understanding disclosure reads *some parts*, and the bundle carries CC BY-NC-SA 4.0 for our own material"
+    }
+  ],
+  "release_documents": [
+    "README.md",
+    "CITATION.cff",
+    "STATUS.md",
+    "LINK_CHECKLIST.md",
+    "LINK_SLOTS_SPEC.md",
+    "DEPOSIT_FORM.md",
+    "DEPOSIT_FRONT_MATTER.md"
+  ],
+  "frozen": [
+    {
+      "path": "method_paper.tex",
+      "reason": "the venue's deposited manuscript source: its citations name the version that carries the deposited PDF, and that PDF is published"
+    },
+    {
+      "path": "venue/README.md",
+      "reason": "inside the deposited source archive venue/hexagon_upload_1_source.zip"
+    },
+    {
+      "path": "venue/AI_USE.md",
+      "reason": "inside the deposited AI-use archive venue/hexagon_upload_2_ai_use.zip"
+    },
+    {
+      "path": "venue/zenodo_record.json",
+      "reason": "a snapshot of the published v1.0.0 record"
+    },
+    {
+      "path": "venue/compliance_gate_report.txt",
+      "reason": "the compliance gate's own verdict on this tree: a dated capture of the check that ran, not a live claim"
+    },
+    {
+      "path": "venue/bundle_state.json",
+      "reason": "the bundle's release identity as published: the state file the citable-identifier blocks are generated from, frozen at publication"
+    },
+    {
+      "path": "palomar/README.md",
+      "reason": "the registry package as submitted at its commit"
+    },
+    {
+      "path": "construction/README.md",
+      "reason": "the registry package as submitted at its commit"
+    },
+    {
+      "path": "HEXAGON_SUBMISSION_PLAN.md",
+      "reason": "the submission plan: it states the slot rules, not the bundle's current release"
+    },
+    {
+      "path": "_published_files.txt",
+      "reason": "a capture of the published file list"
+    },
+    {
+      "path": "mirror_README.md",
+      "reason": "an older local copy of the mirror README, superseded by README.md"
+    },
+    {
+      "path": "mirror_CITATION.cff",
+      "reason": "an older local copy of the mirror's CITATION.cff, superseded by CITATION.cff"
+    },
+    {
+      "path": "mirror_stage/",
+      "reason": "the staging snapshot of an older tree; venue/stage_mirror.py rebuilds it"
+    },
+    {
+      "path": "_mp_build/",
+      "reason": "LaTeX build outputs"
+    }
+  ],
+  "claim_phrases": [
+    "is the version deposited",
+    "is the one deposited",
+    "archived and published on Zenodo",
+    "citable archive",
+    "the citable identifier for this bundle",
+    "the bundle is published",
+    "public, v1.0"
+  ]
+}

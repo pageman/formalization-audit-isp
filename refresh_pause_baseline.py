@@ -133,6 +133,8 @@ PUBLISHED = [
     "venue/NOTICE.md",
     "venue/README.md",
     "venue/build_deposit.py",
+    "venue/bundle_state.json",
+    "venue/citable_blocks.py",
     "venue/compliance_gate.py",
     "venue/compliance_gate_report.txt",
     "venue/hexagon_guidelines_live.txt",

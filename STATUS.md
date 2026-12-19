@@ -44,7 +44,12 @@ nowhere in it), and its three claims resolve as follows.
 | what | where | state |
 |---|---|---|
 | the audit bundle | https://github.com/pageman/formalization-audit-isp | public; the mirror grows, the audited artefacts' commits do not move |
-| the citable archive | Zenodo [10.5281/zenodo.25225409](https://doi.org/10.5281/zenodo.25225409) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684`, `10.5281/zenodo.25198446`, `10.5281/zenodo.25208043`, `10.5281/zenodo.25210364`, `10.5281/zenodo.25211435`, `10.5281/zenodo.25213525` and `10.5281/zenodo.25217583`) | public, v1.0.8 |
+<!-- CITABLE-BLOCK status_citable_row BEGIN -->
+| the citable archive | Zenodo [10.5281/zenodo.25245650](https://doi.org/10.5281/zenodo.25245650) (concept `10.5281/zenodo.25176952`; earlier versions `10.5281/zenodo.25176953`, `10.5281/zenodo.25197684`, `10.5281/zenodo.25198446`, `10.5281/zenodo.25208043`, `10.5281/zenodo.25210364`, `10.5281/zenodo.25211435`, `10.5281/zenodo.25213525`, `10.5281/zenodo.25217583`, `10.5281/zenodo.25225409`, `10.5281/zenodo.25243355`) | public, v1.0.10; this tree is v1.0.11, prepared for the next deposit |
+<!-- CITABLE-BLOCK status_citable_row END -->
+
+
+
 | the audit's first issue | https://github.com/anthropics/formal-math/issues/80 | open, 2026-12-13 17:59 UTC, 0 comments |
 | the Palomar package | https://github.com/pageman/isp-audit-palomar, submitted commit `96aacc76a6d683534762c29065c3b1885152d540` | public; **verified, reviewed, not registered** |
 | the registry's verification run | https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49241657554 | public; conclusion `success`, no error, no warning |
@@ -279,8 +284,15 @@ rotated. Both live in the secret store and are referenced only as `${GITHUB_TOKE
 * The **source upload is now TeX-only**: `method_paper.tex`, the deposit readme and the licence and attribution
   notice - three entries. The checkers, manifests, cards and ledgers travel with the published bundle and are
   linked, not uploaded; the venue does not accept code such as Lean formalizations as part of a submission.
-* Zenodo **v1.0.7** (`10.5281/zenodo.25217583`) carries this manuscript, the two uploads and the bundle archive;
-  v1.0.6 and the five earlier versions stay public with their own DOIs.
+<!-- CITABLE-BLOCK status_zenodo_bullet BEGIN -->
+* Zenodo **v1.0.11** is this tree, prepared for the next deposit under the concept record
+  `10.5281/zenodo.25176952`; the latest published version, **v1.0.10** (`10.5281/zenodo.25245650`), carries the
+  manuscript deposited with the venue's revision, the two uploads and the bundle archive. The
+  earlier versions stay public with their own DOIs.
+<!-- CITABLE-BLOCK status_zenodo_bullet END -->
+
+
+
 * What is still the author's: the ORCID sign-in and the upload itself; the prove2.me mission proposal (one
   click); the Palomar decision; the mirror's release tag; the token rotation.
 
@@ -311,7 +323,7 @@ condensation is the paper's abstract. The literal `<40-char SHA>` placeholder in
 comments is replaced by the two real commits: `6bb031d7ecd6f25331359cd20e5d4333f389da9b`
 (artefact A) and `8412216e82c9f065ce9e0a5c9c1fd1cf2d9f6d03` (artefact B).
 `_published_files.txt` is regenerated from the baseline's own paths, so that its "the
-baseline covers exactly these files" is true of the 116 files the baseline covers.
+baseline covers exactly these files" is true of the 118 files the baseline covers.
 
 **The third registry package.** `pageman/isp-audit-construction-2`, namespace `IspAudit3`,
 eleven propositions: the Fibers group's global bound and fixed-vector identity derived from
@@ -378,3 +390,45 @@ licence for a copy it does not carry.
 **Status.** The revision draft is staged and uncommitted. The bundle's new version is published
 at Zenodo with the revised PDF; the revision is committed after 00:00 UTC on 16 December 2026,
 when the account's one-deposit-per-UTC-day allowance resets.
+
+---
+
+## 11. The third version of the Hexagon deposit, and the stale-identifier repair (17-19 December 2026)
+
+**What was wrong.** The manuscript's citable-archive line named the version DOI of one
+earlier bundle release (§10.5281/zenodo.25217583§, release v1.0.7) as the identifier to cite for
+the work. That identifier is permanent and its own PDF carries it inside it, so the error
+could not be edited out of the record it had already been written into; worse, the manuscript
+PDF the venue had published (§2612.02338v2§) carried the same stale identifier twelve times.
+That public PDF is 743,464 bytes, SHA-256
+§cc6ee9926927af8e1a493c160c2e71ab8386cd225e878fd15483369333492481§, and a text extraction of
+it finds §25217583§ twelve times, §25245650§ zero times and §25176952§ twice.
+
+**What was changed.** The manuscript's citable line, the bundle's venue README and the
+bundle's release documents now name the **concept DOI** (§10.5281/zenodo.25176952§) and the
+**latest published release** with its date (§v1.0.10§, §10.5281/zenodo.25245650§, as of
+17 December 2026), instead of naming one earlier release as though it were the current one.
+The venue's README, which travels inside the deposited source archive, was corrected in the
+same pass.
+
+**The deposit.** The corrected source was deposited at the venue as the third version of the
+work, §2612.02338v3§, committed on 17 December 2026 at 15:19:55 UTC (draft
+§ff73c502-a380-4336-a6bc-9db8f2c33570§, receipt's source-tree SHA-256
+§92fb27e455d0baa9dbd78aaf12525a2874194959c231ca14e6887d11860d3242§). The venue's own
+screening job completed (four attempts), the venue's own compile job completed, and the
+venue's PDF-review job completed; the draft's status is §under_review§, which is the human
+moderator's step, and the draft expires on 24 December 2026. The venue compiles the PDF
+itself, so the deposit identifies the manuscript by its **source** SHA-256
+(§4e7df098e82ddbbb13c33a0a57e1688e0c823d83d1aa47cbbc5455e9803736db§), not by a PDF byte
+hash. As of 19 December 2026, 08:5x UTC, §https://hexagonmath.org/pdf/2612.02338v3§ answers
+404 and §2612.02338v2§ is still the public version; nothing in this bundle depends on that
+publication.
+
+**What this release carries.** The manuscript's PDF is recompiled with pdfLaTeX (3 passes; 0
+errors; 0 undefined references) from that same deposited source: 522,194 bytes, SHA-256
+§8ade5063129df6f03481b5d785a29b767ddf74fa149daa8eaa8d5ad2e3b8bdbd§, 33 pages; a text
+extraction finds §25217583§ zero times, §25245650§ twelve times and §25176952§ twelve
+times. The Zenodo record ships the manuscript's source, that PDF and the frozen bundle
+archive, so the latest published release carries the corrected manuscript; the stale
+identifier stays inside the permanent v1.0.7 and v1.0.10 records, which is a property of the
+archive rather than of this release.

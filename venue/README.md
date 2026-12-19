@@ -29,7 +29,7 @@ environment, no package beyond the standard ones is required, and no font beyond
 
 | record | address | what it holds |
 |---|---|---|
-| the citable archive of this work | https://doi.org/10.5281/zenodo.25217583 | the frozen copy of the bundle: the checkers, the manifests, the cards, the ledgers, the logs, the manuscript's source and PDF, and the two upload archives as deposited |
+| the citable archive of this work | https://doi.org/10.5281/zenodo.25245650 (release v1.0.10, the latest published release as of 17 December 2026; concept DOI https://doi.org/10.5281/zenodo.25176952) | the frozen copy of the bundle: the checkers, the manifests, the cards, the ledgers, the logs, the manuscript's source and PDF, and the two upload archives as deposited |
 | the public mirror | https://github.com/pageman/formalization-audit-isp | the mutable home of the same files |
 | the eleven machine-checked cards | https://prove2.me/theorems/7a694edc-3d02-5b46-9a84-721f774d250b and ten sibling pages | the eleven block estimates of the manuscript's section 4, each carrying the status PROVED, reached by the identifier the service assigns to the card |
 | the registry package | https://github.com/pageman/isp-audit-palomar | the audit's own ten propositions, stated in the library's own vocabulary, with their proofs |

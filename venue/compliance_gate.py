@@ -11,8 +11,10 @@ account holder, and is reported but does not fail the gate).
 """
 import io, os, re, shutil, subprocess, sys, tempfile, zipfile
 
-H = "/workspace/HEXAGON"
+H = sys.argv[1] if len(sys.argv) > 1 else "/workspace/HEXAGON"
 V = os.path.join(H, "venue")
+sys.path.insert(0, V)
+import citable_blocks as CB
 ZIP1 = os.path.join(V, "hexagon_upload_1_source.zip")
 ZIP2 = os.path.join(V, "hexagon_upload_2_ai_use.zip")
 GUIDE = os.path.join(V, "hexagon_guidelines_live.txt")
@@ -258,6 +260,28 @@ def r2_no_lean_silent(entries):
     return False
 
 
+# ------------------------------------- R16 the bundle's version and DOI consistency
+def r16_stale_version():
+    """Every version and every DOI the bundle names must agree with its state file."""
+    st = CB.load_state(H)
+    res = CB.check_bundle(H, st)
+    n = len(res["findings"])
+    ok = (n == 0) and res["control_fired"]
+    ev = ("the state file venue/bundle_state.json pins the release %s (version DOI %s) under the concept record "
+          "%s; %d files scanned, %d generated citable-identifier blocks re-rendered from that file and compared "
+          "byte-for-byte, %d disagreements found; the built-in negative control fed the detector a stale claim "
+          "(v1.0.7 with 10.5281/zenodo.25217583 as the current release) and it %s"
+          % (st["release"], st.get("release_doi") or "not yet minted", st["concept_doi"], res["scanned"],
+             len(CB.BLOCKS), n, "fired" if res["control_fired"] else "DID NOT FIRE"))
+    if res["findings"]:
+        ev += "; first disagreements: " + " | ".join(res["findings"][:5])
+    rec("R16", "every version and every DOI the bundle names must agree with the bundle's state file, "
+                "venue/bundle_state.json; the citable-identifier blocks are generated from it and may not be "
+                "hand-edited",
+        "PASS" if ok else "FAIL", ev)
+    return ok
+
+
 def main() -> int:
     if not os.path.exists(GUIDE):
         print("FAIL: the live guidelines snapshot is missing: %s" % GUIDE)
@@ -289,6 +313,7 @@ def main() -> int:
     ok &= r14_account()
     ok &= r15_admin()
     ok &= negative_controls()
+    ok &= r16_stale_version()
 
     shutil.rmtree(tmp, ignore_errors=True)
 
@@ -302,8 +327,10 @@ def main() -> int:
         lines.append("")
     n_fail = sum(1 for r in results if r[2] == "FAIL")
     n_act = sum(1 for r in results if r[2] == "ACTION-REQUIRED")
-    lines.append("checks: %d   FAIL: %d   ACTION-REQUIRED: %d   (INFO/N-A: %d)"
-                 % (len(results), n_fail, n_act, len(results) - n_fail - n_act))
+    n_pass = sum(1 for r in results if r[2] == "PASS")
+    n_info = sum(1 for r in results if r[2] in ("INFO", "N/A"))
+    lines.append("checks: %d   PASS: %d   FAIL: %d   ACTION-REQUIRED: %d   (INFO/N-A: %d)"
+                 % (len(results), n_pass, n_fail, n_act, n_info))
     lines.append("VERDICT: " + ("COMPLIANT, pending the account-holder steps" if n_fail == 0 else "NOT COMPLIANT -- %d failing rule(s)" % n_fail))
     text = "\n".join(lines)
     print(text)
